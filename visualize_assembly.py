@@ -17,6 +17,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 W, D = 329.0, 206.0
+PLATE_OVERHANG = 8.0
 PCB_X, PCB_Y, PCB_Z, PCB_T = 6.0, 6.0, 18.0, 1.6
 GOTEK_CARRIER_X, GOTEK_CARRIER_Y = 203.0, 17.0
 
@@ -298,20 +299,20 @@ def render_svg(shapes, output: Path, camera, title):
 
 
 def add_enclosure(shapes):
-    # Bramble-style finger joints occupy the six outer envelope faces.  The
-    # horizontal coordinates show the inner surfaces of the 3 mm plates.
-    add_panel(shapes, ROOT/"dxf_simple_joinery/01_bottom_simple_3mm.dxf",
+    # Wall tabs locate in the overhanging horizontal plates.  Four external
+    # M3 columns clamp the lid and base without crossing the motherboard.
+    add_panel(shapes, ROOT/"dxf/01_bottom_m3_3mm.dxf",
               lambda x, y: (x, y, 3.0), opacity=0.10)
-    add_panel(shapes, ROOT/"dxf_simple_joinery/02d_top_simple_gotek_carrier_above_cn11_3mm.dxf",
+    add_panel(shapes, ROOT/"dxf/02d_top_gotek_carrier_above_cn11_m3_3mm.dxf",
               lambda x, y: (x, y, 69.0), opacity=0.11)
-    add_panel(shapes, ROOT/"dxf_simple_joinery/03_rear_io_simple_3mm.dxf",
-              lambda x, z: (x, 0.0, z), opacity=0.12)
-    add_panel(shapes, ROOT/"dxf_simple_joinery/06b_front_simple_gotek_oled_rotary_3mm.dxf",
-              lambda x, z: (x, D, z), opacity=0.12)
-    add_panel(shapes, ROOT/"dxf_simple_joinery/05_left_pcmcia_simple_3mm.dxf",
-              lambda y, z: (0.0, y, z), opacity=0.12)
-    add_panel(shapes, ROOT/"dxf_simple_joinery/04c_right_io_simple_gotek_usb_3mm.dxf",
-              lambda y, z: (W, y, z), opacity=0.12)
+    add_panel(shapes, ROOT/"dxf/03_rear_io_3mm.dxf",
+              lambda x, z: (PLATE_OVERHANG+x, PLATE_OVERHANG, z), opacity=0.12)
+    add_panel(shapes, ROOT/"dxf/06b_front_gotek_oled_rotary_3mm.dxf",
+              lambda x, z: (PLATE_OVERHANG+x, PLATE_OVERHANG+D, z), opacity=0.12)
+    add_panel(shapes, ROOT/"dxf/05_left_pcmcia_3mm.dxf",
+              lambda y, z: (PLATE_OVERHANG, PLATE_OVERHANG+y, z), opacity=0.12)
+    add_panel(shapes, ROOT/"dxf/04c_right_io_gotek_usb_3mm.dxf",
+              lambda y, z: (PLATE_OVERHANG+W, PLATE_OVERHANG+y, z), opacity=0.12)
 
 
 def build_scene(pcb_path: Path, view: str):
@@ -319,10 +320,12 @@ def build_scene(pcb_path: Path, view: str):
     add_enclosure(shapes)
 
     # Exact motherboard Edge.Cuts and five actual mounting holes.
-    board = [(PCB_X+x, PCB_Y+y) for x, y in parse_edge_cuts(pcb_path)]
+    board = [(PLATE_OVERHANG+PCB_X+x, PLATE_OVERHANG+PCB_Y+y)
+             for x, y in parse_edge_cuts(pcb_path)]
     add_prism(shapes, board, PCB_Z, PCB_Z+PCB_T, "#16734f", "#0d4b34", 0.96)
     for _ref, x, y, diameter in parse_mounting_holes(pcb_path):
-        pts = [(PCB_X+px, PCB_Y+py, PCB_Z+PCB_T+0.05)
+        pts = [(PLATE_OVERHANG+PCB_X+px, PLATE_OVERHANG+PCB_Y+py,
+                PCB_Z+PCB_T+0.05)
                for px, py in circle_points(x, y, diameter/2, 28)]
         shapes.append(Shape(pts, "#172724", "#07100e", 1.0, 0.4))
 
@@ -335,8 +338,9 @@ def build_scene(pcb_path: Path, view: str):
 
     # Exact project-designed carrier above CN11.  It shares the H1 and MT6
     # motherboard standoff axes; Gotek electronics remain intentionally absent.
-    add_panel(shapes, ROOT/"dxf_screws/07_gotek_carrier_3mm.dxf",
-              lambda x, y: (GOTEK_CARRIER_X+x, GOTEK_CARRIER_Y+y, 47.0),
+    add_panel(shapes, ROOT/"dxf/07_gotek_carrier_3mm.dxf",
+              lambda x, y: (PLATE_OVERHANG+GOTEK_CARRIER_X+x,
+                            PLATE_OVERHANG+GOTEK_CARRIER_Y+y, 47.0),
               fill="#87959a", opacity=0.30)
 
     if view == "front-right":
@@ -345,7 +349,7 @@ def build_scene(pcb_path: Path, view: str):
     else:
         camera = (-170.0, -220.0, 250.0)
         view_title = "rear-left"
-    title = f"A600 acrylic enclosure — simple finger joints, {view_title} view"
+    title = f"A600 acrylic enclosure — finger joints + M3 columns, {view_title} view"
     return shapes, camera, title
 
 
@@ -358,7 +362,7 @@ def main():
     args.out_dir.mkdir(parents=True, exist_ok=True)
     for view in ("front-right", "rear-left"):
         shapes, camera, title = build_scene(args.pcb, view)
-        out = args.out_dir/f"assembly_simple_{view}.svg"
+        out = args.out_dir/f"assembly_{view}.svg"
         render_svg(shapes, out, camera, title)
         print(out)
 

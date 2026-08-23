@@ -24,8 +24,7 @@ bracket installed in place of the RF modulator.
 
 ```text
 .
-├── dxf_screws/          screw-fastened CNC files at 1:1 scale
-├── dxf_simple_joinery/  simple Bramble Pi-style finger-joint variant
+├── dxf/                 production CNC files at 1:1 scale
 ├── generate_dxf.py      dependency-free parametric generator
 ├── visualize_assembly.py deterministic DXF/KiCad 3D projection
 ├── renders/             generated SVG and PNG assembly views
@@ -51,9 +50,9 @@ python visualize_assembly.py --pcb C:\path\to\Amiga600.kicad_pcb
 
 The command rebuilds both views of the finger-joint enclosure.
 
-![Front-right assembly preview](renders/assembly_simple_front-right.png)
+![Front-right assembly preview](renders/assembly_front-right.png)
 
-![Rear-left assembly preview](renders/assembly_simple_rear-left.png)
+![Rear-left assembly preview](renders/assembly_rear-left.png)
 
 > **AI disclosure:** The conceptual photorealistic image below was generated
 > by AI from the supplied assembled A600 photo. It is visibly labelled in the
@@ -75,22 +74,32 @@ is available; the visualizer does not replace them with invented models.
 
 ## Production files
 
-The `dxf_screws/` directory contains the screw-fastened variant:
+The `dxf/` directory is the only production directory. The walls are shared,
+while every top/bottom configuration has two fastening options:
 
-- `01_bottom_3mm.dxf` — bottom plate, five motherboard mounting points and
+- `*_m3_3mm.dxf` — 345 × 222 mm plates with wall-tab slots and four external
+  M3 spacer columns; this is the recommended serviceable version;
+- `*_finger_only_3mm.dxf` — 329 × 206 mm plates retained only by complementary
+  finger joints, without M3 columns.
+
+Available parts:
+
+- `01_bottom_*_3mm.dxf` — bottom plate, five motherboard mounting points and
   ventilation below the RAM expansion;
-- `01b_bottom_gotek_3mm.dxf` — compatible Gotek bottom; the carrier shares
+- `01b_bottom_gotek_*_3mm.dxf` — compatible Gotek bottom; the carrier shares
   motherboard H1/MT6 standoff axes and needs no extra bottom holes;
-- `02_top_3mm.dxf` — top plate with PiStorm16 intake and exhaust ventilation;
-- `02b_top_gotek_oled_rotary_3mm.dxf` — top with a 0.96-inch OLED window,
+- `02_top_*_3mm.dxf` — top plate with PiStorm16 intake and exhaust ventilation;
+- `02b_top_gotek_oled_rotary_*_3mm.dxf` — top with a 0.96-inch OLED window,
   rotary encoder and activity LED;
-- `02c_top_gotek_external_box_3mm.dxf` — top with two ribbon-cable passages for
+- `02c_top_gotek_external_box_*_3mm.dxf` — top with two ribbon-cable passages for
   the Ami64 external display box;
-- `02d_top_gotek_carrier_above_cn11_3mm.dxf` — unpierced top for a Gotek
+- `02d_top_gotek_carrier_above_cn11_*_3mm.dxf` — unpierced top for a Gotek
   mounted above CN11 on motherboard standoffs;
-- `03_rear_io_1mm.dxf` — power, HDMI, composite, RGB, audio, serial, parallel
-  and external floppy ports;
-- `04_right_io_3mm.dxf` — two DE-9 mouse/joystick ports;
+- `03_rear_io_3mm.dxf` — power, HDMI, composite, RGB, audio, serial, parallel
+  and external floppy ports; every rear D-sub uses one continuous
+  shell-and-screw-ear cutout;
+- `04_right_io_3mm.dxf` — two DE-9 mouse/joystick ports, each using one
+  continuous shell-and-screw-ear cutout to avoid fragile acrylic webs;
 - `04b_right_io_floppy_3mm.dxf` — alternative side panel with a generic floppy
   drive opening;
 - `04c_right_io_gotek_usb_3mm.dxf` — Gotek side panel with rear-positioned
@@ -106,22 +115,23 @@ production file contains closed contours on the `CUT` layer only. Tool-radius
 compensation is not included and must be applied on the correct side of each
 contour in CAM.
 
-All Ø3.4 mm M3 holes are **clearance holes**, not threads. Neither 1 mm nor
-3 mm acrylic is thick enough to retain an M3 thread reliably. Use through
-bolts with nuts and washers, threaded metal/nylon standoffs, or corner blocks.
-Never drive an M3 screw directly into an acrylic panel. The 1 mm rear panel
-also requires load-spreading washers and support from a bracket or standoff;
-do not countersink the 1 mm sheet.
+All Ø3.4 mm M3 holes are **clearance holes**, not threads. The acrylic is not
+thick enough to retain an M3 thread reliably. Use threaded metal/nylon
+standoffs and washers. Never drive an M3 screw directly into acrylic and do
+not countersink any panel.
 
 ## Dimensions and assembly
 
-- horizontal plate envelope: 329 × 206 mm;
+- M3 top/bottom envelope: 345 × 222 mm, including an 8 mm external rim;
+- finger-only top/bottom envelope: 329 × 206 mm;
+- wall footprint: 329 × 206 mm, located by tabs in the top/bottom slots;
 - vertical panel height: 72 mm;
 - top, bottom and side panels: 3 mm acrylic;
-- rear I/O panel: 1 mm PETG or polycarbonate is safer than brittle 1 mm PMMA;
+- all six enclosure panels: 3 mm acrylic;
 - motherboard underside: 18 mm above the bottom plate, using nylon M3
   standoffs;
-- top/bottom corner standoffs: four M3 × 72 mm;
+- top/bottom plates: four external M3 columns with 66 mm spacing length,
+  positioned outside the walls and motherboard outline;
 - H1–H3 mounting points: M3 screws installed without stressing the PCB;
 - MT5–MT6 mounting points: M3 screws with insulating washers.
 
@@ -130,16 +140,17 @@ not M3 mounting holes. MT7 is not drilled through. H1–H3 and MT5–MT6 provide
 five stable mounting points without modifying the motherboard.
 
 Standard, current front-mounted OLED/encoder, and legacy top-ribbon variants
-are provided. The carrier in `dxf_screws/07_gotek_carrier_3mm.dxf` is shared by all
-enclosure construction methods.
+are provided. The Gotek carrier is `dxf/07_gotek_carrier_3mm.dxf`.
 
-## Simple finger-joint variant
+## Finger joints and M3 assembly
 
-The `dxf_simple_joinery/` directory contains a simpler design inspired by the
+The production design is inspired by the
 [BRAMBLE Pi case](https://www.tindie.com/products/Nick/bramble-pi-raspberry-pi-case/).
-Its six panels press together directly with complementary rectangular fingers;
-there are no separate through-tenons or locking wedges. All I/O openings and
-the standard and two Gotek configurations are retained.
+Adjacent walls use complementary rectangular fingers. In the `m3` version,
+tabs along their upper and lower edges enter slots in the lid and base, and
+four M3 columns clamp the assembly. In the `finger_only` version, complementary
+fingers around the lid and base replace the slots and columns. All I/O openings
+and the standard and two Gotek configurations are retained.
 
 Every wall, including the rear panel, uses **3 mm** sheet. Fingers are roughly
 16 mm wide and the generator gives each finger/recess pair 0.12 mm total
@@ -172,11 +183,47 @@ manufacturer does not publish a manufacturing drawing, so measure the actual
 PCB hole pitch, connector centres, overall height, and standoff clearance
 before CNC. Edit the `GOTEK_*` parameters in `generate_dxf.py` if needed.
 
-Vertical panels in the screw-fastened version may be attached using 15 × 15 mm
-angle brackets or 3D-printed corner blocks. Corner holes are Ø3.4 mm clearance
-holes for M3 through-bolts; the nut or thread belongs in the bracket/standoff,
-never in 1 or 3 mm acrylic. Do not glue the panels before a trial assembly and
-D-sub plug-clearance check.
+The plates overhang every wall by 8 mm. The slots position the 329 × 206 mm
+wall assembly centrally, while the four M3 columns sit outside the walls and
+motherboard. Use pan or button-head screws with flat washers; do not
+countersink or overtighten acrylic. Dry-fit the finger joints and check D-sub
+plug clearance before final assembly.
+
+## Mechanical BOM
+
+This list covers the recommended `*_m3_3mm.dxf` plates: 345 × 222 mm
+top/bottom plates, finger-jointed walls, four external columns, and the
+motherboard 18 mm above the bottom plate. Omit the top-to-bottom hardware when
+using the `finger_only` plates.
+
+### Top-to-bottom connection
+
+| Qty | Part | Requirements / notes |
+|---:|---|---|
+| 4 | M3 × 66 mm female–female threaded spacer | Aluminium or brass, body no wider than 6 mm. This is the clear distance between two 3 mm plates in the 72 mm enclosure. |
+| 8 | M3 × 8 mm screw | Pan or button head; one above and one below each column. Do not use countersunk screws. |
+| 8 | M3 flat washer | Plastic or metal, 7–8 mm outside diameter; always place one between each screw head and the acrylic. |
+| 4 | Rubber foot, at least 4 mm high | Provides clearance for the lower screw heads and reduces vibration transfer. |
+
+As an alternative to ready-made spacers, use four M3 threaded-rod sections,
+four smooth 66 mm sleeves with at least 3.2 mm inside diameter, eight M3 cap
+nuts, and eight M3 washers. Cut the rod only after a trial assembly; it must
+not protrude into the enclosure.
+
+### Motherboard mounting
+
+| Qty | Part | Requirements / notes |
+|---:|---|---|
+| 5 | M3 × 18 mm female–female spacer | Nylon recommended; used at H1–H3 and MT5–MT6. |
+| 10 | M3 × 6 mm screw | One below and one above every motherboard spacer. |
+| 10 | M3 insulating washer | Nylon or fibre; mandatory at MT5 and MT6 and recommended at every mounting point. |
+
+Do not buy self-tapping acrylic screws or countersunk screws. The 66 mm
+dimension is measured between the inner faces of the plates; adding both 3 mm
+plates gives the 72 mm overall height. If an exact 66 mm female–female spacer
+is unavailable, use an M3 threaded rod inside a 66 mm smooth sleeve. Select
+the Gotek carrier hardware only after measuring the actual PCB and its required
+height above A600Reborn.
 
 ## HDMI and FrameThrower
 
@@ -197,7 +244,7 @@ drive, HDMI bracket, RAM expansion or Gotek revision. Make a trial rear panel
 from 1 mm cardboard or HDF and verify:
 
 1. Connector centre height — this design uses 26.6 mm from the lower panel
-   edge in the screw-fastened variant.
+   edge.
 2. The 16.0 × 7.5 mm HDMI aperture and its centre position.
 3. At least 15 mm clearance below the motherboard for the RAM expansion.
 4. Floppy slot position before using the `04b` panel.

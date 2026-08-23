@@ -12,13 +12,16 @@ from math import cos, pi, sin
 from pathlib import Path
 
 
-OUT = Path(__file__).with_name("dxf_screws")
-OUT_SIMPLE = Path(__file__).with_name("dxf_simple_joinery")
+OUT = Path(__file__).with_name("dxf")
 
 # Enclosure envelope and assembly assumptions.
 W = 329.0
 D = 206.0
 H = 72.0
+M3_PLATE_OVERHANG = 8.0
+M3_PLATE_W = W + 2 * M3_PLATE_OVERHANG
+M3_PLATE_D = D + 2 * M3_PLATE_OVERHANG
+M3_POST_EDGE = 4.5
 PCB_X = 6.0
 PCB_Y = 6.0
 PCB_Z = 18.0          # underside of PCB above the bottom plate
@@ -153,6 +156,55 @@ def corner_holes(width, height, edge=7.0, diameter=3.4):
     ]
 
 
+def translate_entity(entity, dx, dy):
+    if entity.kind == "CIRCLE":
+        x, y, radius = entity.data
+        return Entity("CIRCLE", (x + dx, y + dy, radius), entity.layer)
+    return Entity("POLY", tuple((x + dx, y + dy) for x, y in entity.data),
+                  entity.layer)
+
+
+def wall_tab_slots(length, horizontal, fixed):
+    """Slots for wall tabs; recessed end segments keep corners unbroken."""
+    breaks = finger_transitions(length, finger_count(length), True)
+    slots = []
+    for i, (start, end) in enumerate(zip(breaks, breaks[1:])):
+        if i % 2 == 0:
+            continue
+        start -= SIMPLE_FINGER_CLEARANCE / 2
+        end += SIMPLE_FINGER_CLEARANCE / 2
+        if horizontal:
+            slots.append(rounded_rect(
+                M3_PLATE_OVERHANG + (start + end) / 2, fixed,
+                end - start, SIMPLE_SHEET_T + SIMPLE_FINGER_CLEARANCE, 0.3))
+        else:
+            slots.append(rounded_rect(
+                fixed, M3_PLATE_OVERHANG + (start + end) / 2,
+                SIMPLE_SHEET_T + SIMPLE_FINGER_CLEARANCE, end - start, 0.3))
+    return slots
+
+
+def m3_joinery_plate(base_entities):
+    """Add wall-tab slots and external M3 columns clear of the motherboard."""
+    shifted = [translate_entity(entity, M3_PLATE_OVERHANG,
+                                M3_PLATE_OVERHANG)
+               for entity in base_entities[5:]]
+    rear_y = M3_PLATE_OVERHANG
+    front_y = M3_PLATE_OVERHANG + D
+    left_x = M3_PLATE_OVERHANG
+    right_x = M3_PLATE_OVERHANG + W
+    return [
+        panel_outline(M3_PLATE_W, M3_PLATE_D),
+        *corner_holes(M3_PLATE_W, M3_PLATE_D,
+                      edge=M3_POST_EDGE, diameter=3.4),
+        *wall_tab_slots(W, True, rear_y),
+        *wall_tab_slots(W, True, front_y),
+        *wall_tab_slots(D, False, left_x),
+        *wall_tab_slots(D, False, right_x),
+        *shifted,
+    ]
+
+
 def write_dxf(path: Path, entities: list[Entity]):
     def pair(code, value):
         lines.extend((str(code), str(value)))
@@ -194,7 +246,7 @@ def write_dxf(path: Path, entities: list[Entity]):
     path.write_text("\n".join(lines) + "\n", encoding="ascii")
 
 
-def bottom(include_gotek=False):
+def bottom(include_gotek=False, m3_columns=True):
     e = [panel_outline(W, D), *corner_holes(W, D)]
     # A600Reborn mounting coordinates taken directly from Amiga600.kicad_pcb.
     # H1, H2, H3 are 3.2 mm NPTH; MT5 and MT6 are 3.5 mm plated holes.
@@ -211,10 +263,12 @@ def bottom(include_gotek=False):
         e.append(rounded_rect(91.0, float(y), 104.0, 3.0, 1.5))
     # The Gotek carrier shares the H1/MT6 motherboard standoff axes, so the
     # bottom plate needs no separate Gotek mounting holes.
-    return e
+    if m3_columns:
+        return m3_joinery_plate(e)
+    return [finger_panel_outline(W, D, False, False), *e[5:]]
 
 
-def top(gotek_controls=False, gotek_external_box=False):
+def top(gotek_controls=False, gotek_external_box=False, m3_columns=True):
     e = [panel_outline(W, D), *corner_holes(W, D)]
     # Broad intake field above the PiStorm16 CM4 30 mm active cooler.  Its
     # coverage deliberately exceeds the photographed heatsink envelope.
@@ -238,12 +292,14 @@ def top(gotek_controls=False, gotek_external_box=False):
         # external box and two flat cables pass through the top panel.
         e.append(rounded_rect(247.0, 178.0, 32.0, 2.2, 1.1))
         e.append(rounded_rect(286.0, 178.0, 14.0, 2.2, 1.1))
-    return e
+    if m3_columns:
+        return m3_joinery_plate(e)
+    return [finger_panel_outline(W, D, False, False), *e[5:]]
 
 
-def top_gotek_carrier():
+def top_gotek_carrier(m3_columns=True):
     """Unpierced top above a Gotek carrier mounted to motherboard standoffs."""
-    return top()
+    return top(m3_columns=m3_columns)
 
 
 def rear():
@@ -255,26 +311,67 @@ def rear():
     e.append(rounded_rect(PCB_X + 39.878, IO_Z, 16.0, 7.5, 1.0))   # HDMI flex
     e.append(circle(PCB_X + 63.694, IO_Z, 10.5))                   # composite
 
-    dsub(e, PCB_X + 96.779, IO_Z, shell_w=37.5, mount_pitch=44.33) # RGB DB23
+    dsub_joined(e, PCB_X + 96.779, IO_Z,
+                shell_w=37.5, mount_pitch=44.33)                   # RGB DB23
     e.append(circle(PCB_X + 129.734, IO_Z, 10.5))                  # audio R
     e.append(circle(PCB_X + 142.434, IO_Z, 10.5))                  # audio L
-    dsub(e, PCB_X + 177.656, IO_Z, shell_w=40.5, mount_pitch=47.10)# serial DB25
-    dsub(e, PCB_X + 234.586, IO_Z, shell_w=40.5, mount_pitch=47.10)# parallel DB25
-    dsub(e, PCB_X + 289.809, IO_Z, shell_w=37.5, mount_pitch=44.33)# floppy DB23
+    dsub_joined(e, PCB_X + 177.656, IO_Z,
+                shell_w=40.5, mount_pitch=47.10)                  # serial DB25
+    dsub_joined(e, PCB_X + 234.586, IO_Z,
+                shell_w=40.5, mount_pitch=47.10)                  # parallel DB25
+    dsub_joined(e, PCB_X + 289.809, IO_Z,
+                shell_w=37.5, mount_pitch=44.33)                  # floppy DB23
     return e
 
 
-def dsub(e, cx, cy, shell_w, mount_pitch):
-    e.append(rounded_rect(cx, cy, shell_w, 12.5, 2.0))
-    e.append(circle(cx - mount_pitch / 2, cy, 3.6))
-    e.append(circle(cx + mount_pitch / 2, cy, 3.6))
+def dsub_joined(e, cx, cy, shell_w, mount_pitch, height=12.5,
+                screw_diameter=3.6, corner_radius=2.0, steps=5):
+    """Add one cutout joining the D-sub shell opening to both screw ears."""
+    hw = shell_w / 2.0
+    hh = height / 2.0
+    sr = screw_diameter / 2.0
+    cr = min(corner_radius, hw, hh)
+    mp = mount_pitch / 2.0
+    lobe_steps = max(6, steps + steps % 2)
+    pts = []
+
+    def arc(ox, oy, start, end):
+        for i in range(steps + 1):
+            angle = (start + (end - start) * i / steps) * pi / 180.0
+            pts.append((cx + ox + cr * cos(angle),
+                        cy + oy + cr * sin(angle)))
+
+    pts.append((cx - hw + cr, cy + hh))
+    pts.append((cx + hw - cr, cy + hh))
+    arc(hw - cr, hh - cr, 90, 0)
+    pts.append((cx + hw, cy + sr))
+    pts.append((cx + mp, cy + sr))
+    for i in range(lobe_steps + 1):
+        angle = (90 - 180 * i / lobe_steps) * pi / 180.0
+        pts.append((cx + mp + sr * cos(angle), cy + sr * sin(angle)))
+    pts.append((cx + hw, cy - sr))
+    pts.append((cx + hw, cy - hh + cr))
+    arc(hw - cr, -hh + cr, 0, -90)
+    pts.append((cx - hw + cr, cy - hh))
+    arc(-hw + cr, -hh + cr, -90, -180)
+    pts.append((cx - hw, cy - sr))
+    pts.append((cx - mp, cy - sr))
+    for i in range(lobe_steps + 1):
+        angle = (-90 - 180 * i / lobe_steps) * pi / 180.0
+        pts.append((cx - mp + sr * cos(angle), cy + sr * sin(angle)))
+    pts.append((cx - hw, cy + sr))
+    pts.append((cx - hw, cy + hh - cr))
+    arc(-hw + cr, hh - cr, 180, 90)
+    e.append(poly(reversed(pts)))
 
 
 def right(include_floppy=False):
     e = [panel_outline(D, H), *corner_holes(D, H, edge=7.0, diameter=3.4)]
     # DE-9 centres: module anchors plus the 5.54 mm local face-centre offset.
+    # Each shell and its screw ears form one contour; separate circles leave
+    # fragile acrylic webs after kerf compensation.
     for s in (PCB_Y + 117.554, PCB_Y + 149.558):
-        dsub(e, s, IO_Z, shell_w=20.5, mount_pitch=25.0)
+        dsub_joined(e, s, IO_Z, shell_w=20.5, mount_pitch=25.0)
     if include_floppy:
         # Optional generic side slot.  Verify against the particular drive;
         # the motherboard repository does not define drive mechanics.
@@ -314,36 +411,19 @@ def gotek_carrier():
     return e
 
 
-def simple_plate(base_entities):
-    """Replace a horizontal panel outline/fasteners with simple finger joints."""
-    return [finger_panel_outline(W, D, True, True), *base_entities[5:]]
-
-
-def simple_bottom(include_gotek=False):
-    return simple_plate(bottom(include_gotek))
-
-
-def simple_top(gotek_controls=False, gotek_external_box=False):
-    return simple_plate(top(gotek_controls, gotek_external_box))
-
-
-def simple_top_gotek_carrier():
-    return simple_plate(top_gotek_carrier())
-
-
-def simple_rear():
+def joined_rear():
     # Keep the production convention explicit: viewed from the front of the
     # Amiga, the power inlet is at the left end of the rear panel (small X).
     base = rear()
-    return [finger_panel_outline(W, H, False, True), *base[5:]]
+    return [finger_panel_outline(W, H, True, True), *base[5:]]
 
 
-def simple_front(gotek_controls=False):
+def joined_front(gotek_controls=False):
     base = front(gotek_controls)
-    return [finger_panel_outline(W, H, False, True), *base[5:]]
+    return [finger_panel_outline(W, H, True, True), *base[5:]]
 
 
-def simple_side(side, gotek=False, floppy=False):
+def joined_side(side, gotek=False, floppy=False):
     if side == "left":
         base = left()
     elif side == "right":
@@ -351,7 +431,7 @@ def simple_side(side, gotek=False, floppy=False):
     else:
         raise ValueError(side)
     # Vertical phase is complementary to front/rear corner fingers.
-    return [finger_panel_outline(D, H, False, False), *base[5:]]
+    return [finger_panel_outline(D, H, True, False), *base[5:]]
 
 
 def left():
@@ -376,52 +456,37 @@ def front(gotek_controls=False):
 
 def main():
     OUT.mkdir(exist_ok=True)
-    OUT_SIMPLE.mkdir(exist_ok=True)
     parts = {
-        "01_bottom_3mm.dxf": bottom(False),
-        "01b_bottom_gotek_3mm.dxf": bottom(True),
-        "02_top_3mm.dxf": top(),
-        "02b_top_gotek_oled_rotary_3mm.dxf": top(gotek_controls=True),
-        "02c_top_gotek_external_box_3mm.dxf": top(gotek_external_box=True),
-        "02d_top_gotek_carrier_above_cn11_3mm.dxf": top_gotek_carrier(),
-        "03_rear_io_1mm.dxf": rear(),
-        "04_right_io_3mm.dxf": right(False),
-        "04b_right_io_floppy_3mm.dxf": right(True),
-        "04c_right_io_gotek_usb_3mm.dxf": right_gotek(),
-        "05_left_pcmcia_3mm.dxf": left(),
-        "06_front_3mm.dxf": front(),
-        "06b_front_gotek_oled_rotary_3mm.dxf": front(gotek_controls=True),
+        "01_bottom_m3_3mm.dxf": bottom(False, True),
+        "01_bottom_finger_only_3mm.dxf": bottom(False, False),
+        "01b_bottom_gotek_m3_3mm.dxf": bottom(True, True),
+        "01b_bottom_gotek_finger_only_3mm.dxf": bottom(True, False),
+        "02_top_m3_3mm.dxf": top(m3_columns=True),
+        "02_top_finger_only_3mm.dxf": top(m3_columns=False),
+        "02b_top_gotek_oled_rotary_m3_3mm.dxf":
+            top(gotek_controls=True, m3_columns=True),
+        "02b_top_gotek_oled_rotary_finger_only_3mm.dxf":
+            top(gotek_controls=True, m3_columns=False),
+        "02c_top_gotek_external_box_m3_3mm.dxf":
+            top(gotek_external_box=True, m3_columns=True),
+        "02c_top_gotek_external_box_finger_only_3mm.dxf":
+            top(gotek_external_box=True, m3_columns=False),
+        "02d_top_gotek_carrier_above_cn11_m3_3mm.dxf":
+            top_gotek_carrier(True),
+        "02d_top_gotek_carrier_above_cn11_finger_only_3mm.dxf":
+            top_gotek_carrier(False),
+        "03_rear_io_3mm.dxf": joined_rear(),
+        "04_right_io_3mm.dxf": joined_side("right", False),
+        "04b_right_io_floppy_3mm.dxf": joined_side("right", floppy=True),
+        "04c_right_io_gotek_usb_3mm.dxf": joined_side("right", True),
+        "05_left_pcmcia_3mm.dxf": joined_side("left"),
+        "06_front_3mm.dxf": joined_front(),
+        "06b_front_gotek_oled_rotary_3mm.dxf": joined_front(gotek_controls=True),
         "07_gotek_carrier_3mm.dxf": gotek_carrier(),
     }
     for name, entities in parts.items():
         write_dxf(OUT / name, entities)
         print(f"{name}: {len(entities)} closed contours")
-
-    simple_parts = {
-        "01_bottom_simple_3mm.dxf": simple_bottom(False),
-        "01b_bottom_simple_gotek_3mm.dxf": simple_bottom(True),
-        "02_top_simple_3mm.dxf": simple_top(),
-        "02b_top_simple_gotek_oled_rotary_3mm.dxf":
-            simple_top(gotek_controls=True),
-        "02c_top_simple_gotek_external_box_3mm.dxf":
-            simple_top(gotek_external_box=True),
-        "02d_top_simple_gotek_carrier_above_cn11_3mm.dxf":
-            simple_top_gotek_carrier(),
-        "03_rear_io_simple_3mm.dxf": simple_rear(),
-        "04_right_io_simple_3mm.dxf": simple_side("right", False),
-        "04b_right_io_simple_floppy_3mm.dxf":
-            simple_side("right", floppy=True),
-        "04c_right_io_simple_gotek_usb_3mm.dxf":
-            simple_side("right", True),
-        "05_left_pcmcia_simple_3mm.dxf": simple_side("left"),
-        "06_front_simple_3mm.dxf": simple_front(),
-        "06b_front_simple_gotek_oled_rotary_3mm.dxf":
-            simple_front(gotek_controls=True),
-        "07_gotek_carrier_3mm.dxf": gotek_carrier(),
-    }
-    for name, entities in simple_parts.items():
-        write_dxf(OUT_SIMPLE / name, entities)
-        print(f"simple_joinery/{name}: {len(entities)} closed contours")
 
 
 if __name__ == "__main__":

@@ -23,8 +23,7 @@ modulatora RF.
 
 ```text
 .
-├── dxf_screws/          wariant skręcany, pliki CNC w skali 1:1
-├── dxf_simple_joinery/  prosty wariant finger-joint w stylu Bramble Pi
+├── dxf/                 docelowe pliki CNC w skali 1:1
 ├── generate_dxf.py      parametryczny generator bez zależności zewnętrznych
 ├── visualize_assembly.py deterministyczny rzut 3D z DXF i KiCad
 ├── renders/             wygenerowane widoki SVG i PNG
@@ -33,7 +32,7 @@ modulatora RF.
 └── CZYTAJTO.md          dokumentacja polska
 ```
 
-Pliki w `dxf_screws/` są celowo przechowywane w repozytorium, żeby można było wysłać
+Pliki w `dxf/` są celowo przechowywane w repozytorium, żeby można było wysłać
 je do wykonawcy bez instalowania Pythona. Po zmianie parametrów wygeneruj je
 ponownie poleceniem:
 
@@ -50,9 +49,9 @@ python visualize_assembly.py --pcb C:\ścieżka\do\Amiga600.kicad_pcb
 
 Polecenie odtwarza oba widoki obudowy finger-joint.
 
-![Podgląd z przodu i prawej](renders/assembly_simple_front-right.png)
+![Podgląd z przodu i prawej](renders/assembly_front-right.png)
 
-![Podgląd z tyłu i lewej](renders/assembly_simple_rear-left.png)
+![Podgląd z tyłu i lewej](renders/assembly_rear-left.png)
 
 > **Informacja o AI:** Poniższy koncepcyjny obraz fotorealistyczny został
 > wygenerowany przez AI na podstawie dostarczonego zdjęcia złożonej A600.
@@ -76,21 +75,31 @@ modelami.
 
 ## Pliki do produkcji
 
-W katalogu `dxf_screws/` znajduje się wariant skręcany:
+Katalog `dxf/` jest jedynym katalogiem produkcyjnym. Ściany są wspólne, a każda
+konfiguracja góry i dna ma dwa sposoby mocowania:
 
-- `01_bottom_3mm.dxf` — dno, pięć punktów montażowych PCB i nawiew pod RAM;
-- `01b_bottom_gotek_3mm.dxf` — zgodne dno wariantu Gotek; nośnik korzysta z
+- `*_m3_3mm.dxf` — płyty 345 × 222 mm ze szczelinami na wypusty ścian i
+  czterema zewnętrznymi kolumnami dystansowymi M3; zalecany wariant serwisowy;
+- `*_finger_only_3mm.dxf` — płyty 329 × 206 mm mocowane wyłącznie
+  komplementarnymi połączeniami palcowymi, bez kolumn M3.
+
+Dostępne elementy:
+
+- `01_bottom_*_3mm.dxf` — dno, pięć punktów montażowych PCB i nawiew pod RAM;
+- `01b_bottom_gotek_*_3mm.dxf` — zgodne dno wariantu Gotek; nośnik korzysta z
   osi dystansów płyty H1/MT6, więc nie wymaga dodatkowych otworów w dnie;
-- `02_top_3mm.dxf` — góra, nawiew PiStorm16 i wylot po przeciwnej stronie;
-- `02b_top_gotek_oled_rotary_3mm.dxf` — góra z OLED-em 0,96 cala,
+- `02_top_*_3mm.dxf` — góra, nawiew PiStorm16 i wylot po przeciwnej stronie;
+- `02b_top_gotek_oled_rotary_*_3mm.dxf` — góra z OLED-em 0,96 cala,
   enkoderem i diodą aktywności;
-- `02c_top_gotek_external_box_3mm.dxf` — góra z dwoma przepustami taśm,
+- `02c_top_gotek_external_box_*_3mm.dxf` — góra z dwoma przepustami taśm,
   zgodna z zewnętrznym pudełkiem dostarczanym przez Ami64;
-- `02d_top_gotek_carrier_above_cn11_3mm.dxf` — pełna góra dla Goteka
+- `02d_top_gotek_carrier_above_cn11_*_3mm.dxf` — pełna góra dla Goteka
   zamontowanego nad CN11 na dystansach płyty;
-- `03_rear_io_1mm.dxf` — zasilanie, HDMI, composite, RGB, audio, serial,
-  parallel i external floppy;
-- `04_right_io_3mm.dxf` — dwa porty joystick/mouse DE-9;
+- `03_rear_io_3mm.dxf` — zasilanie, HDMI, composite, RGB, audio, serial,
+  parallel i external floppy; każdy tylny D-sub ma jeden wspólny kontur
+  gniazda i uszu śrub;
+- `04_right_io_3mm.dxf` — dwa porty joystick/mouse DE-9; każdy ma jeden
+  wspólny kontur gniazda i uszu śrub, bez kruchych mostków plexi;
 - `04b_right_io_floppy_3mm.dxf` — alternatywa z ogólnym otworem napędu;
 - `04c_right_io_gotek_usb_3mm.dxf` — panel Goteka z USB-A w tylnej strefie
   oraz dwoma otworami 6,5 mm na przyciski sterujące;
@@ -106,20 +115,21 @@ kompensacji średnicy frezu — operator CAM powinien ustawić ją po właściwe
 stronie konturu.
 
 Wszystkie otwory Ø3,4 mm pod M3 są **otworami przelotowymi**, a nie gwintami.
-Plexi 1 mm ani 3 mm nie utrzyma pewnie gwintu M3. Należy stosować śruby
-przelotowe z nakrętkami i podkładkami, gwintowane dystanse metalowe/nylonowe
-albo kostki narożne. Nie wolno wkręcać M3 bezpośrednio w plexi. Panel tylny
-1 mm wymaga również podkładek rozkładających nacisk i podparcia kątownikiem
-lub dystansem; nie należy go pogłębiać pod łeb stożkowy.
+Plexi nie utrzyma pewnie gwintu M3. Należy stosować gwintowane dystanse
+metalowe/nylonowe i podkładki. Nie wolno wkręcać M3 bezpośrednio w plexi ani
+wykonywać pogłębień pod łeb stożkowy.
 
 ## Wymiary i montaż
 
-- gabaryt zewnętrzny płyt poziomych: 329 × 206 mm;
+- gabaryt góry/dna M3: 345 × 222 mm, w tym zewnętrzny rant 8 mm;
+- gabaryt góry/dna bez dystansów: 329 × 206 mm;
+- obrys ścian: 329 × 206 mm, ustalany wypustami w szczelinach góry i dna;
 - wysokość paneli pionowych: 72 mm;
 - góra, dół i boki: plexi 3 mm;
-- tył I/O: PETG/poliwęglan 1 mm jest bezpieczniejszy od kruchej plexi 1 mm;
+- wszystkie sześć paneli obudowy: plexi 3 mm;
 - spód PCB: 18 mm nad dnem, dystanse nylonowe M3;
-- płyty góra/dół: cztery dystanse narożne M3, długość 72 mm;
+- góra/dół: cztery zewnętrzne kolumny M3 o długości dystansowej 66 mm,
+  poza ścianami i obrysem płyty głównej;
 - otwory w H1–H3: śruba M3 bez naprężania PCB;
 - otwory MT5–MT6: śruba M3 z podkładką izolacyjną.
 
@@ -128,16 +138,18 @@ M3. MT7 nie ma przewiercenia. Pięć zastosowanych punktów daje stabilne podpar
 bez przerabiania płyty.
 
 Dostępne są wersje zwykła, aktualna z OLED-em/enkoderem we froncie oraz starsze
-warianty prowadzenia przewodów przez pokrywę. Nośnik Goteka
-`dxf_screws/07_gotek_carrier_3mm.dxf` jest wspólny dla wszystkich sposobów łączenia.
+warianty prowadzenia przewodów przez pokrywę. Nośnik Goteka znajduje się w
+`dxf/07_gotek_carrier_3mm.dxf`.
 
-## Proste połączenia finger-joint
+## Połączenia finger-joint i montaż M3
 
-Katalog `dxf_simple_joinery/` zawiera prostszą wersję wzorowaną na
+Docelowa konstrukcja jest wzorowana na
 [obudowie BRAMBLE Pi](https://www.tindie.com/products/Nick/bramble-pi-raspberry-pi-case/).
-Sześć płyt łączy się bez dodatkowych klinów: prostokątne palce na każdej
-krawędzi wchodzą bezpośrednio w komplementarne wycięcia sąsiedniej płyty.
-Zachowano wszystkie otwory I/O oraz zwykłe i oba warianty Goteka.
+Sąsiednie ściany łączą się komplementarnymi palcami. W wersji `m3` wypusty na
+ich górnej i dolnej krawędzi wchodzą w szczeliny pokrywy i dna, a cztery
+kolumny M3 dociskają cały zespół. W wersji `finger_only` szczeliny i kolumny
+zastępują komplementarne palce na obwodzie góry i dna. Zachowano wszystkie
+otwory I/O oraz zwykłe i oba warianty Goteka.
 
 Wszystkie ściany, łącznie z tylną, są przeznaczone na arkusz **3 mm**. Palce
 mają około 16 mm szerokości, a generator dodaje 0,12 mm całkowitego luzu na
@@ -170,11 +182,47 @@ rysunku wykonawczego, dlatego przed CNC trzeba zmierzyć rzeczywisty rozstaw
 otworów PCB, środki złączy, całkowitą wysokość oraz prześwit nad płytą. W razie
 potrzeby należy zmienić parametry `GOTEK_*` w `generate_dxf.py`.
 
-Panele pionowe wariantu skręcanego najlepiej łączyć z płytami kątownikami
-15 × 15 mm albo kostkami drukowanymi 3D. Otwory narożne Ø3,4 mm są wyłącznie
-przelotowe; nakrętka lub gwint musi znajdować się w kątowniku/dystansie, nigdy
-w plexi 1 lub 3 mm. Nie kleić boków przed próbnym złożeniem i sprawdzeniem
-wtyków D-sub.
+Płyty wystają po 8 mm poza każdą ścianę. Szczeliny ustawiają zespół ścian
+329 × 206 mm centralnie, a cztery kolumny M3 znajdują się poza ścianami i
+obrysem płyty głównej. Stosować łby walcowe lub soczewkowe i płaskie
+podkładki; nie pogłębiać otworów ani nie dokręcać plexi na siłę. Przed montażem
+końcowym złożyć całość na sucho i sprawdzić miejsce na wtyki D-sub.
+
+## BOM mechaniczny
+
+Lista dotyczy zalecanych płyt `*_m3_3mm.dxf`: góry i dna 345 × 222 mm, ścian
+finger-joint, czterech zewnętrznych kolumn oraz płyty głównej 18 mm nad dnem.
+Przy płytach `finger_only` należy pominąć elementy z sekcji połączenia góry z
+dnem.
+
+### Połączenie góry z dnem
+
+| Liczba | Element | Wymagania / uwagi |
+|---:|---|---|
+| 4 | Dystans gwintowany żeński–żeński M3 × 66 mm | Aluminium lub mosiądz, korpus maks. 6 mm. Jest to wolna odległość między dwiema płytami 3 mm w obudowie o wysokości 72 mm. |
+| 8 | Śruba M3 × 8 mm | Łeb walcowy albo soczewkowy; po jednej od góry i od spodu każdej kolumny. Bez łba stożkowego. |
+| 8 | Podkładka płaska M3 | Tworzywo lub metal, średnica zewnętrzna 7–8 mm; zawsze pomiędzy łbem śruby a plexi. |
+| 4 | Nóżka gumowa, wysokość co najmniej 4 mm | Zapewnia odstęp dla dolnych łbów śrub i ogranicza przenoszenie drgań. |
+
+Alternatywa dla gotowych dystansów: cztery odcinki pręta gwintowanego M3,
+cztery gładkie tuleje 66 mm o średnicy wewnętrznej co najmniej 3,2 mm, osiem
+nakrętek kołpakowych M3 oraz osiem podkładek M3. Pręt należy dociąć po próbnym
+złożeniu; nie może wystawać do wnętrza obudowy.
+
+### Montaż płyty głównej
+
+| Liczba | Element | Wymagania / uwagi |
+|---:|---|---|
+| 5 | Dystans żeński–żeński M3 × 18 mm | Zalecany nylon; punkty H1–H3 i MT5–MT6. |
+| 10 | Śruba M3 × 6 mm | Po jednej od spodu i od góry każdego dystansu. |
+| 10 | Podkładka izolacyjna M3 | Nylon lub włókno; obowiązkowo przy MT5 i MT6, zalecana we wszystkich punktach. |
+
+Nie kupować wkrętów samogwintujących do plexi ani śrub z łbem stożkowym.
+Długość 66 mm mierzy się pomiędzy wewnętrznymi powierzchniami płyt; po dodaniu
+dwóch płyt 3 mm całkowita wysokość wynosi 72 mm. Jeżeli dokładny dystans
+żeński–żeński 66 mm nie jest dostępny, użyć pręta gwintowanego M3 w gładkiej
+tulei 66 mm. Mocowania nośnika Goteka należy dobrać dopiero po pomiarze
+rzeczywistej płytki i jej wysokości nad A600Reborn.
 
 ## HDMI i FrameThrower
 
