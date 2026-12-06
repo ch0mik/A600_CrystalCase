@@ -37,6 +37,13 @@ GOTEK_CARRIER_D = 95.0
 GOTEK_USB_Y = 62.0
 GOTEK_BUTTON_Y = (86.0, 98.0)
 GOTEK_FACE_Z = 50.0
+GTI_MOUNT_CENTER = (249.0, 36.0)
+# Estimated from the rear photo relative to the 94.5 x 62 mm housing.
+GTI_MOUNT_PITCH = (85.6, 52.5)
+GTI_MOUNT_DIAMETER = 3.4
+# Mirror the rear view for the panel as seen from outside the enclosure.
+GTI_USB_OFFSET = (-34.5, 4.7)
+GTI_USB_SIZE = (7.0, 13.0)  # Clearance for the vertical USB-C plug body.
 
 # Bramble-style finger joints.  Each edge is divided into an odd number of
 # roughly 16 mm sections so reversing an edge keeps the same phase.  The small
@@ -109,13 +116,14 @@ def finger_transitions(length, count, recessed_first):
     return positions
 
 
-def finger_edge(points, start, end, inward, recessed_first):
+def finger_edge(points, start, end, inward, recessed_first, corner_inset):
     """Append one axis-aligned, internally notched finger-joint edge."""
     x0, y0 = start
     x1, y1 = end
     length = abs(x1 - x0) + abs(y1 - y0)
     count = finger_count(length)
     breaks = finger_transitions(length, count, recessed_first)
+    breaks[0] = corner_inset
     dx = (x1 - x0) / length
     dy = (y1 - y0) / length
     ix, iy = inward
@@ -124,26 +132,28 @@ def finger_edge(points, start, end, inward, recessed_first):
         offset = SIMPLE_SHEET_T if recessed else 0.0
         sx = x0 + dx * breaks[i] + ix * offset
         sy = y0 + dy * breaks[i] + iy * offset
-        ex = x0 + dx * breaks[i + 1] + ix * offset
-        ey = y0 + dy * breaks[i + 1] + iy * offset
-        if points[-1] != (sx, sy):
-            points.append((sx, sy))
-        points.append((ex, ey))
+        points.append((sx, sy))
+        if i < count - 1:
+            ex = x0 + dx * breaks[i + 1] + ix * offset
+            ey = y0 + dy * breaks[i + 1] + iy * offset
+            points.append((ex, ey))
 
 
 def finger_panel_outline(width, height, horizontal_recessed, vertical_recessed):
     """Closed Bramble-style outline with complementary fingers on all edges."""
-    points = [(0.0, 0.0)]
+    # Each edge ends at the next edge's first point.  Inset that corner
+    # along the edge when its neighbour is recessed, keeping the finger pitch.
+    points = []
+    horizontal_inset = SIMPLE_SHEET_T if horizontal_recessed else 0.0
+    vertical_inset = SIMPLE_SHEET_T if vertical_recessed else 0.0
     finger_edge(points, (0.0, 0.0), (width, 0.0), (0.0, 1.0),
-                horizontal_recessed)
+                horizontal_recessed, vertical_inset)
     finger_edge(points, (width, 0.0), (width, height), (-1.0, 0.0),
-                vertical_recessed)
+                vertical_recessed, horizontal_inset)
     finger_edge(points, (width, height), (0.0, height), (0.0, -1.0),
-                horizontal_recessed)
+                horizontal_recessed, vertical_inset)
     finger_edge(points, (0.0, height), (0.0, 0.0), (1.0, 0.0),
-                vertical_recessed)
-    if points[-1] == points[0]:
-        points.pop()  # POLYLINE's closed flag supplies this final segment.
+                vertical_recessed, horizontal_inset)
     return poly(points)
 
 
@@ -423,6 +433,19 @@ def joined_front(gotek_controls=False):
     return [finger_panel_outline(W, H, True, True), *base[5:]]
 
 
+def joined_front_gti():
+    cx, cy = GTI_MOUNT_CENTER
+    half_width, half_height = (pitch / 2 for pitch in GTI_MOUNT_PITCH)
+    return [
+        finger_panel_outline(W, H, True, True),
+        rounded_rect(cx + GTI_USB_OFFSET[0], cy + GTI_USB_OFFSET[1],
+                     *GTI_USB_SIZE, radius=1.0),
+        *(circle(x, y, GTI_MOUNT_DIAMETER)
+          for x in (cx - half_width, cx + half_width)
+          for y in (cy - half_height, cy + half_height)),
+    ]
+
+
 def joined_side(side, gotek=False, floppy=False):
     if side == "left":
         base = left()
@@ -441,51 +464,61 @@ def left():
     return e
 
 
+def front_vents(end):
+    return [rounded_rect(float(x), 22.0, 8.0, 3.0, 1.5)
+            for x in range(54, end, 16)]
+
+
+def front_leds():
+    return circle(299.0, 22.0, 3.2), circle(310.0, 22.0, 3.2)
+
+
 def front(gotek_controls=False):
-    e = [panel_outline(W, H), *corner_holes(W, H, edge=7.0, diameter=3.4)]
     vent_end = 215 if gotek_controls else 276
-    for x in range(54, vent_end, 16):
-        e.append(rounded_rect(float(x), 22.0, 8.0, 3.0, 1.5))
+    e = [panel_outline(W, H), *corner_holes(W, H, edge=7.0, diameter=3.4),
+         *front_vents(vent_end)]
     if gotek_controls:
         e.append(rounded_rect(242.0, 42.0, 28.0, 15.0, 1.0))
         e.append(circle(276.0, 42.0, 7.5))
     # Optional power / floppy activity LED apertures.
-    e.extend((circle(299.0, 22.0, 3.2), circle(310.0, 22.0, 3.2)))
+    e.extend(front_leds())
     return e
 
 
 def main():
-    OUT.mkdir(exist_ok=True)
     parts = {
-        "01_bottom_m3_3mm.dxf": bottom(False, True),
-        "01_bottom_finger_only_3mm.dxf": bottom(False, False),
-        "01b_bottom_gotek_m3_3mm.dxf": bottom(True, True),
-        "01b_bottom_gotek_finger_only_3mm.dxf": bottom(True, False),
-        "02_top_m3_3mm.dxf": top(m3_columns=True),
-        "02_top_finger_only_3mm.dxf": top(m3_columns=False),
-        "02b_top_gotek_oled_rotary_m3_3mm.dxf":
+        "m3/01_bottom_m3_3mm.dxf": bottom(False, True),
+        "finger_only/01_bottom_finger_only_3mm.dxf": bottom(False, False),
+        "m3/01_bottom_gotek_m3_3mm.dxf": bottom(True, True),
+        "finger_only/01_bottom_gotek_finger_only_3mm.dxf": bottom(True, False),
+        "m3/02_top_m3_3mm.dxf": top(m3_columns=True),
+        "finger_only/02_top_finger_only_3mm.dxf": top(m3_columns=False),
+        "m3/02_top_gotek_oled_rotary_m3_3mm.dxf":
             top(gotek_controls=True, m3_columns=True),
-        "02b_top_gotek_oled_rotary_finger_only_3mm.dxf":
+        "finger_only/02_top_gotek_oled_rotary_finger_only_3mm.dxf":
             top(gotek_controls=True, m3_columns=False),
-        "02c_top_gotek_external_box_m3_3mm.dxf":
+        "m3/02_top_gotek_external_box_m3_3mm.dxf":
             top(gotek_external_box=True, m3_columns=True),
-        "02c_top_gotek_external_box_finger_only_3mm.dxf":
+        "finger_only/02_top_gotek_external_box_finger_only_3mm.dxf":
             top(gotek_external_box=True, m3_columns=False),
-        "02d_top_gotek_carrier_above_cn11_m3_3mm.dxf":
+        "m3/02_top_gotek_carrier_above_cn11_m3_3mm.dxf":
             top_gotek_carrier(True),
-        "02d_top_gotek_carrier_above_cn11_finger_only_3mm.dxf":
+        "finger_only/02_top_gotek_carrier_above_cn11_finger_only_3mm.dxf":
             top_gotek_carrier(False),
-        "03_rear_io_3mm.dxf": joined_rear(),
-        "04_right_io_3mm.dxf": joined_side("right", False),
-        "04b_right_io_floppy_3mm.dxf": joined_side("right", floppy=True),
-        "04c_right_io_gotek_usb_3mm.dxf": joined_side("right", True),
-        "05_left_pcmcia_3mm.dxf": joined_side("left"),
-        "06_front_3mm.dxf": joined_front(),
-        "06b_front_gotek_oled_rotary_3mm.dxf": joined_front(gotek_controls=True),
-        "07_gotek_carrier_3mm.dxf": gotek_carrier(),
+        "common/03_rear_io_3mm.dxf": joined_rear(),
+        "common/04_right_io_3mm.dxf": joined_side("right", False),
+        "common/04_right_io_floppy_3mm.dxf": joined_side("right", floppy=True),
+        "common/04_right_io_gotek_usb_3mm.dxf": joined_side("right", True),
+        "common/05_left_pcmcia_3mm.dxf": joined_side("left"),
+        "common/06_front_3mm.dxf": joined_front(),
+        "common/06_front_gotek_oled_rotary_3mm.dxf": joined_front(gotek_controls=True),
+        "common/06_front_gotek_gti_3mm.dxf": joined_front_gti(),
+        "common/gotek_carrier_3mm.dxf": gotek_carrier(),
     }
     for name, entities in parts.items():
-        write_dxf(OUT / name, entities)
+        path = OUT / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        write_dxf(path, entities)
         print(f"{name}: {len(entities)} closed contours")
 
 

@@ -74,41 +74,55 @@ is available; the visualizer does not replace them with invented models.
 
 ## Production files
 
-The `dxf/` directory is the only production directory. The walls are shared,
-while every top/bottom configuration has two fastening options:
+Choose the top and bottom from the same mounting directory. Choose the four
+walls and the optional Gotek carrier from the shared directory.
 
-- `*_m3_3mm.dxf` — 345 × 222 mm plates with wall-tab slots and four external
-  M3 spacer columns; this is the recommended serviceable version;
-- `*_finger_only_3mm.dxf` — 329 × 206 mm plates retained only by complementary
-  finger joints, without M3 columns.
+| Directory | Contents | Files |
+|---|---|---:|
+| [`dxf/finger_only/`](dxf/finger_only/) | 329 × 206 mm top and bottom plates with finger joints | 6 |
+| [`dxf/m3/`](dxf/m3/) | 345 × 222 mm top and bottom plates with tab slots and M3 standoff holes | 6 |
+| [`dxf/common/`](dxf/common/) | Wall variants and the separate Gotek carrier | 9 |
+
+![Exploded view of the enclosure showing panel prefixes 01 to 06](renders/panel-prefixes.svg)
+
+**01** Bottom | **02** Top | **03** Rear | **04** Right side | **05** Left side | **06** Front
+
+The numbers in the diagram match the `01`–`06` filename prefixes.
+Left and right are given from the front of the enclosure.
 
 Available parts:
 
 - `01_bottom_*_3mm.dxf` — bottom plate, five motherboard mounting points and
   ventilation below the RAM expansion;
-- `01b_bottom_gotek_*_3mm.dxf` — compatible Gotek bottom; the carrier shares
+- `01_bottom_gotek_*_3mm.dxf` — compatible Gotek bottom; the carrier shares
   motherboard H1/MT6 standoff axes and needs no extra bottom holes;
 - `02_top_*_3mm.dxf` — top plate with PiStorm16 intake and exhaust ventilation;
-- `02b_top_gotek_oled_rotary_*_3mm.dxf` — top with a 0.96-inch OLED window,
+- `02_top_gotek_oled_rotary_*_3mm.dxf` — top with a 0.96-inch OLED window,
   rotary encoder and activity LED;
-- `02c_top_gotek_external_box_*_3mm.dxf` — top with two ribbon-cable passages for
+- `02_top_gotek_external_box_*_3mm.dxf` — top with two ribbon-cable passages for
   the Ami64 external display box;
-- `02d_top_gotek_carrier_above_cn11_*_3mm.dxf` — unpierced top for a Gotek
+- `02_top_gotek_carrier_above_cn11_*_3mm.dxf` — unpierced top for a Gotek
   mounted above CN11 on motherboard standoffs;
 - `03_rear_io_3mm.dxf` — power, HDMI, composite, RGB, audio, serial, parallel
   and external floppy ports; every rear D-sub uses one continuous
   shell-and-screw-ear cutout;
 - `04_right_io_3mm.dxf` — two DE-9 mouse/joystick ports, each using one
   continuous shell-and-screw-ear cutout to avoid fragile acrylic webs;
-- `04b_right_io_floppy_3mm.dxf` — alternative side panel with a generic floppy
+- `04_right_io_floppy_3mm.dxf` — alternative side panel with a generic floppy
   drive opening;
-- `04c_right_io_gotek_usb_3mm.dxf` — Gotek side panel with rear-positioned
+- `04_right_io_gotek_usb_3mm.dxf` — Gotek side panel with rear-positioned
   USB-A access and two 6.5 mm control-button openings;
 - `05_left_pcmcia_3mm.dxf` — PCMCIA opening;
 - `06_front_3mm.dxf` — ventilated front panel with two 3 mm LED openings;
-- `06b_front_gotek_oled_rotary_3mm.dxf` — front panel with the 0.96-inch OLED
+- `06_front_gotek_oled_rotary_3mm.dxf` — front panel with the 0.96-inch OLED
   and rotary encoder;
-- `07_gotek_carrier_3mm.dxf` — adjustable carrier for the bare Gotek PCB.
+- `06_front_gotek_gti_3mm.dxf` — prototype front panel for the Guition
+  JC3248W535C touchscreen and [Gotek Touchscreen Interface](https://github.com/mesarim/Gotek-Touchscreen-interface).
+  The panel has a vertical 7 × 13 mm pass-through aligned with the rear
+  USB-C port and four Ø3.4 mm clearance holes. The 85.6 × 52.5 mm pattern
+  and port position are estimated from a rear photo. Verify insert spacing,
+  screw size and plug clearance against the actual unit before cutting.
+- `gotek_carrier_3mm.dxf` — adjustable carrier for the bare Gotek PCB.
 
 The files use ASCII AutoCAD R12 DXF, **millimetres**, and **1:1 scale**. Every
 production file contains closed contours on the `CUT` layer only. Tool-radius
@@ -140,7 +154,7 @@ not M3 mounting holes. MT7 is not drilled through. H1–H3 and MT5–MT6 provide
 five stable mounting points without modifying the motherboard.
 
 Standard, current front-mounted OLED/encoder, and legacy top-ribbon variants
-are provided. The Gotek carrier is `dxf/07_gotek_carrier_3mm.dxf`.
+are provided. The Gotek carrier is `dxf/common/gotek_carrier_3mm.dxf`.
 
 ## Finger joints and M3 assembly
 
@@ -163,7 +177,7 @@ Amiga: the power inlet is on the left (small X coordinate).
 
 ## Ami64 OLED + Rotary Gotek variant
 
-The current arrangement uses panels `01`, `02d`, `04c`, `06b`, and carrier `07`.
+The current arrangement uses panels `01`, `02_top_gotek_carrier_above_cn11`, `04_right_io_gotek_usb`, `06_front_gotek_oled_rotary`, and carrier `gotek_carrier`.
 The Gotek carrier sits above floppy connector CN11 in the motherboard's rear
 right area. Longer nylon standoffs share the motherboard H1 and MT6 mounting
 axes, so neither the top nor bottom receives separate carrier holes. The
@@ -171,7 +185,7 @@ axes, so neither the top nor bottom receives separate carrier holes. The
 panel.
 
 The OLED window is 28 × 15 mm and the encoder-bushing hole is 7.5 mm. The
-`04c` panel provides a 16.5 × 8.5 mm USB-A opening and two 6.5 mm button holes
+`04_right_io_gotek_usb` panel provides a 16.5 × 8.5 mm USB-A opening and two 6.5 mm button holes
 on the right wall, between the rear and the DE-9 ports. The 120 × 95 mm carrier
 is a separate laser-cut mounting element for the **bare, enclosure-less Gotek
 PCB** shown in the [supplied product reference](https://www.simulant.uk/shop/image/cache/catalog/Product%20Images/RETRO/amiga/amiga1200-gotek-full-kit-750x750.jpg).
@@ -247,8 +261,8 @@ from 1 mm cardboard or HDF and verify:
    edge.
 2. The 16.0 × 7.5 mm HDMI aperture and its centre position.
 3. At least 15 mm clearance below the motherboard for the RAM expansion.
-4. Floppy slot position before using the `04b` panel.
-5. Gotek USB position and encoder-bushing diameter before using `02b`/`04c`.
+4. Floppy slot position before using the `04_right_io_floppy` panel.
+5. Gotek USB position and encoder-bushing diameter before using `02_top_gotek_oled_rotary`/`04_right_io_gotek_usb`.
 6. Actual acrylic thickness with callipers before cutting the finger joints.
 
 If measurements differ, edit `PCB_Z`, `IO_Z`, `SIMPLE_FINGER_CLEARANCE`, or the relevant

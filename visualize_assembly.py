@@ -301,17 +301,17 @@ def render_svg(shapes, output: Path, camera, title):
 def add_enclosure(shapes):
     # Wall tabs locate in the overhanging horizontal plates.  Four external
     # M3 columns clamp the lid and base without crossing the motherboard.
-    add_panel(shapes, ROOT/"dxf/01_bottom_m3_3mm.dxf",
+    add_panel(shapes, ROOT/"dxf/m3/01_bottom_m3_3mm.dxf",
               lambda x, y: (x, y, 3.0), opacity=0.10)
-    add_panel(shapes, ROOT/"dxf/02d_top_gotek_carrier_above_cn11_m3_3mm.dxf",
+    add_panel(shapes, ROOT/"dxf/m3/02_top_gotek_carrier_above_cn11_m3_3mm.dxf",
               lambda x, y: (x, y, 69.0), opacity=0.11)
-    add_panel(shapes, ROOT/"dxf/03_rear_io_3mm.dxf",
+    add_panel(shapes, ROOT/"dxf/common/03_rear_io_3mm.dxf",
               lambda x, z: (PLATE_OVERHANG+x, PLATE_OVERHANG, z), opacity=0.12)
-    add_panel(shapes, ROOT/"dxf/06b_front_gotek_oled_rotary_3mm.dxf",
+    add_panel(shapes, ROOT/"dxf/common/06_front_gotek_oled_rotary_3mm.dxf",
               lambda x, z: (PLATE_OVERHANG+x, PLATE_OVERHANG+D, z), opacity=0.12)
-    add_panel(shapes, ROOT/"dxf/05_left_pcmcia_3mm.dxf",
+    add_panel(shapes, ROOT/"dxf/common/05_left_pcmcia_3mm.dxf",
               lambda y, z: (PLATE_OVERHANG, PLATE_OVERHANG+y, z), opacity=0.12)
-    add_panel(shapes, ROOT/"dxf/04c_right_io_gotek_usb_3mm.dxf",
+    add_panel(shapes, ROOT/"dxf/common/04_right_io_gotek_usb_3mm.dxf",
               lambda y, z: (PLATE_OVERHANG+W, PLATE_OVERHANG+y, z), opacity=0.12)
 
 
@@ -338,7 +338,7 @@ def build_scene(pcb_path: Path, view: str):
 
     # Exact project-designed carrier above CN11.  It shares the H1 and MT6
     # motherboard standoff axes; Gotek electronics remain intentionally absent.
-    add_panel(shapes, ROOT/"dxf/07_gotek_carrier_3mm.dxf",
+    add_panel(shapes, ROOT/"dxf/common/gotek_carrier_3mm.dxf",
               lambda x, y: (PLATE_OVERHANG+GOTEK_CARRIER_X+x,
                             PLATE_OVERHANG+GOTEK_CARRIER_Y+y, 47.0),
               fill="#87959a", opacity=0.30)

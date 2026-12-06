@@ -75,39 +75,54 @@ modelami.
 
 ## Pliki do produkcji
 
-Katalog `dxf/` jest jedynym katalogiem produkcyjnym. Ściany są wspólne, a każda
-konfiguracja góry i dna ma dwa sposoby mocowania:
+Wybierz górę i dno z jednego katalogu montażowego. Cztery ściany oraz
+opcjonalny nośnik Goteka dobierz z katalogu wspólnego.
 
-- `*_m3_3mm.dxf` — płyty 345 × 222 mm ze szczelinami na wypusty ścian i
-  czterema zewnętrznymi kolumnami dystansowymi M3; zalecany wariant serwisowy;
-- `*_finger_only_3mm.dxf` — płyty 329 × 206 mm mocowane wyłącznie
-  komplementarnymi połączeniami palcowymi, bez kolumn M3.
+| Katalog | Zawartość | Pliki |
+|---|---|---:|
+| [`dxf/finger_only/`](dxf/finger_only/) | Dno i góra 329 × 206 mm na połączenia palcowe | 6 |
+| [`dxf/m3/`](dxf/m3/) | Dno i góra 345 × 222 mm ze szczelinami na wypusty i otworami na kolumny M3 | 6 |
+| [`dxf/common/`](dxf/common/) | Warianty czterech ścian i osobny nośnik Goteka | 9 |
+
+![Widok rozstrzelony obudowy z prefiksami paneli 01 do 06](renders/panel-prefixes.svg)
+
+**01** Dno | **02** Góra | **03** Tył | **04** Prawy bok | **05** Lewy bok | **06** Front
+
+Numery na schemacie odpowiadają prefiksom `01`–`06`. Lewy i prawy bok
+są określone z perspektywy osoby stojącej przed frontem.
 
 Dostępne elementy:
 
 - `01_bottom_*_3mm.dxf` — dno, pięć punktów montażowych PCB i nawiew pod RAM;
-- `01b_bottom_gotek_*_3mm.dxf` — zgodne dno wariantu Gotek; nośnik korzysta z
+- `01_bottom_gotek_*_3mm.dxf` — zgodne dno wariantu Gotek; nośnik korzysta z
   osi dystansów płyty H1/MT6, więc nie wymaga dodatkowych otworów w dnie;
 - `02_top_*_3mm.dxf` — góra, nawiew PiStorm16 i wylot po przeciwnej stronie;
-- `02b_top_gotek_oled_rotary_*_3mm.dxf` — góra z OLED-em 0,96 cala,
+- `02_top_gotek_oled_rotary_*_3mm.dxf` — góra z OLED-em 0,96 cala,
   enkoderem i diodą aktywności;
-- `02c_top_gotek_external_box_*_3mm.dxf` — góra z dwoma przepustami taśm,
+- `02_top_gotek_external_box_*_3mm.dxf` — góra z dwoma przepustami taśm,
   zgodna z zewnętrznym pudełkiem dostarczanym przez Ami64;
-- `02d_top_gotek_carrier_above_cn11_*_3mm.dxf` — pełna góra dla Goteka
+- `02_top_gotek_carrier_above_cn11_*_3mm.dxf` — pełna góra dla Goteka
   zamontowanego nad CN11 na dystansach płyty;
 - `03_rear_io_3mm.dxf` — zasilanie, HDMI, composite, RGB, audio, serial,
   parallel i external floppy; każdy tylny D-sub ma jeden wspólny kontur
   gniazda i uszu śrub;
 - `04_right_io_3mm.dxf` — dwa porty joystick/mouse DE-9; każdy ma jeden
   wspólny kontur gniazda i uszu śrub, bez kruchych mostków plexi;
-- `04b_right_io_floppy_3mm.dxf` — alternatywa z ogólnym otworem napędu;
-- `04c_right_io_gotek_usb_3mm.dxf` — panel Goteka z USB-A w tylnej strefie
+- `04_right_io_floppy_3mm.dxf` — alternatywa z ogólnym otworem napędu;
+- `04_right_io_gotek_usb_3mm.dxf` — panel Goteka z USB-A w tylnej strefie
   oraz dwoma otworami 6,5 mm na przyciski sterujące;
 - `05_left_pcmcia_3mm.dxf` — PCMCIA;
 - `06_front_3mm.dxf` — front z wentylacją i dwiema diodami 3 mm;
-- `06b_front_gotek_oled_rotary_3mm.dxf` — front z OLED-em 0,96 cala i
+- `06_front_gotek_oled_rotary_3mm.dxf` — front z OLED-em 0,96 cala i
   enkoderem;
-- `07_gotek_carrier_3mm.dxf` — regulowany nośnik nagiej płytki PCB Goteka.
+- `06_front_gotek_gti_3mm.dxf` — prototyp frontu z ekranem dotykowym
+  Guition JC3248W535C do [Gotek Touchscreen Interface](https://github.com/mesarim/Gotek-Touchscreen-interface).
+  Panel ma pionowy przepust USB-C 7 × 13 mm naprzeciw gniazda z tyłu modułu
+  i cztery otwory przelotowe Ø3,4 mm. Rozstaw 85,6 × 52,5 mm i położenie
+  gniazda oszacowano ze zdjęcia. Przed cięciem sprawdź rozstaw tulei,
+  średnicę śrub oraz prześwit dla wtyku na swoim egzemplarzu.
+  Geometrię można skorygować parametrami `GTI_*` w generatorze.
+- `gotek_carrier_3mm.dxf` — regulowany nośnik nagiej płytki PCB Goteka.
 
 DXF jest w formacie ASCII AutoCAD R12, jednostki: **mm**, skala **1:1**. Każdy
 plik produkcyjny zawiera wyłącznie zamknięte kontury na warstwie `CUT`. Nie ma
@@ -139,7 +154,7 @@ bez przerabiania płyty.
 
 Dostępne są wersje zwykła, aktualna z OLED-em/enkoderem we froncie oraz starsze
 warianty prowadzenia przewodów przez pokrywę. Nośnik Goteka znajduje się w
-`dxf/07_gotek_carrier_3mm.dxf`.
+`dxf/common/gotek_carrier_3mm.dxf`.
 
 ## Połączenia finger-joint i montaż M3
 
@@ -163,13 +178,13 @@ Amigą: gniazdo zasilania znajduje się po lewej stronie (mała współrzędna X
 
 ### Wariant Gotek Ami64 OLED + Rotary
 
-Aktualny układ używa paneli `01`, `02d`, `04c`, `06b` i nośnika `07`. Nośnik
+Aktualny układ używa paneli `01`, `02_top_gotek_carrier_above_cn11`, `04_right_io_gotek_usb`, `06_front_gotek_oled_rotary` i nośnika `gotek_carrier`. Nośnik
 Goteka znajduje się nad złączem floppy CN11 w prawym tylnym obszarze płyty.
 Jest przykręcony na dłuższych nylonowych dystansach współosiowych z punktami
 montażowymi motherboardu H1 i MT6; pokrywa i dno nie dostają osobnych otworów.
 OLED 0,96 cala oraz enkoder są zamontowane w prawej części panelu przedniego.
 
-Okno OLED ma 28 × 15 mm, a otwór tulei enkodera 7,5 mm. Panel `04c` ma na
+Okno OLED ma 28 × 15 mm, a otwór tulei enkodera 7,5 mm. Panel `04_right_io_gotek_usb` ma na
 prawym boku, między tyłem a gniazdami DE-9, otwór USB-A 16,5 × 8,5 mm i dwa
 otwory 6,5 mm na przyciski. Nośnik 120 × 95 mm jest osobnym elementem wycinanym
 laserowo dla **nagiej płytki Goteka, bez fabrycznej obudowy**, pokazanej na
@@ -242,8 +257,8 @@ kartonu/HDF 1 mm i sprawdź:
 1. wysokość osi złączy — projekt: 26,6 mm od dolnej krawędzi panelu;
 2. otwór HDMI 16,0 × 7,5 mm i jego środek;
 3. czy RAM ma co najmniej 15 mm luzu pod PCB;
-4. położenie szczeliny napędu przed użyciem wariantu `04b`.
-5. położenie USB i średnicę gwintowanej tulei enkodera przed użyciem `02b/04c`.
+4. położenie szczeliny napędu przed użyciem wariantu `04_right_io_floppy`.
+5. położenie USB i średnicę gwintowanej tulei enkodera przed użyciem `02_top_gotek_oled_rotary` / `04_right_io_gotek_usb`.
 
 Jeżeli pomiar różni się od założenia, zmień `PCB_Z`, `IO_Z` albo parametry
 danego otworu w `generate_dxf.py` i uruchom `python generate_dxf.py`.
