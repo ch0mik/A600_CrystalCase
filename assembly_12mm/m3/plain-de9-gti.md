@@ -38,7 +38,7 @@ Cut one each of panels 01–07. GTI requires carrier 07.
 
 ### Elementy montażowe
 
-- 5 mosiężnych tulei M3 WW × 12 mm i 5 śrub M3 × 8 mm od spodu dna.
+- 5 mosiężnych tulei M3 WW × 12 mm. Kandydat do przymiarki: 5 śrub M3 × 8 mm od spodu. Potwierdź głębokość gwintów tulei.
 - 10 podkładek nylonowych M3. Załóż 5 pod łby śrub od spodu dna i 5 na wierzchu PCB pod śruby lub przedłużenia.
 - **Z nośnikiem 07** — 3 śruby M3 × 6 mm w H2, H3 i MT5 oraz 2 przedłużenia M3 męsko-żeńskie w H1 i MT6. Do 07 dodaj 2 śruby M3 i 2 podkładki. Dobierz 4 dystanse Goteka i śruby po przymiarce.
 - 4 kolumny M3 × 66 mm o szerokości do 6 mm, 8 śrub M3 × 8 mm i 8 płaskich podkładek do obudowy.
@@ -47,7 +47,7 @@ Cut one each of panels 01–07. GTI requires carrier 07.
 ### Kolejność montażu
 
 1. Zmierz grubość arkusza. Zrób próbę połączenia na odpadzie (luz łączny 0,12 mm). Przy frezowaniu dodaj podcięcia narożników w CAM. Przymierz złącza do szablonów ścian 1:1.
-2. Ułóż 01 nawiewem po prawej stronie bliżej frontu. Zamocuj tuleje 12 mm w H1–H3, MT5 i MT6. Jeśli używasz Chip RAM, załóż moduł na P9 przed przykręceniem płyty. Sprawdź luz nad dnem.
+2. Ułóż 01 nawiewem po prawej stronie bliżej frontu. Zamocuj tuleje 12 mm w H1–H3, MT5 i MT6. Jeśli używasz RAM, sprawdź osadzenie na P9 i prześwit przed dokręceniem PCB.
 3. Przymierz PCB z panelami 03–05. Patrząc od frontu, zasilanie wypada po lewej. Sprawdź oba wtyki DE-9 we wspólnym oknie i wsuwanie karty PCMCIA. Porównaj [wysokości otworów](../../CZYTAJTO.md#io). Przykręć PCB bez naprężania laminatu.
 4. Ustaw Goteka elementami do góry na czterech dystansach w podłużnych otworach 07. Przyłóż 07 nad CN11 do przedłużeń H1 i MT6. Wkręć luźno dwie śruby M3 z podkładkami.
 5. Przykręć ekran GTI od zewnątrz do 06, przeprowadź przewód przez przepust USB-C i poprowadź go wewnątrz do Goteka. Zostaw zapas na zgięcie wtyku.
@@ -64,7 +64,7 @@ Cut one each of panels 01–07. GTI requires carrier 07.
 
 ### Hardware
 
-- 5 brass M3 × 12 mm female–female spacers and 5 M3 × 8 mm screws under the base.
+- 5 brass M3 × 12 mm female–female spacers. Trial-fit 5 M3 × 8 mm screws from below. Confirm the spacer thread depth.
 - 10 M3 nylon washers. Fit 5 under the screw heads below the base and 5 on top of the PCB under the screws or risers.
 - **With carrier 07** — 3 M3 × 6 mm screws at H2, H3 and MT5 plus 2 male–female M3 risers at H1 and MT6. Add 2 M3 screws and 2 washers for 07. Size the 4 Gotek spacers and screws by trial fitting.
 - 4 M3 × 66 mm posts up to 6 mm wide, 8 M3 × 8 mm screws and 8 flat washers for the enclosure.
@@ -73,7 +73,7 @@ Cut one each of panels 01–07. GTI requires carrier 07.
 ### Assembly sequence
 
 1. Measure sheet thickness. Trial-fit a scrap joint (0.12 mm total clearance). Add internal corner relief in CAM for routing. Check connectors with 1:1 wall templates.
-2. Lay 01 with the vents towards the front right. Fit the 12 mm spacers at H1–H3, MT5 and MT6. Fit optional Chip RAM on P9 before securing the board. Check clearance underneath.
+2. Lay 01 with the vents towards the front right. Fit the 12 mm spacers at H1–H3, MT5 and MT6. If using RAM, check P9 seating and underside clearance before tightening the PCB.
 3. Trial-fit the PCB with panels 03–05. Power is on the left when viewed from the front. Test both DE-9 plugs in the shared opening and insert a PCMCIA card. Check the [opening heights](../../README.md#io). Secure the PCB without bending it.
 4. Fit the Gotek component side up on four spacers in the slots of 07. Place 07 above CN11 on the H1 and MT6 risers. Start both M3 screws with washers and leave them loose.
 5. Mount the GTI screen on the outside of 06. Feed the cable through the USB-C opening and route it internally to the Gotek. Leave room for the plug and cable bend.

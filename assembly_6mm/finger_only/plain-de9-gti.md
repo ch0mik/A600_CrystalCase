@@ -1,0 +1,89 @@
+[← Katalog / Catalogue](../README.md) · [Polski](#polski) · [English](#english)
+
+# A600 · 6 mm · finger_only · plain-de9-gti
+
+**Pokrywa / prawy bok / front** — Wentylacja / DE-9 (mysz i joystick) / GTI  
+**Lid / right side / front** — Vented / DE-9 (mouse and joystick) / GTI
+
+**329 × 206 × 72 mm** · PMMA 3 mm · Prototyp / Prototype
+
+**Dystanse PCB / PCB spacers**: M3 × 6 mm
+
+![A600 · 6 mm · finger_only · plain-de9-gti](../views/finger_only-6mm-plain-de9-gti.svg)
+
+Przód i prawy bok po lewej, tył i lewy bok po prawej. Poniżej kontury DXF.  
+Front right on the left, rear left on the right. DXF profiles below.
+
+## DXF · 1:1 · mm
+
+Wytnij po jednej sztuce paneli 01–07. GTI wymaga nośnika 07.
+
+Cut one each of panels 01–07. GTI requires carrier 07.
+
+| # | Panel | DXF |
+|---|---|---|
+| 01 | Dno / Base | [01_bottom_finger_only_3mm.dxf](../../dxf/finger_only/01_bottom_finger_only_3mm.dxf) |
+| 02 | Pokrywa / Lid | [02_top_finger_only_3mm.dxf](../../dxf/finger_only/02_top_finger_only_3mm.dxf) |
+| 03 | Tył / Rear | [03_rear_io_3mm.dxf](../../dxf/6mm/common/03_rear_io_3mm.dxf) |
+| 04 | Prawy bok / Right | [04_right_io_3mm.dxf](../../dxf/6mm/common/04_right_io_3mm.dxf) |
+| 05 | Lewy bok / Left | [05_left_pcmcia_3mm.dxf](../../dxf/6mm/common/05_left_pcmcia_3mm.dxf) |
+| 06 | Front / Front | [06_front_gotek_gti_3mm.dxf](../../dxf/common/06_front_gotek_gti_3mm.dxf) |
+| 07 | Nośnik Goteka¹ (wymagany) / Gotek carrier¹ (required) | [gotek_carrier_3mm.dxf](../../dxf/common/gotek_carrier_3mm.dxf) |
+
+## Polski
+
+- **6 mm + OpenAmiga rev. 1 — kolizja z dnem.** Siedem szczelin 01 nie mieści wszystkich pinów. PCMCIA (60 × 6,8 mm) i oba DE-9 (64 × 12 mm) mają dodatkowy 1 mm u góry. Przymierz pięć równych podkładek pod tuleje (+1 mm próbnie) i sprawdź porty lub wybierz [12 mm](../../assembly_12mm/README.md).
+- GTI na froncie. Przymierz Guition JC3248W535C do szablonu 1:1. Rozstaw 85,6 × 52,5 mm, otwory Ø3,4 i przepust USB-C 7 × 13 mm są szacunkowe.
+- [Szablon A4 dla 06 i 07](../../samples/gti_a4.svg) wydrukuj w skali 100%. Sprawdź linijką odcinek 100 mm.
+- ¹ Wewnętrzny Gotek wymaga nośnika 07 i boku DE-9. **Przed cięciem** sprawdź na szablonie rozstaw mocowań LCD, przejście wtyku przez 06 i miejsce na zgięcie przewodu przy Goteku. Pasowanie przewodu wymaga pomiaru.
+
+### Elementy montażowe
+
+- 5 mosiężnych tulei M3 WW × 6 mm. Kandydat do przymiarki: 5 śrub M3 × 6 mm od spodu. Potwierdź głębokość gwintów tulei.
+- 10 podkładek nylonowych M3. Załóż 5 pod łby śrub od spodu dna i 5 na wierzchu PCB pod śruby lub przedłużenia.
+- **Z nośnikiem 07** — 3 śruby M3 × 4 mm w H2, H3 i MT5 oraz 2 przedłużenia M3 męsko-żeńskie w H1 i MT6. Do 07 dodaj 2 śruby M3 i 2 podkładki. Dobierz 4 dystanse Goteka i śruby po przymiarce.
+- 4 gumowe nóżki min. 4 mm. Użyj śrub bez łba stożkowego.
+
+### Kolejność montażu
+
+1. Zmierz grubość arkusza. Zrób próbę połączenia na odpadzie (luz łączny 0,12 mm). Przy frezowaniu dodaj podcięcia narożników w CAM. Przymierz złącza do szablonów ścian 1:1.
+2. Przymierz [dno 01 w skali 1:1](../../samples/ram_6mm_a3.svg). Przy RAM na P9 zmierz od spodu A600 do najniższego lutu lub elementu nad pełnym dnem. Wynik musi być mniejszy od zmierzonej wysokości tulei wraz z podkładką. Sprawdź [przekrój](../../renders/6mm/chip_ram_fit.svg), H3 przy CN14, gwinty obu śrub i przedłużeń 07. Przy oporze przerwij montaż.
+3. Ułóż 01 nawiewem po prawej stronie bliżej frontu. Zamocuj tuleje 6 mm w H1–H3, MT5 i MT6. Jeśli używasz RAM, sprawdź osadzenie na P9 i prześwit przed dokręceniem PCB.
+4. Przymierz PCB z panelami 03–05. Patrząc od frontu, zasilanie wypada po lewej. Sprawdź oba wtyki DE-9 we wspólnym oknie i wsuwanie karty PCMCIA. Porównaj [wysokości otworów](../../CZYTAJTO.md#io). Przykręć PCB bez naprężania laminatu.
+5. Ustaw Goteka elementami do góry na czterech dystansach w podłużnych otworach 07. Przyłóż 07 nad CN11 do przedłużeń H1 i MT6. Wkręć luźno dwie śruby M3 z podkładkami.
+6. Przykręć ekran GTI od zewnątrz do 06, przeprowadź przewód przez przepust USB-C i poprowadź go wewnątrz do Goteka. Zostaw zapas na zgięcie wtyku.
+7. Załóż 05 na lewą stronę przy PCMCIA i 04 na prawą przy DE-9. Zazębiaj narożniki z 03 i 06 bez wyginania plexi. Połącz dolne palce z krawędziami 01.
+8. Przymierz 02 z założonym bokiem DE-9 i przewodem podłączonym do Goteka i LCD. Między krawędzią 07 a bokiem jest 3 mm. Przy gnieździe skierowanym w prawo zmierz od lewej krawędzi dna 01 najdalszy punkt wtyku i zgiętego przewodu. Zapisz luz boczny (326 mm minus pomiar) i luz pod pokrywą (69 mm od spodu dna minus wysokość zestawu od tego samego poziomu). Oba muszą być dodatnie bez docisku. Sprawdź też przewód przy przepuście 06. Po udanej przymiarce zdejmij 02 i dokręć 07.
+9. Ustaw 02 mniejszym polem wentylacji nad chłodzeniem po lewej stronie z tyłu.
+10. Nałóż 02 równomiernie na wszystkie ściany. To połączenie bez kolumn. Sprawdź, czy pokrywa się trzyma, i przenoś obudowę za dno. Przyklej nóżki poza nawiewem RAM.
+
+## English
+
+- **6 mm + OpenAmiga rev. 1 — base interference.** The seven vents in 01 miss some pins. PCMCIA (60 × 6.8 mm) and the shared DE-9 opening (64 × 12 mm) gain 1 mm at the top. Trial-fit five equal shims under the spacers (+1 mm initially) and check ports or use [12 mm](../../assembly_12mm/README.md).
+- Front GTI. Check the Guition JC3248W535C on a 1:1 template. The 85.6 × 52.5 mm pattern, Ø3.4 holes and 7 × 13 mm USB-C opening are estimates.
+- Print the [A4 template for 06 and 07](../../samples/gti_a4.svg) at 100%. Check the 100 mm scale with a ruler.
+- ¹ The internal Gotek requires carrier 07 and the DE-9 side. **Before cutting**, check the LCD mounting pattern, plug fit through 06 and room for the cable bend at the Gotek on a template. Cable clearance still needs measurement.
+
+### Hardware
+
+- 5 brass M3 × 6 mm female–female spacers. Trial-fit 5 M3 × 6 mm screws from below. Confirm the spacer thread depth.
+- 10 M3 nylon washers. Fit 5 under the screw heads below the base and 5 on top of the PCB under the screws or risers.
+- **With carrier 07** — 3 M3 × 4 mm screws at H2, H3 and MT5 plus 2 male–female M3 risers at H1 and MT6. Add 2 M3 screws and 2 washers for 07. Size the 4 Gotek spacers and screws by trial fitting.
+- 4 rubber feet at least 4 mm high. Use non-countersunk screws.
+
+### Assembly sequence
+
+1. Measure sheet thickness. Trial-fit a scrap joint (0.12 mm total clearance). Add internal corner relief in CAM for routing. Check connectors with 1:1 wall templates.
+2. Check the [1:1 base template](../../samples/ram_6mm_a3.svg). With RAM on P9 measure from the A600 underside to the lowest joint or part above solid acrylic. Keep this below the measured spacer and shim height. Check the [section](../../renders/6mm/chip_ram_fit.svg), H3 near CN14 and both screw and riser thread depths. Stop if the board binds.
+3. Lay 01 with the vents towards the front right. Fit the 6 mm spacers at H1–H3, MT5 and MT6. If using RAM, check P9 seating and underside clearance before tightening the PCB.
+4. Trial-fit the PCB with panels 03–05. Power is on the left when viewed from the front. Test both DE-9 plugs in the shared opening and insert a PCMCIA card. Check the [opening heights](../../README.md#io). Secure the PCB without bending it.
+5. Fit the Gotek component side up on four spacers in the slots of 07. Place 07 above CN11 on the H1 and MT6 risers. Start both M3 screws with washers and leave them loose.
+6. Mount the GTI screen on the outside of 06. Feed the cable through the USB-C opening and route it internally to the Gotek. Leave room for the plug and cable bend.
+7. Fit 05 on the left at PCMCIA and 04 on the right at the DE-9 ports. Interlock the corners with 03 and 06 without bending the acrylic. Engage the lower fingers with the edges of 01.
+8. Trial-fit 02 with the DE-9 side in place and the cable connected to the Gotek and LCD. The edge of 07 is 3 mm from the wall. For a right-facing socket, measure from the left edge of base 01 to the furthest point of the plug and bent cable. Record side clearance (326 mm minus that distance) and lid clearance (69 mm minus the assembly height measured from the underside of the base). Both must be positive without compression. Check cable fit at the opening in 06. Once everything clears, remove 02 and tighten 07.
+9. Orient 02 with the smaller vent field over the cooler at the rear left.
+10. Seat 02 evenly on all walls. There are no clamping posts. Check lid retention and lift the case by its base. Fit feet clear of the RAM vents.
+
+[CZYTAJTO](../../CZYTAJTO.md) · [README](../../README.md)
+
+DXF · [Licencja PL](../../LICENSE_PL.md) · [License EN](../../LICENSE)  |  Instrukcja / Guide · [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)

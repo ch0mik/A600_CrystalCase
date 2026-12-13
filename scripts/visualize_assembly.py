@@ -286,6 +286,8 @@ def render_svg(shapes, output: Path, camera, title):
     note1 = "TECHNICAL VIEW — NOT AI-GENERATED: production DXF + A600Reborn Amiga600.kicad_pcb"
     note2 = "PiStorm16/CM4 and Gotek electronics are intentionally not rendered: no public mechanical CAD"
     note3 = "KiCad footprint outlines are flat. Carrier plane 32 mm above PCB underside is illustrative. Measure the installed drive."
+    if "6 mm spacers" in title:
+        note2 = "OpenAmiga rev. 1 interference study: connector pins hit the vented base. Do not force assembly."
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{canvas_w}" height="{canvas_h}" viewBox="0 0 {canvas_w} {canvas_h}">
 <defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8fafb"/><stop offset="1" stop-color="#dfe5e8"/></linearGradient></defs>
 <rect width="100%" height="100%" fill="url(#bg)"/>
@@ -302,9 +304,10 @@ def render_svg(shapes, output: Path, camera, title):
 
 def add_enclosure(shapes, standoff=12):
     dxf = ROOT / "dxf" / f"{standoff:g}mm"
+    bottom_path = ROOT / "dxf/m3/01_bottom_m3_3mm.dxf"
     # Wall tabs locate in the overhanging horizontal plates.  Four external
     # M3 columns clamp the lid and base without crossing the motherboard.
-    add_panel(shapes, ROOT/"dxf/m3/01_bottom_m3_3mm.dxf",
+    add_panel(shapes, bottom_path,
               lambda x, y: (x, y, 3.0), opacity=0.10)
     add_panel(shapes, ROOT/"dxf/m3/02_top_m3_3mm.dxf",
               lambda x, y: (x, y, 69.0), opacity=0.11)
@@ -325,11 +328,26 @@ def build_scene(pcb_path: Path, view: str, standoff=12):
     add_enclosure(shapes, standoff)
     pcb_z = SIMPLE_SHEET_T + standoff
 
+    if standoff == 6:
+        # OpenAmiga rev 1 aligned on P9 with 7 mm insertion. M3 origin.
+        ram = rotated_rect(224.282+14, 146.67+14, 84.328, 48.26, 0)
+        add_prism(shapes, ram, pcb_z-5.24, pcb_z-3.64, "#20bca5")
+        for x, y in ram_pins():
+            add_prism(shapes, rotated_rect(x+8, y+8, .45, .45, 0),
+                      pcb_z-6.44, pcb_z-5.24, "#d29432")
     # Exact motherboard Edge.Cuts and five actual mounting holes.
+    mounting_holes = parse_mounting_holes(pcb_path)
+    for _ref, x, y, _diameter in mounting_holes:
+        add_prism(
+            shapes,
+            [(PLATE_OVERHANG+PCB_X+px, PLATE_OVERHANG+PCB_Y+py)
+             for px, py in circle_points(x, y, 3.0, 20)],
+            SIMPLE_SHEET_T, pcb_z, "#b98546", "#65451f", 0.9,
+        )
     board = [(PLATE_OVERHANG+PCB_X+x, PLATE_OVERHANG+PCB_Y+y)
              for x, y in parse_edge_cuts(pcb_path)]
     add_prism(shapes, board, pcb_z, pcb_z+PCB_T, "#16734f", "#0d4b34", 0.96)
-    for _ref, x, y, diameter in parse_mounting_holes(pcb_path):
+    for _ref, x, y, diameter in mounting_holes:
         pts = [(PLATE_OVERHANG+PCB_X+px, PLATE_OVERHANG+PCB_Y+py,
                 pcb_z+PCB_T+0.05)
                for px, py in circle_points(x, y, diameter/2, 28)]
@@ -359,16 +377,64 @@ def build_scene(pcb_path: Path, view: str, standoff=12):
     return shapes, camera, title
 
 
+def ram_pins():
+    # 4UCON 10156, four staggered rows in finger_only coordinates
+    for i in range(40):
+        for row in (i % 2, 2 + i % 2):
+            yield 191.928 + i*1.27, 143.018 + row*1.9
+
+
+def ram_section(output):
+    contours = parse_dxf(ROOT / "dxf/finger_only/01_bottom_finger_only_3mm.dxf")
+    cuts = "".join('<polygon points="' + " ".join(f"{x},{y}" for x,y in pts)
+                   + '"/>' for kind, pts in contours[-7:])
+    def pin_color(y):
+        return "#007566" if min(abs(y-v) for v in range(128,181,8)) + .4 <= 1.5 else "#bc2319"
+    pins = "".join(f'<circle cx="{x}" cy="{y}" r=".4" fill="{pin_color(y)}"/>' for x,y in ram_pins())
+    output.write_text(f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 550" width="1240" height="550">
+<rect width="1240" height="550" fill="#f3f7fa"/>
+<g font-family="Arial,sans-serif" fill="#163249" font-size="18">
+<text x="34" y="46" font-size="27" font-weight="bold">OpenAmiga rev. 1  /  6 mm  ·  7 mm insertion</text>
+<text x="34" y="90">01   ·   Top view, rear up   /   finger_only</text>
+<g transform="translate(30 108) scale(5.3) translate(-175 -120)">
+<rect x="175" y="120" width="111" height="62" fill="#bddbe9"/>
+<g fill="white" stroke="#326484" stroke-width=".3">{cuts}</g>
+<rect x="188.118" y="128.54" width="84.328" height="48.26" rx="1.27" stroke="#007566" stroke-width=".45" fill="#00b694" fill-opacity=".12"/>
+<path d="M190.658 135.54H242.728" stroke="#bd571c" stroke-width="1"/>
+<g fill="#9a420e">{pins}</g>
+
+<g font-size="3.2"><text x="198" y="141">P9 / CONN1</text><text x="261" y="169">RTC</text><text x="243" y="172">L1</text></g></g>
+<text x="34" y="468">Red pins hit solid acrylic · green pins over vents</text>
+<text x="665" y="90">02   ·   Schematic section through P9   /   mm</text>
+<g transform="translate(665 395) scale(1 -20)">
+<path d="M0 0H188V3H0Z M218 0H268V3H218Z M298 0H348V3H298Z M378 0H535V3H378Z" fill="#94c2d8"/>
+<rect width="245" y="9" height="1.6" fill="#345875"/>
+<rect x="40" y="3" width="29" height="6" fill="#c69352"/>
+<path d="M150 5.36H295V14.24H150V10.75H260V8.85H150Z" fill="#dd913b"/>
+<rect x="138" y="3.76" width="365" height="1.6" fill="#007566"/>
+<path d="M253.18 3.76V2.56M272.18 3.76V2.56M291.18 3.76V2.56M310.18 3.76V2.56" stroke="#bc2319" stroke-width="6"/>
+</g>
+<text x="665" y="171">A600 · Z 9</text><text x="979" y="142">4UCON 10156</text>
+<text x="743" y="260">6</text><text x="991" y="270">RAM · Z 3.76</text>
+<text x="815" y="382">Pins · Z 2.56</text><text x="1045" y="376">PMMA 3</text>
+<text x="665" y="435">Bare board gap 0.76 · pins project 1.20</text>
+<text x="665" y="468">C8 estimate · Z 2.16 vs solid base top Z 3</text>
+<text x="34" y="517" fill="#923b13">Interference · 0.44 mm at nominal pin length. Trial-fit equal shims and check ports. Measure Sordan and Archi-TECH separately.</text>
+</g></svg>""", encoding="utf8")
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--pcb", type=Path, required=True,
                         help="Path to A600Reborn Amiga600.kicad_pcb")
     parser.add_argument("--out-dir", type=Path)
-    parser.add_argument("--standoff", type=int, choices=(12, 18), default=12)
+    parser.add_argument("--standoff", type=int, choices=(6, 12, 18), default=12)
     args = parser.parse_args()
     if args.out_dir is None:
         args.out_dir = ROOT / "renders" / f"{args.standoff}mm"
     args.out_dir.mkdir(parents=True, exist_ok=True)
+    if args.standoff == 6:
+        ram_section(args.out_dir / "chip_ram_fit.svg")
     for view in ("front-right", "rear-left"):
         shapes, camera, title = build_scene(args.pcb, view, args.standoff)
         out = args.out_dir/f"assembly_{view}.svg"

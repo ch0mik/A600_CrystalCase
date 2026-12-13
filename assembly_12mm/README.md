@@ -1,6 +1,6 @@
 # A600 · 3 mm · dystanse 12 mm / 12 mm spacers
 
-[Polski](../CZYTAJTO.md) · [English](../README.md) | Dystanse PCB / PCB spacers · **12 mm** · [18 mm](../assembly_18mm/README.md)
+[Polski](../CZYTAJTO.md) · [English](../README.md) | Dystanse PCB / PCB spacers · [6 mm](../assembly_6mm/README.md) · **12 mm** · [18 mm](../assembly_18mm/README.md)
 
 DXF · [Licencja PL](../LICENSE_PL.md) · [License EN](../LICENSE)  |  Instrukcja / Guide · [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
@@ -28,9 +28,12 @@ FlashFloppy rozróżnia modele SFR według obudowy, PCB i mikrokontrolera. Nośn
 FlashFloppy distinguishes SFR models by case, PCB and microcontroller. The DXF carrier is for a bare board and adjusts in X; it is not a universal mount for every revision or case. Check dimensions, holes, USB/button positions and height before cutting. Avoid UFA, DU26/TU26, FDD-UDD U144K and SFRA619 variants; CH32F103 models are unsupported.
 [FlashFloppy · Gotek Models](https://github.com/keirf/FlashFloppy/wiki/Gotek-Models)
 
-**Prześwit nad PCB** wynosi nominalnie 52,4 mm przy dystansach 12 mm i 46,4 mm przy dystansach 18 mm. Sprawdź, czy pod pokrywą zmieści się chłodzenie PiStorm i inne wysokie elementy.
+**Prześwit nad PCB** wynosi nominalnie 58,4 mm dla 6 mm, 52,4 mm przy dystansach 12 mm i 46,4 mm przy dystansach 18 mm. Sprawdź, czy pod pokrywą zmieści się chłodzenie PiStorm i inne wysokie elementy.
 
-**Nominal clearance from the PCB top to the inside of the lid** is 52.4 mm with 12 mm spacers and 46.4 mm with 18 mm spacers. Check that the PiStorm cooler and other tall parts fit.
+**Nominal clearance from the PCB top to the inside of the lid** is 58.4 mm with 6 mm spacers, 52.4 mm with 12 mm spacers and 46.4 mm with 18 mm spacers. Check that the PiStorm cooler and other tall parts fit.
+
+**Chip RAM · przymiarka wymagana.** Sprawdź rzeczywisty moduł na P9 oraz prześwit od spodu przed zamknięciem obudowy.
+**Chip RAM · trial fit required.** Check the actual board on P9 and underside clearance before closing the case.
 
 ### finger_only · 02 · Wentylacja / Vented
 

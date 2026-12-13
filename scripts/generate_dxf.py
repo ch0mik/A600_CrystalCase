@@ -43,6 +43,8 @@ PORT_LIMITS = {
 
 def port_window(port, standoff):
     low, high = PORT_LIMITS[port]
+    if standoff == 6 and port in ("pcmcia", "de9"):
+        high += 1.0  # Allow upward adjustment without moving the lower edge.
     return SIMPLE_SHEET_T + standoff + (low + high) / 2 - STL_BOARD_Y, high - low
 
 
@@ -473,7 +475,8 @@ def generate_variant(out: Path, standoff: float):
     GOTEK_FACE_Z = GOTEK_ABOVE_BASE + standoff
     parts = {
         "m3/01_bottom_m3_3mm.dxf": bottom(True),
-        "finger_only/01_bottom_finger_only_3mm.dxf": bottom(False),
+        "finger_only/01_bottom_finger_only_3mm.dxf":
+            bottom(False),
         "m3/02_top_m3_3mm.dxf": top(m3_columns=True),
         "finger_only/02_top_finger_only_3mm.dxf": top(m3_columns=False),
         "m3/02_top_gotek_oled_rotary_m3_3mm.dxf":
@@ -505,8 +508,9 @@ def generate_variant(out: Path, standoff: float):
 
 
 def main():
-    # The default/current package uses the purchased 12 mm female-female
-    # brass spacers. Only the rear and side openings vary with spacer height.
+    # Only I/O panels depend on spacer height. The existing
+    # 12/18 mm outputs remain in their current paths.
+    generate_variant(ROOT / "dxf", 6.0)
     generate_variant(ROOT / "dxf", 12.0)
     generate_variant(ROOT / "dxf", 18.0)
     sample = ROOT / "samples" / "rca_pair_3mm.dxf"

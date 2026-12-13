@@ -37,7 +37,7 @@ Cut one each of panels 01–06. Add 07 only to mount a bare Gotek board over CN1
 
 ### Elementy montażowe
 
-- 5 mosiężnych tulei M3 WW × 12 mm i 5 śrub M3 × 8 mm od spodu dna.
+- 5 mosiężnych tulei M3 WW × 12 mm. Kandydat do przymiarki: 5 śrub M3 × 8 mm od spodu. Potwierdź głębokość gwintów tulei.
 - 10 podkładek nylonowych M3. Załóż 5 pod łby śrub od spodu dna i 5 na wierzchu PCB pod śruby lub przedłużenia.
 - Wybierz jeden z dwóch sposobów mocowania PCB.
 - **Bez 07** — 5 śrub M3 × 6 mm od góry PCB w H1–H3, MT5 i MT6.
@@ -47,7 +47,7 @@ Cut one each of panels 01–06. Add 07 only to mount a bare Gotek board over CN1
 ### Kolejność montażu
 
 1. Zmierz grubość arkusza. Zrób próbę połączenia na odpadzie (luz łączny 0,12 mm). Przy frezowaniu dodaj podcięcia narożników w CAM. Przymierz złącza do szablonów ścian 1:1.
-2. Ułóż 01 nawiewem po prawej stronie bliżej frontu. Zamocuj tuleje 12 mm w H1–H3, MT5 i MT6. Jeśli używasz Chip RAM, załóż moduł na P9 przed przykręceniem płyty. Sprawdź luz nad dnem.
+2. Ułóż 01 nawiewem po prawej stronie bliżej frontu. Zamocuj tuleje 12 mm w H1–H3, MT5 i MT6. Jeśli używasz RAM, sprawdź osadzenie na P9 i prześwit przed dokręceniem PCB.
 3. Przymierz PCB z panelami 03–05. Patrząc od frontu, zasilanie wypada po lewej. Sprawdź oba wtyki DE-9 we wspólnym oknie i wsuwanie karty PCMCIA. Porównaj [wysokości otworów](../../CZYTAJTO.md#io). Przykręć PCB bez naprężania laminatu.
 4. **Tylko z 07.** Ustaw Goteka elementami do góry na czterech dystansach w podłużnych otworach 07. Przyłóż 07 nad CN11 do przedłużeń H1 i MT6. Wkręć luźno dwie śruby M3 z podkładkami. Przymierz bok 04 i pokrywę 02. Dopasuj USB-A i oba przyciski do otworów 04. Sprawdź luz nad złączami i pod pokrywą, zdejmij pokrywę i dokręć 07. Zabezpiecz przewody opaskami.
 5. Jeśli używasz diod, załóż je w dwóch otworach 06 i odsuń przewody od szczelin nawiewu.
@@ -62,7 +62,7 @@ Cut one each of panels 01–06. Add 07 only to mount a bare Gotek board over CN1
 
 ### Hardware
 
-- 5 brass M3 × 12 mm female–female spacers and 5 M3 × 8 mm screws under the base.
+- 5 brass M3 × 12 mm female–female spacers. Trial-fit 5 M3 × 8 mm screws from below. Confirm the spacer thread depth.
 - 10 M3 nylon washers. Fit 5 under the screw heads below the base and 5 on top of the PCB under the screws or risers.
 - Choose one of the two motherboard mounting options.
 - **Without 07** — 5 M3 × 6 mm screws on top of the PCB at H1–H3, MT5 and MT6.
@@ -72,7 +72,7 @@ Cut one each of panels 01–06. Add 07 only to mount a bare Gotek board over CN1
 ### Assembly sequence
 
 1. Measure sheet thickness. Trial-fit a scrap joint (0.12 mm total clearance). Add internal corner relief in CAM for routing. Check connectors with 1:1 wall templates.
-2. Lay 01 with the vents towards the front right. Fit the 12 mm spacers at H1–H3, MT5 and MT6. Fit optional Chip RAM on P9 before securing the board. Check clearance underneath.
+2. Lay 01 with the vents towards the front right. Fit the 12 mm spacers at H1–H3, MT5 and MT6. If using RAM, check P9 seating and underside clearance before tightening the PCB.
 3. Trial-fit the PCB with panels 03–05. Power is on the left when viewed from the front. Test both DE-9 plugs in the shared opening and insert a PCMCIA card. Check the [opening heights](../../README.md#io). Secure the PCB without bending it.
 4. **Only with 07.** Fit the Gotek component side up on four spacers in the slots of 07. Place 07 above CN11 on the H1 and MT6 risers. Start both M3 screws with washers and leave them loose. Trial-fit side 04 and lid 02. Align USB-A and both buttons with 04. Check clearance above the connectors and below the lid, remove the lid and tighten 07. Secure the cables with ties.
 5. Fit optional LEDs in the two holes in 06 and keep their wires clear of the vents.

@@ -11,7 +11,7 @@
 
 **Bezpłatnie do użytku niekomercyjnego.** Możesz zlecić firmie odpłatne cięcie na własny użytek. Produkcja komercyjna i odsprzedaż wymagają uprzedniej pisemnej zgody. [Licencja po polsku](LICENSE_PL.md) · [Tekst angielski](LICENSE)
 
-**[Katalog z dystansami 12 mm](assembly_12mm/README.md)** · **[Katalog z dystansami 18 mm](assembly_18mm/README.md)** · 30 instrukcji i 6 porównań GTI na wariant.
+**[6 mm](assembly_6mm/README.md)** · **[Katalog z dystansami 12 mm](assembly_12mm/README.md)** · **[Katalog z dystansami 18 mm](assembly_18mm/README.md)** · 30 instrukcji i 6 porównań GTI na wariant.
 Dla GTI i wewnętrznego Goteka wybierz bok DE-9 w katalogu dla wybranej wysokości dystansów.
 
 Zestaw płaskich paneli CNC dla płyty Amiga 600 zgodnej z projektem
@@ -44,11 +44,13 @@ Własna dokumentacja i ilustracje są dostępne na licencji [CC BY-NC-SA 4.0](ht
 ```text
 .
 ├── dxf/                 pliki DXF do cięcia w skali 1:1
+│   ├── 6mm/common/     ściany I/O dla dystansów 6 mm
 │   ├── 12mm/common/     ściany I/O dla dystansów 12 mm
 │   ├── 18mm/common/     ściany I/O dla dystansów 18 mm
 │   ├── common/          wspólne fronty i nośnik Goteka
 │   ├── finger_only/     dna i pokrywy z połączeniami palcowymi
 │   └── m3/              dna i pokrywy z otworami na kolumny M3
+├── assembly_6mm/       instrukcje dla dystansów 6 mm
 ├── assembly_12mm/       instrukcje dla dystansów 12 mm
 ├── assembly_18mm/       instrukcje dla dystansów 18 mm
 ├── samples/             szablon GTI i próbka RCA
@@ -57,6 +59,7 @@ Własna dokumentacja i ilustracje są dostępne na licencji [CC BY-NC-SA 4.0](ht
 │   ├── generate_dxf.py      parametryczny generator bez zależności zewnętrznych
 │   └── visualize_assembly.py deterministyczny rzut 3D z DXF i KiCad
 ├── renders/             wspólny schemat paneli
+│   ├── 6mm/            widoki dla dystansów 6 mm
 │   ├── 12mm/            widoki dla dystansów 12 mm
 │   └── 18mm/            widoki dla dystansów 18 mm
 ├── .gitignore
@@ -79,6 +82,21 @@ python -B scripts/generate_guides.py
 Widoki z ForemkaCAD pokazują sześć paneli bez elektroniki. Oba porty DE-9 korzystają ze wspólnego okna w prawym boku. Przy dystansach 18 mm otwory I/O są o 6 mm wyżej. Na widoku od tyłu zasilanie wypada po prawej.
 
 Aby odtworzyć złożenie, uruchom skrypt wybranego wariantu w pustym projekcie.
+
+#### Dystanse 6 mm
+
+[Skrypt ForemkaCAD](renders/6mm/finger_only_gti.foremka) · [Rysunek złożenia](assembly_6mm/views/finger_only-6mm-plain-de9-gti.svg) · [Szablon I/O A3](samples/io_6mm_a3.svg)
+
+![Sześć widoków obudowy · GTI · 6 mm](renders/6mm/finger_only_gti_views.png)
+
+<details>
+<summary>Front GTI, prawy bok i tylny panel I/O</summary>
+
+![Front GTI i wspólne okno DE-9 · 6 mm](renders/6mm/finger_only_gti_front.jpg)
+
+![Panel I/O od tyłu · 6 mm](renders/6mm/finger_only_gti_rear.jpg)
+
+</details>
 
 #### Dystanse 12 mm
 
@@ -115,9 +133,12 @@ Aby odtworzyć złożenie, uruchom skrypt wybranego wariantu w pustym projekcie.
 Oba widoki wariantu M3 można odtworzyć z DXF i KiCada poleceniem:
 
 ```powershell
+python -B scripts/visualize_assembly.py --pcb C:\ścieżka\do\Amiga600.kicad_pcb --standoff 6
 python -B scripts/visualize_assembly.py --pcb C:\ścieżka\do\Amiga600.kicad_pcb --standoff 12
 python -B scripts/visualize_assembly.py --pcb C:\ścieżka\do\Amiga600.kicad_pcb --standoff 18
 ```
+
+[6 mm · M3 ↘](renders/6mm/assembly_front-right.svg) · [6 mm · M3 ↖](renders/6mm/assembly_rear-left.svg)
 
 ![Podgląd 12 mm z przodu i prawej](renders/12mm/assembly_front-right.svg)
 
@@ -133,18 +154,19 @@ poglądowa. Przed cięciem sprawdź, czy pod pokrywą zmieszczą się Gotek,
 chłodzenie PiStorm i przewody.
 
 Dla **frontu OLED z enkoderem i bocznym USB** zobacz rysunki z DXF oraz
-instrukcje montażu dla dystansów [12 mm](assembly_12mm/m3/plain-usb-oled.md)
+instrukcje montażu dla dystansów [6 mm](assembly_6mm/m3/plain-usb-oled.md), [12 mm](assembly_12mm/m3/plain-usb-oled.md)
 lub [18 mm](assembly_18mm/m3/plain-usb-oled.md).
 
 ## Pliki do produkcji
 
-Wybierz dno i pokrywę z jednego katalogu montażowego. Dobierz ściany 03–05 do wysokości dystansów. Obie wysokości korzystają z tych samych paneli 01, 02, 06 i nośnika 07. GTI wymaga 07. Przy boku USB wytnij 07 tylko do montażu płytki Goteka nad CN11. Zobacz [pomiary mocowań PCB](#mocowanie-pcb).
+Wybierz dno i pokrywę z jednego katalogu montażowego. Dobierz ściany 03–05 do wysokości dystansów. Wszystkie trzy wysokości korzystają z tych samych paneli 01, 02, 06 i nośnika 07. GTI wymaga 07. Przy boku USB wytnij 07 tylko do montażu płytki Goteka nad CN11. Zobacz [pomiary mocowań PCB](#mocowanie-pcb).
 
 | Katalog | Zawartość | Pliki |
 |---|---|---:|
 | [`dxf/finger_only/`](dxf/finger_only/) | Dno i góra 329 × 206 mm na połączenia palcowe | 4 |
 | [`dxf/m3/`](dxf/m3/) | Dno i góra 345 × 222 mm ze szczelinami na wypusty i otworami na kolumny M3 | 4 |
 | [`dxf/common/`](dxf/common/) | Wspólne fronty i nośnik Goteka | 4 |
+| [`dxf/6mm/common/`](dxf/6mm/common/) | Ściany 03–05 dla 6 mm | 4 |
 | [`dxf/12mm/common/`](dxf/12mm/common/) | Ściany 03–05 dla 12 mm | 4 |
 | [`dxf/18mm/common/`](dxf/18mm/common/) | Ściany 03–05 dla 18 mm | 4 |
 
@@ -166,10 +188,10 @@ Dostępne elementy:
 - `03_rear_io_3mm.dxf` — zasilanie, HDMI, composite, RGB, audio, serial,
   parallel i external floppy; każdy tylny D-sub ma jeden wspólny kontur
   gniazda i uszu śrub;
-- `04_right_io_3mm.dxf` — wspólne okno 64 × 11 mm dla myszy i joysticka DE-9.
+- `04_right_io_3mm.dxf` — wspólne okno 64 × 11 mm (6 mm → 64 × 12 mm) dla myszy i joysticka DE-9.
 - `04_right_io_gotek_usb_3mm.dxf` — panel Goteka z USB-A w tylnej strefie
   oraz dwoma otworami 6,5 mm na przyciski sterujące;
-  ich środki wypadają 50 mm nad dolną krawędzią przy tulejach 12 mm i 56 mm
+  ich środki wypadają 44 mm przy tulejach 6 mm, 50 mm nad dolną krawędzią przy tulejach 12 mm i 56 mm
   przy 18 mm; pozycje w osi boku są szacunkowe i zależą od modelu;
 - `05_left_pcmcia_3mm.dxf` — PCMCIA;
 - `06_front_3mm.dxf` — front z wentylacją i dwiema diodami 3 mm;
@@ -209,20 +231,22 @@ Obie rodziny wymagają pięciu tulei PCB w H1–H3, MT5 i MT6. Wybierz komplet �
 
 ### Wysokości otworów I/O
 
-| Otwór | Szerokość × wysokość (mm) | Oś przy 12 mm | Oś przy 18 mm |
-|---|---:|---:|---:|
-| Zasilanie | 19 × 19,5 | 28,45 | 34,45 |
-| HDMI w miejscu RF | 30 × 12 | 24,70 | 30,70 |
-| Composite | Ø12,7 | 25,55 | 31,55 |
-| RGB i zewnętrzna stacja DB23 | 50 × 16,2 | 23,80 | 29,80 |
-| Wspólne okno audio RCA | 25 × 12 | 25,90 | 31,90 |
-| Serial i parallel DB25 | 53 × 16,2 | 23,80 | 29,80 |
-| Wspólne okno DE-9 | 64 × 11 | 23,70 | 29,70 |
-| PCMCIA | 60 × 5,8 | 20,60 | 26,60 |
+| Otwór | Szerokość × wysokość (mm) | Oś przy 6 mm | Oś przy 12 mm | Oś przy 18 mm |
+|---|---:| ---: |---:|---:|
+| Zasilanie | 19 × 19,5 | 22,45 | 28,45 | 34,45 |
+| HDMI w miejscu RF | 30 × 12 | 18,70 | 24,70 | 30,70 |
+| Composite | Ø12,7 | 19,55 | 25,55 | 31,55 |
+| RGB i zewnętrzna stacja DB23 | 50 × 16,2 | 17,80 | 23,80 | 29,80 |
+| Wspólne okno audio RCA | 25 × 12 | 19,90 | 25,90 | 31,90 |
+| Serial i parallel DB25 | 53 × 16,2 | 17,80 | 23,80 | 29,80 |
+| Wspólne okno DE-9 | 64 × 11 (6 mm → 64 × 12) | 18,20 | 23,70 | 29,70 |
+| PCMCIA | 60 × 5,8 (6 mm → 60 × 6,8) | 15,10 | 20,60 | 26,60 |
 
-Osie podano w mm od dolnej krawędzi panelu. Wysokości i pionowe położenie otworów pochodzą z repliki `A-600_Bot.STL`. Przyjęto spód PCB na słupkach MT5 i MT6 (Y = 5,3 mm). Przy tulejach 12 / 18 mm spód PCB wypada na 15 / 21 mm, a nad płytą zostaje 52,4 / 46,4 mm. Sprawdź to założenie na swojej płycie.
+Tylko w zestawie 6 mm górne krawędzie PCMCIA i wspólnego okna DE-9 podniesiono o 1 mm. Dolne krawędzie pozostały na 11,7 i 12,2 mm.
 
-**Szablony A3** dla [12 mm](samples/io_12mm_a3.svg) i [18 mm](samples/io_18mm_a3.svg) obejmują panele 03, 04 bez USB i 05. Drukuj w skali 100% i zmierz odcinek 100 mm. Przymierz też oba wtyki DE-9 jednocześnie oraz sprawdź głębokość wsunięcia wtyków przez plexi 3 mm.
+Osie podano w mm od dolnej krawędzi panelu. Wysokości i pionowe położenie otworów pochodzą z repliki `A-600_Bot.STL`. Przyjęto spód PCB na słupkach MT5 i MT6 (Y = 5,3 mm). Przy tulejach 6 / 12 / 18 mm spód PCB wypada na 9 / 15 / 21 mm, a nad płytą zostaje 58,4 / 52,4 / 46,4 mm. Sprawdź to założenie na swojej płycie.
+
+**Szablony A3** dla [6 mm](samples/io_6mm_a3.svg), [12 mm](samples/io_12mm_a3.svg) i [18 mm](samples/io_18mm_a3.svg) obejmują panele 03, 04 bez USB i 05. Drukuj w skali 100% i zmierz odcinek 100 mm. Przymierz też oba wtyki DE-9 jednocześnie oraz sprawdź głębokość wsunięcia wtyków przez plexi 3 mm.
 
 Przymierz chłodzenie PiStorm, CM4 i przewody przed zamknięciem obudowy.
 
@@ -332,10 +356,11 @@ W punktach H1–H3, MT5 i MT6 użyj pięciu jednakowych mosiężnych tulei M3 WW
 
 | Tuleje PCB | Instrukcje montażu | Ściany 03–05 | Oś USB Goteka od spodu dna |
 |---|---|---|---|
+| M3 × 6 mm | [assembly_6mm](assembly_6mm/README.md) | [dxf/6mm](dxf/6mm/common/) | 44 mm |
 | M3 × 12 mm (DMM3WW12) | [assembly_12mm](assembly_12mm/README.md) | [dxf/12mm](dxf/12mm/common/) | 50 mm |
 | M3 × 18 mm | [assembly_18mm](assembly_18mm/README.md) | [dxf/18mm](dxf/18mm/common/) | 56 mm |
 
-W obu wariantach użyj tych samych śrub i podkładek.
+Dla 6 mm przymierz pięć śrub M3 × 6 od dołu i trzy lub pięć M3 × 4 od góry z dziesięcioma podkładkami nylonowymi. Bez podkładek gwinty zajmują 3 + 2,4 = 5,4 mm. Sprawdź głębokość obu gwintów oraz trzpienie 07. Przy H3 sprawdź lut CN14. Dla końca Ø6 pozostaje nominalnie 0,365 mm do pada. Poniższa tabela dotyczy 12 i 18 mm.
 
 | Liczba | Element | Wymagania / uwagi |
 |---:|---|---|
@@ -353,6 +378,12 @@ tulei 66 mm. Mocowania nośnika Goteka należy dobrać dopiero po pomiarze
 rzeczywistej płytki i jej wysokości nad A600Reborn.
 
 ## OpenAmiga600RamExpansion · 1 MB Chip RAM
+
+**Tuleje 6 mm wymagają przymiarki.** Wspólne dno 01 ma siedem szczelin. Przy wsunięciu 7 mm część pinów wchodzi w plexi o 0,44 mm, a modelowany C8 o 0,84 mm. Przymierz pięć równych podkładek po 1 mm pod tulejami. Zostaje teoretycznie 0,16 mm pod C8. Sprawdź luty, płaskość i długość śrub. Porty znajdą się 1 mm wyżej względem ścian 6 mm. Sprawdź zwłaszcza PCMCIA i oba DE-9. Nie dociskaj RAM śrubami.
+
+[01 · A3 1:1](samples/ram_6mm_a3.svg) · [Sordan 1 MB + RTC](https://sordan.ie/product/1660/amiga-600-1mb-memory-extra-chip-ram-extension--rtc-clock/) bazuje na OpenAmiga. Wymiary katalogowe 89 × 48 × 10 mm różnią się od obrysu laminatu KiCad 84,328 × 48,260 mm. Zmierz spód Sordan i Archi-TECH osobno.
+
+![OpenAmiga · 6 mm](renders/6mm/chip_ram_fit.svg)
 
 ![Moduł RAM nad siedmioma szczelinami dna i szacowany luz 3,76 mm przy dystansach 12 mm](renders/12mm/chip_ram_fit.svg)
 
