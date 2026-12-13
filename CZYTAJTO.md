@@ -1,6 +1,13 @@
 # Obudowa plexi A600Reborn + PiStorm16 CM4
 
-[English version](README.md) · [Obejrzyj film na YouTube](https://www.youtube.com/watch?v=OgmVV87s8YA&feature=youtu.be)
+[English version](README.md)
+
+<p align="center">
+  <a href="https://www.youtube.com/watch?v=OgmVV87s8YA">
+    <img src="https://i.ytimg.com/vi/OgmVV87s8YA/hqdefault.jpg" alt="Obejrzyj film na YouTube" width="480"><br>
+    <strong>▶ Obejrzyj na YouTube</strong>
+  </a>
+</p>
 
 **Bezpłatnie do użytku niekomercyjnego.** Możesz zlecić firmie odpłatne cięcie na własny użytek. Produkcja komercyjna i odsprzedaż wymagają uprzedniej pisemnej zgody. [Licencja po polsku](LICENSE_PL.md) · [Tekst angielski](LICENSE)
 

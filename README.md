@@ -1,6 +1,13 @@
 # A600Reborn + PiStorm16 CM4 acrylic enclosure
 
-[Polska wersja](CZYTAJTO.md) · [Watch the video on YouTube](https://www.youtube.com/watch?v=OgmVV87s8YA&feature=youtu.be)
+[Polska wersja](CZYTAJTO.md)
+
+<p align="center">
+  <a href="https://www.youtube.com/watch?v=OgmVV87s8YA">
+    <img src="https://i.ytimg.com/vi/OgmVV87s8YA/hqdefault.jpg" alt="Watch the video on YouTube" width="480"><br>
+    <strong>▶ Watch on YouTube</strong>
+  </a>
+</p>
 
 **Free for non-commercial use.** You may pay a workshop to cut parts for your own use. Commercial production and resale require prior written permission. [License terms](LICENSE) · [Polish translation](LICENSE_PL.md)
 
