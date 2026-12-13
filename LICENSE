@@ -1,0 +1,98 @@
+A600 CrystalCase Non-Commercial Hardware License v1.0
+====================================================
+
+This is a custom license for the A600 CrystalCase project. The English text
+governs. LICENSE_PL.md is a Polish translation for convenience.
+
+1. Scope
+
+Each rights holder grants this license only for the rights they control in
+their original contributions to the A600 CrystalCase enclosure design,
+production and sample DXFs, ForemkaCAD scripts, Python programs and the
+manufacturing geometry they generate. These are the "Project Materials".
+Sections 2 to 7 apply to the Project Materials and their modifications.
+Section 8 specifies the separate terms for documentation and illustrations.
+
+2. Permission
+
+Subject to these terms, you receive a worldwide, royalty-free, non-exclusive
+license for the duration of the relevant rights to download, store, copy,
+print, run, study, modify, translate, display, publish online and redistribute
+the Project Materials, in original or modified form. You may make, assemble,
+use, repair and give away physical parts, kits and enclosures based on them.
+These permissions cover personal, educational, community and other
+non-commercial purposes, including public demonstrations.
+
+Non-commercial means that the use is not primarily intended to obtain a
+commercial advantage or monetary compensation. Educational use must also
+meet this condition. Section 4 permits a limited paid fabrication service.
+
+3. Commercial use
+
+Commercial use requires prior written permission from the relevant rights
+holders. This includes selling the files, offering paid access, using the
+programs for commercial production, making parts for resale, selling kits or
+finished enclosures, and bundling them with paid products or services.
+These conditions also apply to modified versions. For commercial permission,
+contact the project author through the repository and describe the intended
+use, quantity and distribution method.
+
+4. Paid fabrication for an end user
+
+An end user may give a workshop the files needed to fulfil a specific order
+for the user's own permitted non-commercial use. Give the workshop a copy
+of this license with the files. The workshop may copy and adapt the files
+as needed for machining, cut or fabricate the requested quantity, deliver
+it to that customer and charge for materials, labour and delivery.
+
+This exception does not permit the workshop to offer the design, parts,
+kits or enclosures as its own catalogue items, produce stock for resale,
+redistribute the files or reuse the order files for other customers.
+Each new customer must independently supply or authorise the project files
+for their own qualifying order.
+
+5. Sharing and attribution
+
+When sharing Project Materials, retain existing copyright and attribution
+notices, identify A600 CrystalCase, include the project source URL if supplied
+and provide this license. Clearly identify changes and their dates. Distribute
+modifications under this same license version without further restrictions.
+Private modifications need not be published.
+
+When giving away parts, kits or enclosures, include the same attribution,
+change information and license in the accompanying materials or on a linked
+page. No engraving is required. Do not imply endorsement by the authors.
+
+6. Limits
+
+This license applies only where permission is required by law. It does not
+restrict statutory exceptions, independent designs, unprotected facts,
+measurements or functional ideas. No patent or trademark license is granted.
+Third-party works, including referenced boards, firmware, drawings, product
+images and logos, remain subject to their own terms. See the source credits
+in README.md and CZYTAJTO.md. All rights not expressly granted are reserved.
+
+7. Termination and disclaimer
+
+If you breach these terms, your rights under this custom license terminate
+automatically. They are reinstated when you correct the breach within 30 days
+of discovering it, or upon express reinstatement by the rights holders.
+
+The design is a mechanical prototype. The Project Materials are supplied
+as is, without warranties of fit, functionality or suitability. To the
+extent permitted by applicable law, the authors are not liable for damage
+arising from their use. Mandatory legal rights and liabilities remain intact.
+
+8. Documentation and illustrations
+
+Except where otherwise indicated, the project's original documentation and
+illustrations, including Markdown guides, illustrative SVGs, images and the
+printable GTI template, are licensed separately under Creative Commons
+Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0).
+The full terms are at https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.en
+
+Sections 2 to 7 impose no additional conditions on these CC-licensed works.
+Credit A600 CrystalCase and any named creators, link to the source and
+license, and indicate changes. The underlying design, manufacturing files
+and programs remain subject to the custom license above. Third-party rights
+and material outside copyright protection are unaffected.
