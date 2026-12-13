@@ -48,7 +48,7 @@ Cut one each of panels 01–07. GTI requires carrier 07.
 
 1. Zmierz grubość arkusza. Zrób próbę połączenia na odpadzie (luz łączny 0,12 mm). Przy frezowaniu dodaj podcięcia narożników w CAM. Przymierz złącza do szablonów ścian 1:1.
 2. Ułóż 01 nawiewem po prawej stronie bliżej frontu. Zamocuj tuleje 12 mm w H1–H3, MT5 i MT6. Jeśli używasz Chip RAM, załóż moduł na P9 przed przykręceniem płyty. Sprawdź luz nad dnem.
-3. Przymierz płytę z tyłem 03. Patrząc od frontu, zasilanie wypada po lewej. Sprawdź osie portów na wysokości 23.6 mm od dolnej krawędzi. Przykręć PCB bez naprężania laminatu.
+3. Przymierz PCB z panelami 03–05. Patrząc od frontu, zasilanie wypada po lewej. Sprawdź oba wtyki DE-9 we wspólnym oknie i wsuwanie karty PCMCIA. Porównaj [wysokości otworów](../../CZYTAJTO.md#io). Przykręć PCB bez naprężania laminatu.
 4. Ustaw Goteka elementami do góry na czterech dystansach w podłużnych otworach 07. Przyłóż 07 nad CN11 do przedłużeń H1 i MT6. Wkręć luźno dwie śruby M3 z podkładkami.
 5. Przykręć ekran GTI od zewnątrz do 06, przeprowadź przewód przez przepust USB-C i poprowadź go wewnątrz do Goteka. Zostaw zapas na zgięcie wtyku.
 6. Załóż 05 na lewą stronę przy PCMCIA i 04 na prawą przy DE-9. Zazębiaj narożniki z 03 i 06 bez wyginania plexi. Wprowadź wypusty do szczelin 01, zachowując rant 8 mm. Przykręć kolumny 66 mm od spodu.
@@ -74,7 +74,7 @@ Cut one each of panels 01–07. GTI requires carrier 07.
 
 1. Measure sheet thickness. Trial-fit a scrap joint (0.12 mm total clearance). Add internal corner relief in CAM for routing. Check connectors with 1:1 wall templates.
 2. Lay 01 with the vents towards the front right. Fit the 12 mm spacers at H1–H3, MT5 and MT6. Fit optional Chip RAM on P9 before securing the board. Check clearance underneath.
-3. Fit the board with rear 03. Power is on the left when viewed from the front. Check port centres 23.6 mm above the lower edge. Secure the PCB without bending it.
+3. Trial-fit the PCB with panels 03–05. Power is on the left when viewed from the front. Test both DE-9 plugs in the shared opening and insert a PCMCIA card. Check the [opening heights](../../README.md#io). Secure the PCB without bending it.
 4. Fit the Gotek component side up on four spacers in the slots of 07. Place 07 above CN11 on the H1 and MT6 risers. Start both M3 screws with washers and leave them loose.
 5. Mount the GTI screen on the outside of 06. Feed the cable through the USB-C opening and route it internally to the Gotek. Leave room for the plug and cable bend.
 6. Fit 05 on the left at PCMCIA and 04 on the right at the DE-9 ports. Interlock the corners with 03 and 06 without bending the acrylic. Seat the tabs in 01 with an 8 mm rim. Fasten the 66 mm posts from below.

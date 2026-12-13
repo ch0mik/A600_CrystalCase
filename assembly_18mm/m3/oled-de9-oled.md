@@ -47,7 +47,7 @@ Cut one each of panels 01–06.
 
 1. Zmierz grubość arkusza. Zrób próbę połączenia na odpadzie (luz łączny 0,12 mm). Przy frezowaniu dodaj podcięcia narożników w CAM. Przymierz złącza do szablonów ścian 1:1.
 2. Ułóż 01 nawiewem po prawej stronie bliżej frontu. Zamocuj tuleje 18 mm w H1–H3, MT5 i MT6. Jeśli używasz Chip RAM, załóż moduł na P9 przed przykręceniem płyty. Sprawdź luz nad dnem.
-3. Przymierz płytę z tyłem 03. Patrząc od frontu, zasilanie wypada po lewej. Sprawdź osie portów na wysokości 29.6 mm od dolnej krawędzi. Przykręć PCB bez naprężania laminatu.
+3. Przymierz PCB z panelami 03–05. Patrząc od frontu, zasilanie wypada po lewej. Sprawdź oba wtyki DE-9 we wspólnym oknie i wsuwanie karty PCMCIA. Porównaj [wysokości otworów](../../CZYTAJTO.md#io). Przykręć PCB bez naprężania laminatu.
 4. Jeśli wybrano sterowanie na froncie, umieść OLED za oknem 06 i zamocuj enkoder nakrętką od zewnątrz. W przeciwnym razie osłoń otwory w 06.
 5. Załóż 05 na lewą stronę przy PCMCIA i 04 na prawą przy DE-9. Zazębiaj narożniki z 03 i 06 bez wyginania plexi. Wprowadź wypusty do szczelin 01, zachowując rant 8 mm. Przykręć kolumny 66 mm od spodu.
 6. Jeśli wybrano sterowanie na pokrywie, osadź OLED i enkoder w 02. W przeciwnym razie osłoń otwory. Zostaw luz przewodów przy otwieraniu.
@@ -71,7 +71,7 @@ Cut one each of panels 01–06.
 
 1. Measure sheet thickness. Trial-fit a scrap joint (0.12 mm total clearance). Add internal corner relief in CAM for routing. Check connectors with 1:1 wall templates.
 2. Lay 01 with the vents towards the front right. Fit the 18 mm spacers at H1–H3, MT5 and MT6. Fit optional Chip RAM on P9 before securing the board. Check clearance underneath.
-3. Fit the board with rear 03. Power is on the left when viewed from the front. Check port centres 29.6 mm above the lower edge. Secure the PCB without bending it.
+3. Trial-fit the PCB with panels 03–05. Power is on the left when viewed from the front. Test both DE-9 plugs in the shared opening and insert a PCMCIA card. Check the [opening heights](../../README.md#io). Secure the PCB without bending it.
 4. For front controls, place the OLED behind the window in 06 and fasten the encoder with its external nut. Otherwise cover the openings in 06.
 5. Fit 05 on the left at PCMCIA and 04 on the right at the DE-9 ports. Interlock the corners with 03 and 06 without bending the acrylic. Seat the tabs in 01 with an 8 mm rim. Fasten the 66 mm posts from below.
 6. If the lid is the selected control location, fit the OLED and encoder in 02. Otherwise cover its openings. Leave cable slack for opening the lid.

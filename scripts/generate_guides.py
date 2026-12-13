@@ -33,6 +33,29 @@ def profile(number, path, *, template=False):
             f'd="{"".join(rings)}"/>')
 
 
+def io_template(standoff):
+    lines = [
+        '<svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="297mm" viewBox="0 0 420 297">',
+        '<g font-family="Arial, sans-serif" fill="#142d42" font-size="4">',
+        f'<text x="15" y="16" font-size="6" font-weight="bold">A600   /   I/O   ·   {standoff} mm   ·   A3   1:1</text>',
+        '<text x="15" y="24">Drukuj w skali 100% bez dopasowania.   /   Print at 100% without page fitting.</text>',
+        '<path d="M285 18h100 M285 15v6 M385 15v6" stroke="#142d42" stroke-width=".2"/>',
+        '<text x="335" y="15" text-anchor="middle">100 mm</text>',
+    ]
+    for n, name, label in [
+        (3, "rear_io", "Tył od wewnątrz / Rear from inside"),
+        (4, "right_io", "Prawy / Right · DE-9 × 2"),
+        (5, "left_pcmcia", "Lewy / Left · PCMCIA"),
+    ]:
+        bottom = 110 + 86 * (n - 3)
+        shape = profile(n, f"{standoff}mm/common/0{n}_{name}_3mm.dxf", template=True)
+        lines.append(f'<text x="15" y="{bottom-75}">0{n}   /   {label}</text>')
+        if n != 3:
+            lines.append(f'<text x="15" y="{bottom+6}">↑ Tył / Rear</text>')
+        lines.append(f'<g transform="translate(15 {bottom}) scale(1 -1)">{shape}</g>')
+    write(ROOT / f"samples/io_{standoff}mm_a3.svg", lines + ['</g></svg>', ''])
+
+
 def gti_template():
     """A4 in physical millimetres. Crop the front, keep the carrier full size."""
     front = profile(6, f"common/{FRONTS['gti']}_3mm.dxf", template=True)
@@ -226,9 +249,8 @@ def instructions(family, lid, side, front, lang, standoff):
                    "Measure sheet thickness. Trial-fit a scrap joint (0.12 mm total clearance). Add internal corner relief in CAM for routing. Check connectors with 1:1 wall templates."))
     steps.append(t(f"Ułóż 01 nawiewem po prawej stronie bliżej frontu. Zamocuj tuleje {standoff} mm w H1–H3, MT5 i MT6. Jeśli używasz Chip RAM, załóż moduł na P9 przed przykręceniem płyty. Sprawdź luz nad dnem.",
                    f"Lay 01 with the vents towards the front right. Fit the {standoff} mm spacers at H1–H3, MT5 and MT6. Fit optional Chip RAM on P9 before securing the board. Check clearance underneath."))
-    io_height = panels.io_height(standoff)
-    steps.append(t(f"Przymierz płytę z tyłem 03. Patrząc od frontu, zasilanie wypada po lewej. Sprawdź osie portów na wysokości {io_height:.1f} mm od dolnej krawędzi. Przykręć PCB bez naprężania laminatu.",
-                   f"Fit the board with rear 03. Power is on the left when viewed from the front. Check port centres {io_height:.1f} mm above the lower edge. Secure the PCB without bending it."))
+    steps.append(t("Przymierz PCB z panelami 03–05. Patrząc od frontu, zasilanie wypada po lewej. Sprawdź oba wtyki DE-9 we wspólnym oknie i wsuwanie karty PCMCIA. Porównaj [wysokości otworów](../../CZYTAJTO.md#io). Przykręć PCB bez naprężania laminatu.",
+                   "Trial-fit the PCB with panels 03–05. Power is on the left when viewed from the front. Test both DE-9 plugs in the shared opening and insert a PCMCIA card. Check the [opening heights](../../README.md#io). Secure the PCB without bending it."))
     if mode != "none":
         setup = t("Ustaw Goteka elementami do góry na czterech dystansach w podłużnych otworach 07. Przyłóż 07 nad CN11 do przedłużeń H1 i MT6. Wkręć luźno dwie śruby M3 z podkładkami.",
                   "Fit the Gotek component side up on four spacers in the slots of 07. Place 07 above CN11 on the H1 and MT6 risers. Start both M3 screws with washers and leave them loose.")
@@ -363,9 +385,9 @@ def comparison(family, lid, side, standoff=12):
         f"[Pełna instrukcja i DXF dla GTI / GTI assembly guide and DXFs]({target}.md)", "",
         f"![{title}](../views/{family}-{standoff}mm-{slug}.svg)", "",
         f"Po lewej bok do wycięcia dla GTI. Po prawej dodatkowe wycięcia ({extra[0]}). "
-        "Wewnętrzny Gotek na nośniku 07 korzysta z frontu GTI. Zachowaj oba DE-9 i wybierz lewy rysunek.", "",
+        "Wewnętrzny Gotek na nośniku 07 korzysta z frontu GTI. Zachowaj wspólne okno DE-9 i wybierz lewy rysunek.", "",
         f"Cut the left profile for GTI. The right profile adds unnecessary openings ({extra[1]}). "
-        "The internal Gotek on carrier 07 uses the GTI front. Keep both DE-9 openings.", "",
+        "The internal Gotek on carrier 07 uses the GTI front. Keep the shared DE-9 opening.", "",
         f"- **GTI · wytnij / cut** — {link(files[3])}",
         f"- Tylko porównanie / reference only — {link(other)}", "",
         f"![GTI · {target}](../views/{family}-{standoff}mm-{target}.svg)", "",
@@ -428,6 +450,7 @@ def generate_catalog(out, standoff):
 def main():
     gti_template()
     for standoff in STANDOFFS:
+        io_template(standoff)
         generate_catalog(ROOT / f"assembly_{standoff}mm", standoff)
 
 

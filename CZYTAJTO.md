@@ -76,24 +76,39 @@ python -B scripts/generate_guides.py
 
 ### Złożenie w ForemkaCAD · finger_only + GTI
 
+Widoki z ForemkaCAD pokazują sześć paneli bez elektroniki. Oba porty DE-9 korzystają ze wspólnego okna w prawym boku. Przy dystansach 18 mm otwory I/O są o 6 mm wyżej. Na widoku od tyłu zasilanie wypada po prawej.
+
+Aby odtworzyć złożenie, uruchom skrypt wybranego wariantu w pustym projekcie.
+
 #### Dystanse 12 mm
 
-Model obejmuje standardowe dno i pokrywę, tył I/O, prawy bok z dwoma DE-9,
-lewy bok z PCMCIA i front GTI. Widoki pokazują samą obudowę. Aby odtworzyć
-złożenie tej wersji DXF, uruchom [skrypt Foremki](renders/12mm/finger_only_gti.foremka)
-w pustym projekcie.
+[Skrypt ForemkaCAD](renders/12mm/finger_only_gti.foremka) · [Rysunek złożenia](assembly_12mm/views/finger_only-12mm-plain-de9-gti.svg) · [Szablon I/O A3](samples/io_12mm_a3.svg)
 
-![Sześć widoków złożonej obudowy GTI](renders/12mm/finger_only_gti_views.png)
+![Sześć widoków obudowy · GTI · 12 mm](renders/12mm/finger_only_gti_views.png)
 
-![Front GTI i prawy bok dla dystansów 12 mm](renders/12mm/finger_only_gti_front.jpg)
+<details>
+<summary>Front GTI, prawy bok i tylny panel I/O</summary>
 
-![Tył i lewy bok dla dystansów 12 mm](renders/12mm/finger_only_gti_rear.jpg)
+![Front GTI i wspólne okno DE-9 · 12 mm](renders/12mm/finger_only_gti_front.jpg)
+
+![Panel I/O od tyłu · 12 mm](renders/12mm/finger_only_gti_rear.jpg)
+
+</details>
 
 #### Dystanse 18 mm
 
-[Skrypt ForemkaCAD dla 18 mm](renders/18mm/finger_only_gti.foremka) pokazuje porty płyty głównej podniesione o 6 mm.
+[Skrypt ForemkaCAD](renders/18mm/finger_only_gti.foremka) · [Rysunek złożenia](assembly_18mm/views/finger_only-18mm-plain-de9-gti.svg) · [Szablon I/O A3](samples/io_18mm_a3.svg)
 
-![Sześć widoków obudowy GTI dla dystansów 18 mm](renders/18mm/finger_only_gti_views.png)
+![Sześć widoków obudowy · GTI · 18 mm](renders/18mm/finger_only_gti_views.png)
+
+<details>
+<summary>Front GTI, prawy bok i tylny panel I/O</summary>
+
+![Front GTI i wspólne okno DE-9 · 18 mm](renders/18mm/finger_only_gti_front.jpg)
+
+![Panel I/O od tyłu · 18 mm](renders/18mm/finger_only_gti_rear.jpg)
+
+</details>
 
 ### Wariant M3 z płytą główną
 
@@ -151,8 +166,7 @@ Dostępne elementy:
 - `03_rear_io_3mm.dxf` — zasilanie, HDMI, composite, RGB, audio, serial,
   parallel i external floppy; każdy tylny D-sub ma jeden wspólny kontur
   gniazda i uszu śrub;
-- `04_right_io_3mm.dxf` — dwa porty joystick/mouse DE-9; każdy ma jeden
-  wspólny kontur gniazda i uszu śrub, bez kruchych mostków plexi;
+- `04_right_io_3mm.dxf` — wspólne okno 64 × 11 mm dla myszy i joysticka DE-9.
 - `04_right_io_gotek_usb_3mm.dxf` — panel Goteka z USB-A w tylnej strefie
   oraz dwoma otworami 6,5 mm na przyciski sterujące;
   ich środki wypadają 50 mm nad dolną krawędzią przy tulejach 12 mm i 56 mm
@@ -191,10 +205,24 @@ W obu rodzinach sześć paneli ma grubość 3 mm. Obrys ścian wynosi 329 × 206
 
 Obie rodziny wymagają pięciu tulei PCB w H1–H3, MT5 i MT6. Wybierz komplet ścian zgodny z długością tulei. Wysokości licz od spodu dna.
 
-| Tuleje PCB | Spód PCB | Oś portów płyty | Od wierzchu PCB do pokrywy |
-|---|---|---|---|
-| [12 mm](dxf/12mm/common/) | 15 mm | 23,6 mm | 52,4 mm |
-| [18 mm](dxf/18mm/common/) | 21 mm | 29,6 mm | 46,4 mm |
+<a id="io"></a>
+
+### Wysokości otworów I/O
+
+| Otwór | Szerokość × wysokość (mm) | Oś przy 12 mm | Oś przy 18 mm |
+|---|---:|---:|---:|
+| Zasilanie | 19 × 19,5 | 28,45 | 34,45 |
+| HDMI w miejscu RF | 30 × 12 | 24,70 | 30,70 |
+| Composite | Ø12,7 | 25,55 | 31,55 |
+| RGB i zewnętrzna stacja DB23 | 50 × 16,2 | 23,80 | 29,80 |
+| Wspólne okno audio RCA | 25 × 12 | 25,90 | 31,90 |
+| Serial i parallel DB25 | 53 × 16,2 | 23,80 | 29,80 |
+| Wspólne okno DE-9 | 64 × 11 | 23,70 | 29,70 |
+| PCMCIA | 60 × 5,8 | 20,60 | 26,60 |
+
+Osie podano w mm od dolnej krawędzi panelu. Wysokości i pionowe położenie otworów pochodzą z repliki `A-600_Bot.STL`. Przyjęto spód PCB na słupkach MT5 i MT6 (Y = 5,3 mm). Przy tulejach 12 / 18 mm spód PCB wypada na 15 / 21 mm, a nad płytą zostaje 52,4 / 46,4 mm. Sprawdź to założenie na swojej płycie.
+
+**Szablony A3** dla [12 mm](samples/io_12mm_a3.svg) i [18 mm](samples/io_18mm_a3.svg) obejmują panele 03, 04 bez USB i 05. Drukuj w skali 100% i zmierz odcinek 100 mm. Przymierz też oba wtyki DE-9 jednocześnie oraz sprawdź głębokość wsunięcia wtyków przez plexi 3 mm.
 
 Przymierz chłodzenie PiStorm, CM4 i przewody przed zamknięciem obudowy.
 
@@ -349,28 +377,28 @@ jednocześnie prześwit nad płytą A600 o 6 mm.
 ## HDMI i FrameThrower
 
 Projekt zakłada zestaw Archi-TECH: pełne HDMI na PCB, taśma flex, mini-HDMI i
-drukowany uchwyt mocowany w miejscu RF. Panel ma otwór 16,0 × 7,5 mm ze środkiem
-zgodnym z położeniem X2/RF projektu A600Reborn. Uchwyt pozostaje przykręcony do
+drukowany uchwyt mocowany w miejscu RF. Panel ma otwór 30 × 12 mm ze środkiem
+w osi poziomej X2/RF projektu A600Reborn. Uchwyt pozostaje przykręcony do
 płyty; cienki panel tylny pełni tylko rolę maskownicy. FrameThrower 600 zakłada
 się na Denise i łączy z PiStorm przez CSI — nie wymaga osobnego otworu.
 
 ## Ważne przed frezowaniem
 
-Geometria płyty i portów pochodzi ze źródłowego `Amiga600.kicad_pcb`. Mechanika
+Obrys płyty i poziome położenie złączy pochodzą z `Amiga600.kicad_pcb`. Mechanika
 konkretnego Goteka, uchwytu HDMI i wariantu rozszerzenia RAM nie jest
 opublikowana jako rysunek wymiarowy. Dlatego najpierw wykonaj próbny tył z
 kartonu/HDF 1 mm i sprawdź:
 
-1. Sprawdź osie złączy 23,6 mm (tuleje 12 mm) lub 29,6 mm (tuleje 18 mm) od dołu panelu.
-2. otwór HDMI 16,0 × 7,5 mm i jego środek;
-3. zmierz odległość od spodu płyty głównej do najniższego punktu zamontowanego
-   rozszerzenia RAM. Odejmij wynik od długości tulei (12 lub 18 mm), aby obliczyć luz nad dnem;
-4. Wytnij [próbkę RCA 45 × 25 mm](samples/rca_pair_3mm.dxf) z tego samego arkusza 3 mm przy docelowych ustawieniach maszyny. Przed cięciem panelu 03 sprawdź, czy mostek 2,2 mm między otworami Ø10,5 mm nie pęka i czy oba wtyki się mieszczą.
+1. Sprawdź [wysokości otworów](#io) na szablonie A3.
+2. Sprawdź otwór HDMI 30 × 12 mm i jego środek.
+3. Zmierz odległość od spodu płyty głównej do najniższego punktu zamontowanego
+   rozszerzenia RAM. Odejmij wynik od długości tulei (12 lub 18 mm), aby obliczyć luz nad dnem.
+4. Wytnij [próbkę RCA 45 × 25 mm](samples/rca_pair_3mm.dxf) z tego samego arkusza 3 mm przy docelowych ustawieniach maszyny. Przymierz oba wtyki we wspólnym oknie. Sprawdź na próbce panelu 03 wąskie mostki przy RGB (minimum 1,735 mm przed cięciem).
 5. Dla boku USB sprawdź pozycję gniazda i przycisków. Przy OLED zmierz średnicę tulei enkodera. Przy GTI sprawdź mocowania LCD i luz przewodu przy zamkniętej pokrywie.
 6. Zmierz grubość arkusza suwmiarką i wytnij próbne połączenie palcowe.
 
-Jeżeli pomiar różni się od założenia, zmień `IO_ABOVE_PCB`, `SIMPLE_FINGER_CLEARANCE` albo parametry
-danego otworu w `scripts/generate_dxf.py`. Uruchom `python -B scripts/generate_dxf.py`, a potem `python -B scripts/generate_guides.py`. Funkcja `generate_variant` oblicza `IO_Z` dla każdej wysokości tulei.
+Jeżeli pomiar różni się od założenia, zmień `PORT_LIMITS`, `SIMPLE_FINGER_CLEARANCE` albo parametry
+danego otworu w `scripts/generate_dxf.py`. Uruchom `python -B scripts/generate_dxf.py`, a potem `python -B scripts/generate_guides.py`. Funkcja `port_window` oblicza położenie każdego otworu.
 
 ## Źródła wymiarów
 

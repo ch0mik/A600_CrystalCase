@@ -79,24 +79,39 @@ Both heights share panels 01, 02, 06 and Gotek carrier 07. Choose panels 03–05
 
 ### ForemkaCAD assembly · finger_only + GTI
 
+The ForemkaCAD views show all six panels without electronics. Both DE-9 ports share one opening on the right. The 18 mm version raises the I/O openings by 6 mm. In the rear view, power is on the right.
+
+Run the script for your spacer height in an empty project to reproduce the assembly.
+
 #### 12 mm spacers
 
-The six panels use the standard base and lid, rear I/O, standard right side
-with two DE-9 ports, left PCMCIA side and GTI front. The views show the
-enclosure alone. Run the [Foremka script](renders/12mm/finger_only_gti.foremka)
-in an empty project to reproduce this DXF snapshot.
+[ForemkaCAD script](renders/12mm/finger_only_gti.foremka) · [Assembly drawing](assembly_12mm/views/finger_only-12mm-plain-de9-gti.svg) · [A3 I/O template](samples/io_12mm_a3.svg)
 
-![Six views of the assembled GTI enclosure](renders/12mm/finger_only_gti_views.png)
+![Six enclosure views · GTI · 12 mm](renders/12mm/finger_only_gti_views.png)
 
-![GTI front and right side for 12 mm spacers](renders/12mm/finger_only_gti_front.jpg)
+<details>
+<summary>GTI front, right side and rear I/O panel</summary>
 
-![Rear and left side for 12 mm spacers](renders/12mm/finger_only_gti_rear.jpg)
+![GTI front and shared DE-9 opening · 12 mm](renders/12mm/finger_only_gti_front.jpg)
+
+![Rear I/O panel · 12 mm](renders/12mm/finger_only_gti_rear.jpg)
+
+</details>
 
 #### 18 mm spacers
 
-The [18 mm ForemkaCAD script](renders/18mm/finger_only_gti.foremka) shows the motherboard ports raised by 6 mm.
+[ForemkaCAD script](renders/18mm/finger_only_gti.foremka) · [Assembly drawing](assembly_18mm/views/finger_only-18mm-plain-de9-gti.svg) · [A3 I/O template](samples/io_18mm_a3.svg)
 
-![Six views of the GTI enclosure for 18 mm spacers](renders/18mm/finger_only_gti_views.png)
+![Six enclosure views · GTI · 18 mm](renders/18mm/finger_only_gti_views.png)
+
+<details>
+<summary>GTI front, right side and rear I/O panel</summary>
+
+![GTI front and shared DE-9 opening · 18 mm](renders/18mm/finger_only_gti_front.jpg)
+
+![Rear I/O panel · 18 mm](renders/18mm/finger_only_gti_rear.jpg)
+
+</details>
 
 ### M3 assembly with motherboard
 
@@ -155,8 +170,7 @@ Available parts:
 - `03_rear_io_3mm.dxf` — power, HDMI, composite, RGB, audio, serial, parallel
   and external floppy ports; every rear D-sub uses one continuous
   shell-and-screw-ear cutout;
-- `04_right_io_3mm.dxf` — two DE-9 mouse/joystick ports, each using one
-  continuous shell-and-screw-ear cutout to avoid fragile acrylic webs;
+- `04_right_io_3mm.dxf` — one 64 × 11 mm opening for both DE-9 ports.
 - `04_right_io_gotek_usb_3mm.dxf` — Gotek side panel with rear-positioned
   USB-A access and two 6.5 mm control-button openings;
   their centres are 50 mm above the lower edge in the 12 mm set and 56 mm in
@@ -194,10 +208,24 @@ Both families use six 3 mm panels. The walls occupy a 329 × 206 mm footprint. O
 
 Both families require five PCB spacers at H1–H3, MT5 and MT6. Match the wall set to the spacer length. Measure heights from the underside of the base.
 
-| PCB spacers | PCB underside | Motherboard port centres | PCB top to lid clearance |
-|---|---|---|---|
-| [12 mm](dxf/12mm/common/) | 15 mm | 23.6 mm | 52.4 mm |
-| [18 mm](dxf/18mm/common/) | 21 mm | 29.6 mm | 46.4 mm |
+<a id="io"></a>
+
+### I/O opening heights
+
+| Opening | Width × height (mm) | Centre at 12 mm | Centre at 18 mm |
+|---|---:|---:|---:|
+| Power | 19 × 19.5 | 28.45 | 34.45 |
+| HDMI in RF position | 30 × 12 | 24.70 | 30.70 |
+| Composite | Ø12.7 | 25.55 | 31.55 |
+| RGB and external drive DB23 | 50 × 16.2 | 23.80 | 29.80 |
+| Shared RCA audio opening | 25 × 12 | 25.90 | 31.90 |
+| Serial and parallel DB25 | 53 × 16.2 | 23.80 | 29.80 |
+| Shared DE-9 opening | 64 × 11 | 23.70 | 29.70 |
+| PCMCIA | 60 × 5.8 | 20.60 | 26.60 |
+
+Centres are in mm from the lower panel edge. Opening heights and vertical positions follow the replica `A-600_Bot.STL`, assuming the PCB underside rests on MT5 and MT6 at Y = 5.3 mm. With 12 / 18 mm spacers the PCB underside is at 15 / 21 mm and clearance above the board is 52.4 / 46.4 mm. Verify this assumption on your board.
+
+**A3 templates** for [12 mm](samples/io_12mm_a3.svg) and [18 mm](samples/io_18mm_a3.svg) include panels 03, 04 without USB and 05. Print at 100% and check the 100 mm scale. Test both DE-9 plugs together and check plug insertion depth through 3 mm acrylic.
 
 Check the PiStorm cooler, CM4 and cables before closing the enclosure.
 
@@ -353,7 +381,7 @@ also reduce the space above the A600 PCB by 6 mm.
 
 The design assumes the Archi-TECH kit containing a full-size HDMI connector
 PCB, flex cable, mini-HDMI connector and printed bracket fitted in place of the
-RF modulator. The rear panel has a 16.0 × 7.5 mm aperture centred on the
+RF modulator. The rear panel has a 30 × 12 mm aperture with its horizontal centre at the
 A600Reborn X2/RF position. The bracket remains attached to the motherboard;
 the thin rear panel acts only as a bezel.
 
@@ -362,22 +390,21 @@ it does not require a separate enclosure opening.
 
 ## Checks required before machining
 
-The motherboard and port geometry comes from the source
+The board outline and horizontal connector positions come from
 `Amiga600.kicad_pcb`. Mechanical drawings are not published for every
 HDMI bracket, RAM expansion or Gotek revision. Make a trial rear panel
 from 1 mm cardboard or HDF and verify:
 
-1. Check connector centres at 23.6 mm (12 mm) or 29.6 mm (18 mm) above the lower panel
-   edge.
-2. The 16.0 × 7.5 mm HDMI aperture and its centre position.
+1. Check [opening heights](#io) with the A3 template.
+2. The 30 × 12 mm HDMI aperture and its centre position.
 3. Measure from the motherboard underside to the lowest part of the fitted
    expansion. Subtract that measurement from the selected spacer length (12 or 18 mm) to get the free gap.
-4. Cut the [45 × 25 mm RCA sample](samples/rca_pair_3mm.dxf) from the same 3 mm sheet with the production settings. Check the 2.2 mm web between the Ø10.5 mm holes for cracking and fit both plugs before cutting panel 03.
+4. Cut the [45 × 25 mm RCA sample](samples/rca_pair_3mm.dxf) from the same 3 mm sheet with the production settings. Test both plugs in the shared opening. Check the narrow webs next to RGB on a panel 03 test cut (minimum 1.735 mm before cutting).
 5. For the USB side, check socket and button positions. For OLED, measure the encoder bushing. For GTI, check LCD mounting points and cable clearance with the lid closed.
 6. Measure the sheet thickness with callipers and cut a trial finger joint.
 
-Adjust `IO_ABOVE_PCB`, `SIMPLE_FINGER_CLEARANCE` or the relevant
-opening parameters in `scripts/generate_dxf.py`. Run `python -B scripts/generate_dxf.py` then `python -B scripts/generate_guides.py`. `generate_variant` calculates `IO_Z` for each spacer length.
+Adjust `PORT_LIMITS`, `SIMPLE_FINGER_CLEARANCE` or the relevant
+opening parameters in `scripts/generate_dxf.py`. Run `python -B scripts/generate_dxf.py` then `python -B scripts/generate_guides.py`. `port_window` calculates the height of each opening.
 
 ## Dimensional sources
 

@@ -29,15 +29,28 @@ SIMPLE_SHEET_T = 3.0
 PCB_STANDOFF = 12.0
 PCB_Z = SIMPLE_SHEET_T + PCB_STANDOFF  # PCB underside from the lower wall edge
 PCB_T = 1.6
-IO_ABOVE_PCB = 7.0
+STL_BOARD_Y = 5.3  # Assumed PCB underside at MT5/MT6 in A-600_Bot.STL
 GOTEK_ABOVE_BASE = 38.0  # Offset from the underside of the motherboard plus base thickness
 
 
-def io_height(standoff):
-    return SIMPLE_SHEET_T + standoff + PCB_T + IO_ABOVE_PCB
+# Vertical limits of the replica openings, in STL Y coordinates.
+PORT_LIMITS = {
+    "power": (9.0, 28.5), "hdmi": (9.0, 21.0),  # RF opening
+    "composite": (9.5, 22.2), "audio": (10.2, 22.2),
+    "rear_dsub": (6.0, 22.2), "de9": (8.5, 19.5), "pcmcia": (8.0, 13.8),
+}
 
 
-IO_Z = io_height(PCB_STANDOFF)
+def port_window(port, standoff):
+    low, high = PORT_LIMITS[port]
+    return SIMPLE_SHEET_T + standoff + (low + high) / 2 - STL_BOARD_Y, high - low
+
+
+def aperture(port, center, width, radius=2.0):
+    z, height = port_window(port, PCB_STANDOFF)
+    return rounded_rect(center, z, width, height, radius)
+
+
 GOTEK_CARRIER_X = 203.0
 GOTEK_CARRIER_Y = 17.0
 GOTEK_CARRIER_W = 120.0
@@ -325,79 +338,30 @@ def top(gotek_controls=False, gotek_external_box=False, m3_columns=True):
 
 
 def audio_pair(x, z):
-    return [circle(x, z, 10.5), circle(x + 12.7, z, 10.5)]
+    # One slot centred between RCA jacks on a 12.7 mm pitch.
+    _, height = port_window("audio", PCB_STANDOFF)
+    return [rounded_rect(x + 6.35, z, 25.0, height, 5.0)]
 
 
 def rear():
     e = [panel_outline(W, H), *corner_holes(W, H, edge=7.0, diameter=3.4)]
-
-    # Face centres below include the local origin offsets of the KiCad
-    # footprints, not merely their module anchors.
-    e.append(rounded_rect(PCB_X + 11.510, IO_Z, 18.0, 15.0, 2.0))  # power
-    e.append(rounded_rect(PCB_X + 39.878, IO_Z, 16.0, 7.5, 1.0))   # HDMI flex
-    e.append(circle(PCB_X + 63.694, IO_Z, 10.5))                   # composite
-
-    dsub_joined(e, PCB_X + 96.779, IO_Z,
-                shell_w=37.5, mount_pitch=44.33)                   # RGB DB23
-    e.extend(audio_pair(PCB_X + 129.734, IO_Z))
-    dsub_joined(e, PCB_X + 177.656, IO_Z,
-                shell_w=40.5, mount_pitch=47.10)                  # serial DB25
-    dsub_joined(e, PCB_X + 234.586, IO_Z,
-                shell_w=40.5, mount_pitch=47.10)                  # parallel DB25
-    dsub_joined(e, PCB_X + 289.809, IO_Z,
-                shell_w=37.5, mount_pitch=44.33)                  # floppy DB23
+    # Horizontal centres from A600Reborn footprints, vertical limits from STL.
+    e.append(aperture("power", PCB_X + 11.510, 19.0))
+    e.append(aperture("hdmi", PCB_X + 39.878, 30.0))
+    e.append(circle(PCB_X + 63.694, *port_window("composite", PCB_STANDOFF)))
+    e.append(aperture("rear_dsub", PCB_X + 96.779, 50.0, 3.0))
+    e.extend(audio_pair(PCB_X + 129.734, port_window("audio", PCB_STANDOFF)[0]))
+    e.append(aperture("rear_dsub", PCB_X + 177.656, 53.0, 3.0))
+    e.append(aperture("rear_dsub", PCB_X + 234.586, 53.0, 3.0))
+    e.append(aperture("rear_dsub", PCB_X + 289.809, 50.0, 3.0))
     return e
-
-
-def dsub_joined(e, cx, cy, shell_w, mount_pitch, height=12.5,
-                screw_diameter=3.6, corner_radius=2.0, steps=5):
-    """Add one cutout joining the D-sub shell opening to both screw ears."""
-    hw = shell_w / 2.0
-    hh = height / 2.0
-    sr = screw_diameter / 2.0
-    cr = min(corner_radius, hw, hh)
-    mp = mount_pitch / 2.0
-    lobe_steps = max(6, steps + steps % 2)
-    pts = []
-
-    def arc(ox, oy, start, end):
-        for i in range(steps + 1):
-            angle = (start + (end - start) * i / steps) * pi / 180.0
-            pts.append((cx + ox + cr * cos(angle),
-                        cy + oy + cr * sin(angle)))
-
-    pts.append((cx - hw + cr, cy + hh))
-    pts.append((cx + hw - cr, cy + hh))
-    arc(hw - cr, hh - cr, 90, 0)
-    pts.append((cx + hw, cy + sr))
-    pts.append((cx + mp, cy + sr))
-    for i in range(lobe_steps + 1):
-        angle = (90 - 180 * i / lobe_steps) * pi / 180.0
-        pts.append((cx + mp + sr * cos(angle), cy + sr * sin(angle)))
-    pts.append((cx + hw, cy - sr))
-    pts.append((cx + hw, cy - hh + cr))
-    arc(hw - cr, -hh + cr, 0, -90)
-    pts.append((cx - hw + cr, cy - hh))
-    arc(-hw + cr, -hh + cr, -90, -180)
-    pts.append((cx - hw, cy - sr))
-    pts.append((cx - mp, cy - sr))
-    for i in range(lobe_steps + 1):
-        angle = (-90 - 180 * i / lobe_steps) * pi / 180.0
-        pts.append((cx - mp + sr * cos(angle), cy + sr * sin(angle)))
-    pts.append((cx - hw, cy + sr))
-    pts.append((cx - hw, cy + hh - cr))
-    arc(-hw + cr, hh - cr, 180, 90)
-    e.append(poly(reversed(pts)))
 
 
 def right():
     e = [panel_outline(D, H), *corner_holes(D, H, edge=7.0, diameter=3.4)]
-    # CN2/CN1 rotate 90 degrees: local +X maps to decreasing KiCad Y.
-    # Each shell and its screw ears form one contour; separate circles leave
-    # fragile acrylic webs after kerf compensation.
-    for anchor_y in (112.014, 144.018):
-        s = PCB_Y + anchor_y - 5.54
-        dsub_joined(e, s, IO_Z, shell_w=20.5, mount_pitch=25.0)
+    # CN2/CN1 share a window spanning both 30.8 mm footprints and outer screws.
+    center = PCB_Y + (112.014 + 144.018) / 2 - 5.54
+    e.append(aperture("de9", center, 64.0, 1.0))
     return e
 
 
@@ -473,7 +437,7 @@ def left():
     e = [panel_outline(D, H), *corner_holes(D, H, edge=7.0, diameter=3.4)]
     # CN15 rotates 270 degrees: local +X maps to increasing KiCad Y.
     center_y = PCB_Y + 102.870 + (-8.045 + 49.955) / 2
-    e.append(rounded_rect(center_y, IO_Z, 60.0, 8.0, 2.0))
+    e.append(aperture("pcmcia", center_y, 60.0, 1.0))
     return e
 
 
@@ -499,11 +463,10 @@ def front(gotek_controls=False):
 
 
 def generate_variant(out: Path, standoff: float):
-    global OUT, PCB_STANDOFF, PCB_Z, IO_Z, GOTEK_FACE_Z
+    global OUT, PCB_STANDOFF, PCB_Z, GOTEK_FACE_Z
     OUT = out
     PCB_STANDOFF = standoff
     PCB_Z = SIMPLE_SHEET_T + PCB_STANDOFF
-    IO_Z = io_height(standoff)
     # The Gotek carrier shares the motherboard H1/MT6 axes, so the side
     # openings rise with the motherboard and the carrier when spacer height
     # changes. The XY positions still require measurement for the specific PCB.
