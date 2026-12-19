@@ -8,8 +8,8 @@ from visualize_assembly import contour_points, parse_dxf
 
 
 ROOT = Path(__file__).resolve().parents[1]
-STANDOFFS = (6, 12, 18)
-OUT = ROOT / "assembly_12mm"
+STANDOFFS = (panels.PCB_STANDOFF,)
+OUT = ROOT / "assembly_5mm"
 COLORS = ("#b1c9df", "#c3e6ee", "#89b2cd", "#67b8b2", "#98c8bd", "#f7c37a", "#dfb3cc")
 
 
@@ -45,7 +45,7 @@ def io_template(standoff):
     for n, name, label in [
         (3, "rear_io", "Tył od wewnątrz / Rear from inside"),
         (4, "right_io", "Prawy / Right · DE-9 × 2"),
-        (5, "left_pcmcia", "Lewy / Left · PCMCIA"),
+        (5, "left_pcmcia", "Lewy / Left · PCMCIA + USB Pistorm16 adapter"),
     ]:
         bottom = 110 + 86 * (n - 3)
         shape = profile(n, f"{standoff}mm/common/0{n}_{name}_3mm.dxf", template=True)
@@ -164,7 +164,7 @@ def carrier_mode(side, front):
     return "none"
 
 
-def kit(family, lid, side, front, standoff=12):
+def kit(family, lid, side, front, standoff=panels.PCB_STANDOFF):
     prefix = f"{standoff:g}mm/"
 
     def plate(name):
@@ -224,8 +224,8 @@ def instructions(family, lid, side, front, lang, standoff):
     if not notes:
         notes.append(t("Wersja z dwoma DE-9 i diodami na froncie, bez otworów do obsługi napędu.",
                        "Two DE-9 ports and front LEDs, with no drive access openings."))
-    bottom_screw = 6 if standoff == 6 else 8
-    top_screw = 4 if standoff == 6 else 6
+    bottom_screw = 5
+    top_screw = 4
     hardware = [
         t(f"5 mosiężnych tulei M3 WW × {standoff} mm. Kandydat do przymiarki: 5 śrub M3 × {bottom_screw} mm od spodu. Potwierdź głębokość gwintów tulei.",
           f"5 brass M3 × {standoff} mm female–female spacers. Trial-fit 5 M3 × {bottom_screw} mm screws from below. Confirm the spacer thread depth."),
@@ -251,13 +251,12 @@ def instructions(family, lid, side, front, lang, standoff):
                    "Measure sheet thickness. Trial-fit a scrap joint (0.12 mm total clearance). Add internal corner relief in CAM for routing. Check connectors with 1:1 wall templates."))
     steps.append(t(f"Ułóż 01 nawiewem po prawej stronie bliżej frontu. Zamocuj tuleje {standoff} mm w H1–H3, MT5 i MT6. Jeśli używasz RAM, sprawdź osadzenie na P9 i prześwit przed dokręceniem PCB.",
                    f"Lay 01 with the vents towards the front right. Fit the {standoff} mm spacers at H1–H3, MT5 and MT6. If using RAM, check P9 seating and underside clearance before tightening the PCB."))
-    if standoff == 6:
-        notes.insert(0, t("**6 mm + OpenAmiga rev. 1 — kolizja z dnem.** Siedem szczelin 01 nie mieści wszystkich pinów. PCMCIA (60 × 6,8 mm) i oba DE-9 (64 × 12 mm) mają dodatkowy 1 mm u góry. Przymierz pięć równych podkładek pod tuleje (+1 mm próbnie) i sprawdź porty lub wybierz [12 mm](../../assembly_12mm/README.md).",
-                          "**6 mm + OpenAmiga rev. 1 — base interference.** The seven vents in 01 miss some pins. PCMCIA (60 × 6.8 mm) and the shared DE-9 opening (64 × 12 mm) gain 1 mm at the top. Trial-fit five equal shims under the spacers (+1 mm initially) and check ports or use [12 mm](../../assembly_12mm/README.md)."))
-        steps.insert(1, t("Przymierz [dno 01 w skali 1:1](../../samples/ram_6mm_a3.svg). Przy RAM na P9 zmierz od spodu A600 do najniższego lutu lub elementu nad pełnym dnem. Wynik musi być mniejszy od zmierzonej wysokości tulei wraz z podkładką. Sprawdź [przekrój](../../renders/6mm/chip_ram_fit.svg), H3 przy CN14, gwinty obu śrub i przedłużeń 07. Przy oporze przerwij montaż.",
-                          "Check the [1:1 base template](../../samples/ram_6mm_a3.svg). With RAM on P9 measure from the A600 underside to the lowest joint or part above solid acrylic. Keep this below the measured spacer and shim height. Check the [section](../../renders/6mm/chip_ram_fit.svg), H3 near CN14 and both screw and riser thread depths. Stop if the board binds."))
-    steps.append(t("Przymierz PCB z panelami 03–05. Patrząc od frontu, zasilanie wypada po lewej. Sprawdź oba wtyki DE-9 we wspólnym oknie i wsuwanie karty PCMCIA. Porównaj [wysokości otworów](../../CZYTAJTO.md#io). Przykręć PCB bez naprężania laminatu.",
-                   "Trial-fit the PCB with panels 03–05. Power is on the left when viewed from the front. Test both DE-9 plugs in the shared opening and insert a PCMCIA card. Check the [opening heights](../../README.md#io). Secure the PCB without bending it."))
+    notes.insert(0, t("**Chip RAM** — przymiarka na tulejach 5 mm z RAM powiodła się bez ścianek. Dla modelu OpenAmiga rev. 1 sprawdź luz pod P9.",
+                      "**Chip RAM** — the 5 mm prototype fitted with RAM and no side walls. Check underside clearance for OpenAmiga rev. 1."))
+    steps.insert(1, t("Przymierz [dno 01 w skali 1:1](../../samples/ram_5mm_a3.svg). Przy RAM na P9 zmierz od spodu A600 do najniższego lutu lub elementu nad pełnym dnem. Wynik musi być mniejszy od zmierzonej wysokości tulei. Sprawdź [przekrój](../../renders/5mm/chip_ram_fit.svg), H3 przy CN14, gwinty obu śrub i przedłużeń 07. Przy oporze przerwij montaż.",
+                      "Check the [1:1 base template](../../samples/ram_5mm_a3.svg). With RAM on P9 measure from the A600 underside to the lowest joint or part above solid acrylic. Keep this below the measured spacer height. Check the [section](../../renders/5mm/chip_ram_fit.svg), H3 near CN14 and both screw and riser thread depths. Stop if the board binds."))
+    steps.append(t("Przymierz PCB z panelami 03–05. Patrząc od frontu, zasilanie wypada po lewej. Sprawdź oba wtyki DE-9 we wspólnym oknie i wsuwanie karty PCMCIA. Przy typie III sprawdź też prowadnice i pełne osadzenie karty. Porównaj [wysokości otworów](../../CZYTAJTO.md#io). Przykręć PCB bez naprężania laminatu.",
+                   "Trial-fit the PCB with panels 03–05. Power is on the left when viewed from the front. Test both DE-9 plugs in the shared opening and insert a PCMCIA card. For Type III, also check the guides and full seating. Check the [opening heights](../../README.md#io). Secure the PCB without bending it."))
     if mode != "none":
         setup = t("Ustaw Goteka elementami do góry na czterech dystansach w podłużnych otworach 07. Przyłóż 07 nad CN11 do przedłużeń H1 i MT6. Wkręć luźno dwie śruby M3 z podkładkami.",
                   "Fit the Gotek component side up on four spacers in the slots of 07. Place 07 above CN11 on the H1 and MT6 risers. Start both M3 screws with washers and leave them loose.")
@@ -275,6 +274,8 @@ def instructions(family, lid, side, front, lang, standoff):
     else:
         steps.append(t("Jeśli używasz diod, załóż je w dwóch otworach 06 i odsuń przewody od szczelin nawiewu.",
                        "Fit optional LEDs in the two holes in 06 and keep their wires clear of the vents."))
+    steps.append(t("Jeśli montujesz USB Pistorm16 adapter, przykręć podstawę V7 od wewnątrz panelu 05 między tylną krawędzią a szczeliną PCMCIA. Włóż dwie nakrętki M3 w kieszenie i wkręć od zewnątrz dwie śruby M3×10 z podkładkami. Przymierz wtyk USB.",
+                   "For the USB Pistorm16 adapter, fit the V7 base inside panel 05 between the rear edge and the PCMCIA slot. Insert two M3 nuts in the pockets and install two M3×10 screws with washers from outside. Test the USB plug."))
     steps.append(t("Załóż 05 na lewą stronę przy PCMCIA i 04 na prawą przy DE-9. Zazębiaj narożniki z 03 i 06 bez wyginania plexi. " +
                    ("Wprowadź wypusty do szczelin 01, zachowując rant 8 mm. Przykręć kolumny 66 mm od spodu." if m3 else "Połącz dolne palce z krawędziami 01."),
                    "Fit 05 on the left at PCMCIA and 04 on the right at the DE-9 ports. Interlock the corners with 03 and 06 without bending the acrylic. " +
@@ -322,7 +323,7 @@ def license_links(prefix):
             "  |  Instrukcja / Guide · [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)")
 
 
-def guide(family, lid, side, front, standoff=12):
+def guide(family, lid, side, front, standoff=panels.PCB_STANDOFF):
     files = kit(family, lid, side, front, standoff)
     mode = carrier_mode(side, front)
     cut = {
@@ -357,6 +358,16 @@ def guide(family, lid, side, front, standoff=12):
                     else ("Nośnik Goteka¹ (wymagany)", "Gotek carrier¹ (required)"))
         lines.append(f"| {i:02} | {' / '.join(part)} | {link(path)} |")
     lines.append("")
+    lines.extend([
+        "## 05 · USB Pistorm16 adapter + PCMCIA", "",
+        "[Podstawa / Base (STL)](../../stl/usb_pistorm16_adapter/USB_Pistrom16_Bottom.stl) · "
+        "[Pokrywa / Cover (STL)](../../stl/usb_pistorm16_adapter/USB_Pistorm16_Cap.stl)", "",
+        "| Od zewnątrz / Outside | Od środka / Inside |",
+        "|---|---|",
+        "| ![M3 + PCMCIA](../../renders/5mm/usb_pistorm16_adapter_outside.png) | "
+        "![Podstawa V7 / V7 bracket](../../renders/5mm/usb_pistorm16_adapter_inside.png) |", "",
+        "Bez pokrywy i modułu USB. / Lid and USB module omitted.", "",
+    ])
     for lang in (0, 1):
         lines.extend(instructions(family, lid, side, front, lang, standoff))
     lines.extend(["[CZYTAJTO](../../CZYTAJTO.md) · [README](../../README.md)", "",
@@ -366,7 +377,7 @@ def guide(family, lid, side, front, standoff=12):
     return f"{family}/{slug}.md"
 
 
-def comparison(family, lid, side, standoff=12):
+def comparison(family, lid, side, standoff=panels.PCB_STANDOFF):
     slug = f"{lid}-{side}-gti"
     target = f"{lid}-de9-gti"
     files = kit(family, lid, "de9", "gti", standoff)
@@ -406,13 +417,9 @@ def comparison(family, lid, side, standoff=12):
 def generate_catalog(out, standoff):
     global OUT
     OUT = out
-    heights = " · ".join(
-        f"**{height} mm**" if height == standoff else f"[{height} mm](../assembly_{height}mm/README.md)"
-        for height in STANDOFFS
-    )
     index = [
         f"# A600 · 3 mm · dystanse {standoff} mm / {standoff} mm spacers", "",
-        f"[Polski](../CZYTAJTO.md) · [English](../README.md) | Dystanse PCB / PCB spacers · {heights}", "",
+        "[Polski](../CZYTAJTO.md) · [English](../README.md)", "",
         license_links("../"), "",
         f"**30 instrukcji montażu i 6 porównań.** Zestaw używa dystansów PCB M3 × {standoff} mm. Wybierz mocowanie, pokrywę, wiersz prawego boku i kolumnę frontu. "
         "Karty porównawcze pokazują wykluczone boki GTI. Nie zamawiaj ich do tej wersji.", "",
@@ -430,14 +437,10 @@ def generate_catalog(out, standoff):
         "FlashFloppy rozróżnia modele SFR według obudowy, PCB i mikrokontrolera. Nośnik z DXF jest projektowany pod nagą płytkę i ma regulację w osi X; nie jest uniwersalnym mocowaniem dla każdej rewizji ani obudowy. Przed cięciem sprawdź wymiary, otwory, położenie USB/przycisków i wysokość. Unikaj wariantów UFA, DU26/TU26, FDD-UDD U144K i SFRA619; modele z CH32F103 są nieobsługiwane.",
         "FlashFloppy distinguishes SFR models by case, PCB and microcontroller. The DXF carrier is for a bare board and adjusts in X; it is not a universal mount for every revision or case. Check dimensions, holes, USB/button positions and height before cutting. Avoid UFA, DU26/TU26, FDD-UDD U144K and SFRA619 variants; CH32F103 models are unsupported.",
         "[FlashFloppy · Gotek Models](https://github.com/keirf/FlashFloppy/wiki/Gotek-Models)", "",
-        "**Prześwit nad PCB** wynosi nominalnie 58,4 mm dla 6 mm, 52,4 mm przy dystansach 12 mm i 46,4 mm przy dystansach 18 mm. Sprawdź, czy pod pokrywą zmieści się chłodzenie PiStorm i inne wysokie elementy.", "",
-        "**Nominal clearance from the PCB top to the inside of the lid** is 58.4 mm with 6 mm spacers, 52.4 mm with 12 mm spacers and 46.4 mm with 18 mm spacers. Check that the PiStorm cooler and other tall parts fit.", "",
-        ("**Chip RAM · przymiarka wymagana.** OpenAmiga rev. 1 koliduje z wentylowanym dnem przy tulejach 6 mm. Przymierz równe podkładki i sprawdź I/O lub wybierz 12 albo 18 mm. Płytka Sordan ma obrys katalogowy 89 × 48 × 10 mm. Przymierz ją na P9 do szablonu 1:1 przed cięciem. PiggyBackNot v2 ma inny układ i wymaga pomiaru strony zwróconej do dna."
-         if standoff == 6 else
-         "**Chip RAM · przymiarka wymagana.** Sprawdź rzeczywisty moduł na P9 oraz prześwit od spodu przed zamknięciem obudowy."),
-        ("**Chip RAM · trial fit required.** OpenAmiga rev. 1 interferes with the vented base at 6 mm. Trial-fit equal shims and check I/O or choose 12 or 18 mm. Sordan lists the board as 89 × 48 × 10 mm. Check it on P9 against a 1:1 template before cutting. PiggyBackNot v2 uses a different layout and its underside must be measured."
-         if standoff == 6 else
-         "**Chip RAM · trial fit required.** Check the actual board on P9 and underside clearance before closing the case."), "",
+        "**Prześwit nad PCB** wynosi nominalnie 59,4 mm. Sprawdź, czy pod pokrywą zmieści się chłodzenie PiStorm i inne wysokie elementy.", "",
+        "**Nominal clearance from the PCB top to the inside of the lid** is 59.4 mm. Check that the PiStorm cooler and other tall parts fit.", "",
+        "**Chip RAM** · Przymiarka 5 mm z RAM bez ścianek powiodła się. Model OpenAmiga rev. 1 przewiduje kolizję z dnem. Zmierz swój moduł przed cięciem.", "",
+        "**Chip RAM** · The 5 mm test with RAM and no walls succeeded. The OpenAmiga rev. 1 model predicts base interference. Measure your module before cutting.", "",
     ]
     for family in FAMILIES:
         for lid in LIDS:
@@ -460,12 +463,42 @@ def generate_catalog(out, standoff):
     write(OUT / "README.md", index)
 
 
-def low_profile_assets():
-    out = ROOT / "renders/6mm"
+def foremka_model(standoff):
+    out = ROOT / f"renders/{standoff}mm"
     out.mkdir(parents=True, exist_ok=True)
-    files = kit("finger_only", "plain", "de9", "gti", 6)
-    # Reuse the six sketch planes and extrusion directions of the 12 mm case.
-    template = (ROOT / "renders/12mm/finger_only_gti.foremka").read_text(encoding="utf8")
+    files = kit("finger_only", "plain", "de9", "gti", standoff)
+    template = """s = sketch(plane.xy) {
+}
+b = extrude(profile(s, near=[10,-10]),3)
+name(b,"01_bottom_finger_only_3mm")
+color(b,"#709BAF")
+s = sketch(offset_plane(plane.xy,69)) {
+}
+b = extrude(profile(s, near=[10,-10]),3)
+name(b,"02_top_finger_only_3mm")
+color(b,"#B7DCE8")
+s = sketch(plane.xz) {
+}
+b = extrude(profile(s, near=[10,10]),3)
+name(b,"03_rear_io_3mm")
+color(b,"#83B8C6")
+s = sketch(offset_plane(plane.yz,326)) {
+}
+b = extrude(profile(s, near=[-10,10]),3)
+name(b,"04_right_io_3mm")
+color(b,"#6596AB")
+s = sketch(plane.yz) {
+}
+b = extrude(profile(s, near=[-10,10]),3)
+name(b,"05_left_pcmcia_3mm")
+color(b,"#6596AB")
+s = sketch(offset_plane(plane.xz,203)) {
+}
+b = extrude(profile(s, near=[10,10]),3)
+name(b,"06_front_gotek_gti_3mm")
+color(b,"#83B8C6")
+view("home")
+fit()"""
     source = []
     n = 0
     for line in template.splitlines():
@@ -485,10 +518,14 @@ def low_profile_assets():
     if n != 6:
         raise ValueError("Expected six Foremka sketches")
     write(out / "finger_only_gti.foremka", source)
-    write(ROOT / "samples/ram_6mm_a3.svg", [
+
+
+def low_profile_assets():
+    files = kit("finger_only", "plain", "de9", "gti", 6)
+    write(ROOT / "samples/ram_5mm_a3.svg", [
         '<svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="297mm" viewBox="0 0 420 297">',
         '<g font-family="Arial" font-size="5" fill="#163249">',
-        '<text x="40" y="18">A600 · 6 mm · 01 finger_only · 100% · Tył / Rear ↑ · M3 +8 mm X/Y</text>',
+        '<text x="40" y="18">A600 · 5 mm · 01 finger_only · 100% · Tył / Rear ↑ · M3 +8 mm X/Y</text>',
         '<g transform="translate(40 32)">', profile(1, files[0], template=True), '</g>',
         '<path d="M40 265h100m-100 -3v6m100 -6v6" stroke="black" stroke-width=".2"/>',
         '<text x="150" y="267">100 mm · Sprawdź skalę / Check scale · Front ↓</text></g></svg>'])
@@ -498,6 +535,7 @@ def main():
     low_profile_assets()
     gti_template()
     for standoff in STANDOFFS:
+        foremka_model(standoff)
         io_template(standoff)
         generate_catalog(ROOT / f"assembly_{standoff}mm", standoff)
 

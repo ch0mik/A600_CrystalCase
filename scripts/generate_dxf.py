@@ -26,7 +26,7 @@ M3_POST_EDGE = 4.5
 PCB_X = 6.0
 PCB_Y = 6.0
 SIMPLE_SHEET_T = 3.0
-PCB_STANDOFF = 12.0
+PCB_STANDOFF = 5
 PCB_Z = SIMPLE_SHEET_T + PCB_STANDOFF  # PCB underside from the lower wall edge
 PCB_T = 1.6
 STL_BOARD_Y = 5.3  # Assumed PCB underside at MT5/MT6 in A-600_Bot.STL
@@ -35,16 +35,28 @@ GOTEK_ABOVE_BASE = 38.0  # Offset from the underside of the motherboard plus bas
 
 # Vertical limits of the replica openings, in STL Y coordinates.
 PORT_LIMITS = {
-    "power": (9.0, 28.5), "hdmi": (9.0, 21.0),  # RF opening
+    "power": (9.0, 28.5), "hdmi": (9.0, 21.0),  # RF slot in A-600_Bot.STL
     "composite": (9.5, 22.2), "audio": (10.2, 22.2),
-    "rear_dsub": (6.0, 22.2), "de9": (8.5, 19.5), "pcmcia": (8.0, 13.8),
+    "rear_dsub": (6.0, 22.2), "de9": (8.5, 19.5),
 }
 
 
 def port_window(port, standoff):
+    if port == "pcmcia":
+        # 10.5 mm Type III gauge, 1.5 mm below and 1 mm above.
+        return SIMPLE_SHEET_T + standoff + PCB_T + 6.5, 13.0
     low, high = PORT_LIMITS[port]
-    if standoff == 6 and port in ("pcmcia", "de9"):
-        high += 1.0  # Allow upward adjustment without moving the lower edge.
+    if port == "power":
+        low -= 1.1  # 1 mm below the CN8 inlet, keeping the STL top edge.
+    if port == "de9":
+        low -= 1.0
+        high += 1.0
+    if port == "composite":
+        # Start with the former Ø11.5 cutout centred on the replica opening.
+        mid = (low + high) / 2
+        low, high = mid - 5.75, mid + 5.75
+    if port in ("audio", "composite", "hdmi"):
+        low -= 2.0  # Extend RCA and HDMI openings downward only.
     return SIMPLE_SHEET_T + standoff + (low + high) / 2 - STL_BOARD_Y, high - low
 
 
@@ -342,20 +354,41 @@ def top(gotek_controls=False, gotek_external_box=False, m3_columns=True):
 def audio_pair(x, z):
     # One slot centred between RCA jacks on a 12.7 mm pitch.
     _, height = port_window("audio", PCB_STANDOFF)
-    return [rounded_rect(x + 6.35, z, 25.0, height, 5.0)]
+    return [rounded_rect(x + 6.35, z, 24.0, height, 6.0, steps=9)]
+
+
+def check_rear_webs(openings):
+    """Conservative horizontal clearance for the single row of rear ports."""
+    previous = None
+    for opening in openings:
+        if opening.kind == "CIRCLE":
+            x, _, r = opening.data
+            left, right = x - r, x + r
+        else:
+            xs = [x for x, _ in opening.data]
+            left, right = min(xs), max(xs)
+        if previous is not None and left - previous < SIMPLE_SHEET_T - 1e-6:
+            raise ValueError(f"Rear web at X={previous:.3f} is only {left-previous:.3f} mm")
+        previous = right
 
 
 def rear():
     e = [panel_outline(W, H), *corner_holes(W, H, edge=7.0, diameter=3.4)]
     # Horizontal centres from A600Reborn footprints, vertical limits from STL.
-    e.append(aperture("power", PCB_X + 11.510, 19.0))
-    e.append(aperture("hdmi", PCB_X + 39.878, 30.0))
-    e.append(circle(PCB_X + 63.694, *port_window("composite", PCB_STANDOFF)))
-    e.append(aperture("rear_dsub", PCB_X + 96.779, 50.0, 3.0))
+    # Rear section at STL Z=13.31. HDMI retains the original upper R6 corners.
+    # Composite, RGB and audio are narrower to keep 3 mm webs in PMMA.
+    e.append(aperture("power", PCB_X + 11.510, 18.2))
+    z, h = port_window("hdmi", PCB_STANDOFF)
+    e.append(rounded_rect(PCB_X + 39.878, z, 25.0, h, 6.0, steps=9))
+    z, h = port_window("composite", PCB_STANDOFF)
+    e.append(rounded_rect(PCB_X + 63.694, z, 11.5, h, 5.75, steps=24))
+    # DB23 screw envelope: 44.33 mm pitch + 3.6 mm diameter.
+    e.append(aperture("rear_dsub", PCB_X + 96.779, 48.4, 3.0))
     e.extend(audio_pair(PCB_X + 129.734, port_window("audio", PCB_STANDOFF)[0]))
     e.append(aperture("rear_dsub", PCB_X + 177.656, 53.0, 3.0))
     e.append(aperture("rear_dsub", PCB_X + 234.586, 53.0, 3.0))
     e.append(aperture("rear_dsub", PCB_X + 289.809, 50.0, 3.0))
+    check_rear_webs(e[5:])
     return e
 
 
@@ -439,7 +472,14 @@ def left():
     e = [panel_outline(D, H), *corner_holes(D, H, edge=7.0, diameter=3.4)]
     # CN15 rotates 270 degrees: local +X maps to increasing KiCad Y.
     center_y = PCB_Y + 102.870 + (-8.045 + 49.955) / 2
-    e.append(aperture("pcmcia", center_y, 60.0, 1.0))
+    slot_width = 64.0
+    e.append(aperture("pcmcia", center_y, slot_width, 1.0))
+    # Halfway between the rear edge (0) and the near end of the card slot.
+    usb_y = (center_y - slot_width / 2) / 2
+    # USB_Pistrom16_Bottom, mating face Y=0. USB and M3 nut pockets share Z=8.85.
+    usb_z = 36.0
+    e.append(rounded_rect(usb_y, usb_z, 20, 11, 1.5))
+    e.extend(circle(usb_y + dx, usb_z, 3.4) for dx in (-20, 20))
     return e
 
 
@@ -464,15 +504,7 @@ def front(gotek_controls=False):
     return e
 
 
-def generate_variant(out: Path, standoff: float):
-    global OUT, PCB_STANDOFF, PCB_Z, GOTEK_FACE_Z
-    OUT = out
-    PCB_STANDOFF = standoff
-    PCB_Z = SIMPLE_SHEET_T + PCB_STANDOFF
-    # The Gotek carrier shares the motherboard H1/MT6 axes, so the side
-    # openings rise with the motherboard and the carrier when spacer height
-    # changes. The XY positions still require measurement for the specific PCB.
-    GOTEK_FACE_Z = GOTEK_ABOVE_BASE + standoff
+def main():
     parts = {
         "m3/01_bottom_m3_3mm.dxf": bottom(True),
         "finger_only/01_bottom_finger_only_3mm.dxf":
@@ -498,21 +530,12 @@ def generate_variant(out: Path, standoff: float):
     }
     for name, entities in parts.items():
         if name.startswith(("common/03_", "common/04_", "common/05_")):
-            name = f"{standoff:g}mm/{name}"
-        elif standoff != 12:  # Write shared panels only once.
-            continue
+            name = f"{PCB_STANDOFF}mm/{name}"
         path = OUT / name
         path.parent.mkdir(parents=True, exist_ok=True)
         write_dxf(path, entities)
         print(f"{name}: {len(entities)} closed contours")
 
-
-def main():
-    # Only I/O panels depend on spacer height. The existing
-    # 12/18 mm outputs remain in their current paths.
-    generate_variant(ROOT / "dxf", 6.0)
-    generate_variant(ROOT / "dxf", 12.0)
-    generate_variant(ROOT / "dxf", 18.0)
     sample = ROOT / "samples" / "rca_pair_3mm.dxf"
     sample.parent.mkdir(exist_ok=True)
     write_dxf(sample, [panel_outline(45, 25), *audio_pair(16.15, 12.5)])

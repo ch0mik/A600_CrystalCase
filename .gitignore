@@ -26,3 +26,7 @@ Desktop.ini
 # Optional local source checkout used by the deterministic visualizer
 source/
 .edge-render-profile*/
+
+# Local third-party Amiga 600 reference and cross-section
+*A-600_Bot.[sS][tT][lL]
+/samples/rear_stl_a3.svg

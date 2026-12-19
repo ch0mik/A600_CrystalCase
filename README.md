@@ -11,8 +11,8 @@
 
 **Free for non-commercial use.** You may pay a workshop to cut parts for your own use. Commercial production and resale require prior written permission. [License terms](LICENSE) · [Polish translation](LICENSE_PL.md)
 
-**[6 mm](assembly_6mm/README.md)** · **[12 mm assembly catalogue](assembly_12mm/README.md)** · **[18 mm assembly catalogue](assembly_18mm/README.md)** · 30 bilingual guides and 6 GTI comparisons per height.
-For an internal Gotek with GTI, use the standard DE-9 side in the [6 mm finger_only](assembly_6mm/finger_only/plain-de9-gti.md), [6 mm M3](assembly_6mm/m3/plain-de9-gti.md), [12 mm finger_only](assembly_12mm/finger_only/plain-de9-gti.md), [12 mm M3](assembly_12mm/m3/plain-de9-gti.md), [18 mm finger_only](assembly_18mm/finger_only/plain-de9-gti.md) or [18 mm M3](assembly_18mm/m3/plain-de9-gti.md) set.
+**[5 mm catalogue](assembly_5mm/README.md)** · 30 guides and 6 GTI comparisons.
+Use the DE-9 side for GTI with an internal Gotek.
 
 Flat CNC-cut enclosure panels for an Amiga 600 motherboard compatible with the
 [A600Reborn](https://github.com/istedman/A600Reborn) project, a PiStorm16/CM4
@@ -40,29 +40,25 @@ For a personal build, send the workshop the selected DXFs and a copy of [LICENSE
 
 Original documentation and illustrations are available under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Third-party materials retain their own terms, including the [OpenAmiga600RamExpansion design by SukkoPera](https://github.com/SukkoPera/OpenAmiga600RamExpansion#license) under CERN OHL v1.2.
 
+The two [USB Pistorm16 adapter STL files](stl/usb_pistorm16_adapter/) are by the CrystalCase author. The Amiga 600 lower case model `uploads_files_3116956_A-600_Bot.STL` is a third-party work used locally for dimensional reference. This repository does not distribute that model or its section drawing. The CrystalCase license does not cover it.
+
 ## Repository contents
 
 ```text
 .
 ├── dxf/                 production DXFs at 1:1 scale
-│   ├── 6mm/common/     I/O walls for 6 mm spacers
-│   ├── 12mm/common/     I/O walls for 12 mm spacers
-│   ├── 18mm/common/     I/O walls for 18 mm spacers
+│   ├── 5mm/common/     I/O walls for 5 mm spacers
 │   ├── common/          shared fronts and Gotek carrier
 │   ├── finger_only/     finger-jointed bases and lids
 │   └── m3/              bases and lids with M3 post holes
-├── assembly_6mm/       guides for 6 mm spacers
-├── assembly_12mm/       guides for 12 mm spacers
-├── assembly_18mm/       guides for 18 mm spacers
+├── assembly_5mm/       guides for 5 mm spacers
 ├── samples/             GTI template and RCA sample
 ├── scripts/
 │   ├── generate_guides.py   guide and GTI template generator
 │   ├── generate_dxf.py      dependency-free parametric generator
 │   └── visualize_assembly.py deterministic DXF/KiCad 3D projection
 ├── renders/             shared panel diagram
-│   ├── 6mm/            views for 6 mm spacers
-│   ├── 12mm/            views for 12 mm spacers
-│   └── 18mm/            views for 18 mm spacers
+│   └── 5mm/            views for 5 mm spacers
 ├── .gitignore
 ├── LICENSE
 ├── LICENSE_PL.md
@@ -78,78 +74,39 @@ python -B scripts/generate_dxf.py
 python -B scripts/generate_guides.py
 ```
 
-All three heights share panels 01, 02, 06 and Gotek carrier 07. Choose panels 03–05 for [6 mm](dxf/6mm/common/), [12 mm](dxf/12mm/common/) or [18 mm](dxf/18mm/common/) spacers. See [PCB mounting measurements](#pcb-mounting).
 
 ### ForemkaCAD assembly · finger_only + GTI
 
-The ForemkaCAD views show all six panels without electronics. Both DE-9 ports share one opening on the right. The 18 mm version raises the I/O openings by 6 mm. In the rear view, power is on the right.
+The panel script shows a closed case. The fit model includes electronics with the lid removed.
 
 Run the script for your spacer height in an empty project to reproduce the assembly.
 
-#### 6 mm spacers
+#### 5 mm spacers
 
-[ForemkaCAD script](renders/6mm/finger_only_gti.foremka) · [Assembly drawing](assembly_6mm/views/finger_only-6mm-plain-de9-gti.svg) · [A3 I/O template](samples/io_6mm_a3.svg)
+[ForemkaCAD script](renders/5mm/finger_only_gti.foremka) · [Assembly drawing](assembly_5mm/views/finger_only-5mm-plain-de9-gti.svg) · [A3 I/O template](samples/io_5mm_a3.svg)
 
-![Six enclosure views · GTI · 6 mm](renders/6mm/finger_only_gti_views.png)
+[ForemkaCAD · A600Reborn + 1 MB Chip RAM](renders/5mm/A600Reborn_1MB_5mm.fmk) · [I/O](renders/5mm/fit_rear.jpg) · [DE-9](renders/5mm/fit_de9.jpg) · [PCMCIA](renders/5mm/fit_pcmcia.jpg)
 
-<details>
-<summary>GTI front, right side and rear I/O panel</summary>
+The [fit model](renders/5mm/A600Reborn_IO.foremka) uses estimated connector heights and faces. Foremka reports 1.06 mm clearance below both DE-9 shells and 1 mm above the Type III PCMCIA gauge. The modelled Ø8 mm RCA barrels have 0.63 mm clearance at both audio jacks and 0.80 mm at Composite. The CN8 power inlet has 1 mm clearance below its face and 0.47 mm between its housing and the panel. Check these against the A3 template before cutting.
 
-![GTI front and shared DE-9 opening · 6 mm](renders/6mm/finger_only_gti_front.jpg)
+To rebuild the fit model, use Python with Shapely 2 and both KiCad projects.
 
-![Rear I/O panel · 6 mm](renders/6mm/finger_only_gti_rear.jpg)
+```powershell
+python scripts/simulate_io.py C:\tmp\A600Reborn\A600_Svideo_Working\KiCAD\Amiga600.kicad_pcb C:\tmp\OpenAmiga600RamExpansion\OpenAmiga600RamExpansion.kicad_pcb
+python scripts/validate_5mm.py
+```
 
-</details>
-
-#### 12 mm spacers
-
-[ForemkaCAD script](renders/12mm/finger_only_gti.foremka) · [Assembly drawing](assembly_12mm/views/finger_only-12mm-plain-de9-gti.svg) · [A3 I/O template](samples/io_12mm_a3.svg)
-
-![Six enclosure views · GTI · 12 mm](renders/12mm/finger_only_gti_views.png)
-
-<details>
-<summary>GTI front, right side and rear I/O panel</summary>
-
-![GTI front and shared DE-9 opening · 12 mm](renders/12mm/finger_only_gti_front.jpg)
-
-![Rear I/O panel · 12 mm](renders/12mm/finger_only_gti_rear.jpg)
-
-</details>
-
-#### 18 mm spacers
-
-[ForemkaCAD script](renders/18mm/finger_only_gti.foremka) · [Assembly drawing](assembly_18mm/views/finger_only-18mm-plain-de9-gti.svg) · [A3 I/O template](samples/io_18mm_a3.svg)
-
-![Six enclosure views · GTI · 18 mm](renders/18mm/finger_only_gti_views.png)
-
-<details>
-<summary>GTI front, right side and rear I/O panel</summary>
-
-![GTI front and shared DE-9 opening · 18 mm](renders/18mm/finger_only_gti_front.jpg)
-
-![Rear I/O panel · 18 mm](renders/18mm/finger_only_gti_rear.jpg)
-
-</details>
+![A600Reborn + 1 MB](renders/5mm/fit_iso.jpg)
 
 ### M3 assembly with motherboard
 
 Rebuild the two separate M3 projections from DXF and KiCad with:
 
 ```powershell
-python -B scripts/visualize_assembly.py --pcb C:\path\to\Amiga600.kicad_pcb --standoff 6
-python -B scripts/visualize_assembly.py --pcb C:\path\to\Amiga600.kicad_pcb --standoff 12
-python -B scripts/visualize_assembly.py --pcb C:\path\to\Amiga600.kicad_pcb --standoff 18
+python -B scripts/visualize_assembly.py --pcb C:\path\to\Amiga600.kicad_pcb --standoff 5
 ```
 
-[6 mm · M3 ↘](renders/6mm/assembly_front-right.svg) · [6 mm · M3 ↖](renders/6mm/assembly_rear-left.svg)
-
-![12 mm front-right assembly preview](renders/12mm/assembly_front-right.svg)
-
-![12 mm rear-left assembly preview](renders/12mm/assembly_rear-left.svg)
-
-The 18 mm variant is raised by 6 mm and has its own wall port heights:
-[front-right](renders/18mm/assembly_front-right.svg) ·
-[rear-left](renders/18mm/assembly_rear-left.svg).
+[5 mm · M3 ↘](renders/5mm/assembly_front-right.svg) · [5 mm · M3 ↖](renders/5mm/assembly_rear-left.svg)
 
 The M3 views show the GTI front and standard DE-9 side. The board outline,
 mounting holes and component footprints come from KiCad. Carrier 07 is shown
@@ -157,8 +114,7 @@ at an illustrative height. Check the actual Gotek, PiStorm cooler and cables
 under the lid before cutting.
 
 For the **OLED and encoder front with side USB**, see the DXF layouts and
-assembly instructions for [6 mm](assembly_6mm/m3/plain-usb-oled.md), [12 mm](assembly_12mm/m3/plain-usb-oled.md) or
-[18 mm](assembly_18mm/m3/plain-usb-oled.md) spacers.
+assembly instructions for [5 mm](assembly_5mm/m3/plain-usb-oled.md).
 
 ## Production files
 
@@ -169,9 +125,7 @@ Choose the top and bottom from the same mounting directory. Fronts and carrier 0
 | [`dxf/finger_only/`](dxf/finger_only/) | 329 × 206 mm top and bottom plates with finger joints | 4 |
 | [`dxf/m3/`](dxf/m3/) | 345 × 222 mm top and bottom plates with tab slots and M3 standoff holes | 4 |
 | [`dxf/common/`](dxf/common/) | Shared fronts and Gotek carrier | 4 |
-| [`dxf/6mm/common/`](dxf/6mm/common/) | 6 mm walls 03–05 | 4 |
-| [`dxf/12mm/common/`](dxf/12mm/common/) | 12 mm walls 03–05 | 4 |
-| [`dxf/18mm/common/`](dxf/18mm/common/) | 18 mm walls 03–05 | 4 |
+| [`dxf/5mm/common/`](dxf/5mm/common/) | 5 mm walls 03–05 | 4 |
 
 ![Exploded view of the enclosure showing panel prefixes 01 to 06](renders/panel-prefixes.svg)
 
@@ -192,12 +146,11 @@ Available parts:
 - `03_rear_io_3mm.dxf` — power, HDMI, composite, RGB, audio, serial, parallel
   and external floppy ports; every rear D-sub uses one continuous
   shell-and-screw-ear cutout;
-- `04_right_io_3mm.dxf` — one 64 × 11 mm (6 mm → 64 × 12 mm) opening for both DE-9 ports.
+- `04_right_io_3mm.dxf` — one 64 × 13 mm opening for both DE-9 ports.
 - `04_right_io_gotek_usb_3mm.dxf` — Gotek side panel with rear-positioned
   USB-A access and two 6.5 mm control-button openings;
-  their centres are 44 mm for 6 mm spacers, 50 mm above the lower edge in the 12 mm set and 56 mm in
-  the 18 mm set; the XY positions remain model-specific estimates;
-- `05_left_pcmcia_3mm.dxf` — PCMCIA opening;
+  their centres are 43 mm above the lower edge. Positions along the side depend on the drive.
+- `05_left_pcmcia_3mm.dxf` — PCMCIA and USB Pistorm16 adapter (V7).
 - `06_front_3mm.dxf` — ventilated front panel with two 3 mm LED openings;
 - `06_front_gotek_oled_rotary_3mm.dxf` — front panel with the 0.96-inch OLED
   and rotary encoder;
@@ -234,22 +187,36 @@ Both families require five PCB spacers at H1–H3, MT5 and MT6. Match the wall s
 
 ### I/O opening heights
 
-| Opening | Width × height (mm) | Centre at 6 mm | Centre at 12 mm | Centre at 18 mm |
-|---|---:| ---: |---:|---:|
-| Power | 19 × 19.5 | 22.45 | 28.45 | 34.45 |
-| HDMI in RF position | 30 × 12 | 18.70 | 24.70 | 30.70 |
-| Composite | Ø12.7 | 19.55 | 25.55 | 31.55 |
-| RGB and external drive DB23 | 50 × 16.2 | 17.80 | 23.80 | 29.80 |
-| Shared RCA audio opening | 25 × 12 | 19.90 | 25.90 | 31.90 |
-| Serial and parallel DB25 | 53 × 16.2 | 17.80 | 23.80 | 29.80 |
-| Shared DE-9 opening | 64 × 11 (6 mm → 64 × 12) | 18.20 | 23.70 | 29.70 |
-| PCMCIA | 60 × 5.8 (6 mm → 60 × 6.8) | 15.10 | 20.60 | 26.60 |
+| Opening | Width × height (mm) | Centre at 5 mm |
+|---|---:| ---: |
+| Power | 18.2 × 20.6 | 20.90 |
+| HDMI in RF position | 25 × 14 | 16.70 |
+| Composite | 11.5 × 13.5 | 17.55 |
+| RGB DB23 | 48.4 × 16.2 | 16.80 |
+| External drive DB23 | 50 × 16.2 | 16.80 |
+| Shared RCA audio opening | 24 × 14 | 17.90 |
+| Serial and parallel DB25 | 53 × 16.2 | 16.80 |
+| Shared DE-9 opening | 64 × 13 | 16.70 |
+| PCMCIA | 64 × 13 | 16.10 |
+| USB Pistorm16 adapter | 20 × 11 | 36.00 |
+| V7 mounting holes | 2 × Ø3.4 on 40 mm centres | 36.00 |
 
-Only the 6 mm set raises the upper edges of PCMCIA and the shared DE-9 opening by 1 mm. Lower edges remain at 11.7 and 12.2 mm respectively.
 
-Centres are in mm from the lower panel edge. Opening heights and vertical positions follow the replica `A-600_Bot.STL`, assuming the PCB underside rests on MT5 and MT6 at Y = 5.3 mm. With 6 / 12 / 18 mm spacers the PCB underside is at 9 / 15 / 21 mm and clearance above the board is 58.4 / 52.4 / 46.4 mm. Verify this assumption on your board.
+Measure centres from the bottom of the case. The 3 mm base and 5 mm spacers put the PCB underside at 8 mm. A 1.6 mm PCB leaves 59.4 mm above it. Vertical positions are based on the replica `A-600_Bot.STL`.
 
-**A3 templates** for [6 mm](samples/io_6mm_a3.svg), [12 mm](samples/io_12mm_a3.svg) and [18 mm](samples/io_18mm_a3.svg) include panels 03, 04 without USB and 05. Print at 100% and check the 100 mm scale. Test both DE-9 plugs together and check plug insertion depth through 3 mm acrylic.
+The [Type III card](https://literature.rockwellautomation.com/idc/groups/literature/documents/in/1784-in029_-en-p.pdf#page=16) gauge measures 54 × 10.5 mm at panel 05. The model adds 5.5 mm above the Type II gauge at the panel, leaving 1.5 mm below and 1 mm above. Test your card in the A600 guides and connector before cutting.
+
+### USB Pistorm16 adapter
+
+Print one [base (STL)](stl/usb_pistorm16_adapter/USB_Pistrom16_Bottom.stl) and one [cover (STL)](stl/usb_pistorm16_adapter/USB_Pistorm16_Cap.stl) for version V7.
+
+| Outside · panel 05 | Inside · V7 bracket |
+|---|---|
+| ![USB opening and two M3 screws behind the PCMCIA slot](renders/5mm/usb_pistorm16_adapter_outside.png) | ![V7 bracket with nuts in the mounting pockets](renders/5mm/usb_pistorm16_adapter_inside.png) |
+
+Fit the orange bracket against the inside of panel 05 with its open side up. Seat two M3 nuts in the pockets and insert two M3×10 screws with washers from outside. The USB centre is 48.9125 mm from the rear edge, halfway to the PCMCIA slot. Both screw centres and the USB centre are 36 mm above the underside of the case. The views show the base without the lid or USB module. Fasteners are illustrative.
+
+Print the [A3 template for panels 03–05](samples/io_5mm_a3.svg) at 100%. Check the 100 mm scale and both DE-9 plugs together.
 
 Check the PiStorm cooler, CM4 and cables before closing the enclosure.
 
@@ -336,7 +303,7 @@ plug clearance before final assembly.
 
 This list covers the recommended `*_m3_3mm.dxf` plates: 345 × 222 mm
 top/bottom plates, finger-jointed walls, four external columns, and the
-motherboard on 12 or 18 mm spacers above the base. Omit the top-to-bottom hardware when
+motherboard on 5 mm spacers above the base. Omit the top-to-bottom hardware when
 using the `finger_only` plates.
 
 ### Top-to-bottom connection
@@ -359,19 +326,17 @@ Use five identical brass M3 female–female spacers at H1–H3, MT5 and MT6. Mat
 
 | PCB spacers | Assembly guides | Walls 03–05 | Gotek USB centre above base underside |
 |---|---|---|---|
-| M3 × 6 mm | [assembly_6mm](assembly_6mm/README.md) | [dxf/6mm](dxf/6mm/common/) | 44 mm |
-| M3 × 12 mm (DMM3WW12) | [assembly_12mm](assembly_12mm/README.md) | [dxf/12mm](dxf/12mm/common/) | 50 mm |
-| M3 × 18 mm | [assembly_18mm](assembly_18mm/README.md) | [dxf/18mm](dxf/18mm/common/) | 56 mm |
+| M3 × 5 mm | [assembly_5mm](assembly_5mm/README.md) | [dxf/5mm](dxf/5mm/common/) | 43 mm |
 
-For 6 mm try five M3 × 6 screws below and three or five M3 × 4 above with ten nylon washers. Engagement before washers totals 3 + 2.4 = 5.4 mm. Check both thread depths and the studs for 07. At H3 a Ø6 end leaves only 0.365 mm to the CN14 pad before solder. The following table covers 12 and 18 mm.
+Trial-fit screws with washers. Engagement before washers totals 2 + 2.4 = 4.4 mm. Check the studs for 07 and CN14 solder near H3.
 
 | Qty | Part | Requirements / notes |
 |---:|---|---|
-| 5 | M3 × 8 mm screw | From below the base, through the washer and into each spacer. |
-| 3 / 5 | M3 × 6 mm screw | Use three with carrier 07, replacing the H1 and MT6 screws with risers. Use five without the carrier. |
+| 5 | M3 × 5 mm screw | From below the base, through the washer and into each spacer. |
+| 3 / 5 | M3 × 4 mm screw | Use three with carrier 07, replacing the H1 and MT6 screws with risers. Use five without the carrier. |
 | 10 | M3 nylon washer | Five under the screw heads below the base, five above the PCB under the screw or riser heads. Insulate MT5 and MT6. |
 
-With carrier 07, replace the H1 and MT6 top screws with male–female risers. Keep the same riser length above the motherboard for the same Gotek assembly. Switching from 12 to 18 mm spacers raises both the motherboard and carrier by 6 mm. For the USB side panel, check the socket centre against the table. The carrier height in the M3 view is illustrative.
+With carrier 07, replace the H1 and MT6 top screws with male–female risers.
 
 Do not buy self-tapping acrylic screws or countersunk screws. The 66 mm
 dimension is measured between the inner faces of the plates; adding both 3 mm
@@ -382,37 +347,25 @@ height above A600Reborn.
 
 ## OpenAmiga600RamExpansion · 1 MB Chip RAM
 
-**Trial-fit 6 mm spacers.** Base 01 retains seven vents. At 7 mm insertion some pins overlap the acrylic by 0.44 mm and the estimated C8 body by 0.84 mm. Try five equal 1 mm shims under the spacers. This leaves 0.16 mm under C8 in the model. Check solder joints, flatness and screw length. Ports move up 1 mm relative to the 6 mm walls. Check PCMCIA and both DE-9 plugs. Never force RAM down with screws.
+**The 5 mm trial fit with RAM on P9 succeeded without walls.** The I/O openings moved down 1 mm. Test the walls before cutting. At 7 mm insertion the OpenAmiga rev. 1 model predicts base overlap of 0.24 mm for the RAM PCB, 1.44 mm for pins and 1.84 mm for C8. Measure your module and do not force it down with screws.
 
-[01 · A3 1:1](samples/ram_6mm_a3.svg) · [Sordan 1 MB + RTC](https://sordan.ie/product/1660/amiga-600-1mb-memory-extra-chip-ram-extension--rtc-clock/) uses OpenAmiga. Listed dimensions of 89 × 48 × 10 mm differ from the 84.328 × 48.260 mm KiCad board outline. Measure Sordan and Archi-TECH undersides separately.
+[01 · A3 1:1](samples/ram_5mm_a3.svg) · [Sordan 1 MB + RTC](https://sordan.ie/product/1660/amiga-600-1mb-memory-extra-chip-ram-extension--rtc-clock/) uses OpenAmiga. Listed dimensions of 89 × 48 × 10 mm differ from the 84.328 × 48.260 mm KiCad board outline. Measure Sordan and Archi-TECH undersides separately.
 
-![OpenAmiga · 6 mm](renders/6mm/chip_ram_fit.svg)
-
-![RAM board over the seven base vents and estimated 3.76 mm gap with 12 mm standoffs](renders/12mm/chip_ram_fit.svg)
-
-![RAM board clearance estimate with 18 mm standoffs](renders/18mm/chip_ram_fit.svg)
+![OpenAmiga · 5 mm](renders/5mm/chip_ram_fit.svg)
 
 Install the expansion on P9 with the
 RAM chips facing the keyboard. The base vents are centred at X = 230.282 mm
 in the wall frame, under the 84.328 × 48.260 mm card (add 8 mm for M3 plates).
 
-For the [4UCON 10156 connector](https://github.com/SukkoPera/OpenAmiga600RamExpansion/blob/master/doc/10156.pdf),
-the estimate assumes a centred slot in the 8.88 mm housing and two 1.6 mm
-boards. The lower face of the RAM PCB sits about 6.76 mm above the inner
-base (12 + 0.8 − 4.44 − 1.6). This gives an estimated 3.76 mm clearance with an
-assumed 3 mm allowance for solder tails and underside components. Check the
-actual projection if using another connector or taller parts.
-
-With 18 mm spacers, the same nominal stack gives 9.76 mm estimated clearance
-after that 3 mm allowance. This estimate uses the OpenAmiga 4UCON geometry;
-measure the fitted Archi-TECH module before relying on it. The 18 mm spacers
-also reduce the space above the A600 PCB by 6 mm.
-
 ## HDMI and FrameThrower
+
+The [1:1 rear panel template](samples/rear_io_a3.svg) shows the CrystalCase DXF and the HDMI fit detail. The HDMI opening extends 2 mm farther down with R6 corners and an unchanged upper edge. Panel 03 retains the horizontal KiCad centres. To keep 3 mm webs, Composite narrows from Ø12.7 to 11.5 mm wide, RGB from 50 to 48.4 mm and audio from 25 to 24 mm. Both RCA openings extend 2 mm farther down with their upper edges unchanged. Audio retains R6 corners and Composite has R5.75 ends. All Parallel corners use R3.
+
+The model uses a horizontally centred 16 × 7.5 mm HDMI face. The adapter fits the original A600 case. A 4.35 mm lift above the PCB gives 4.25 mm of vertical clearance below the centre of the face and about 1.94 mm at the closest upper corner. This lift is an estimate. Check the plug housing too.
 
 The design assumes the Archi-TECH kit containing a full-size HDMI connector
 PCB, flex cable, mini-HDMI connector and printed bracket fitted in place of the
-RF modulator. The rear panel has a 30 × 12 mm aperture with its horizontal centre at the
+RF modulator. The rear panel has a 25 × 14 mm aperture with its horizontal centre at the
 A600Reborn X2/RF position. The bracket remains attached to the motherboard;
 the thin rear panel acts only as a bezel.
 
@@ -427,10 +380,10 @@ HDMI bracket, RAM expansion or Gotek revision. Make a trial rear panel
 from 1 mm cardboard or HDF and verify:
 
 1. Check [opening heights](#io) with the A3 template.
-2. The 30 × 12 mm HDMI aperture and its centre position.
+2. The 25 × 14 mm HDMI aperture and its centre position.
 3. Measure from the motherboard underside to the lowest part of the fitted
-   expansion. Subtract that measurement from the selected spacer length (12 or 18 mm) to get the free gap.
-4. Cut the [45 × 25 mm RCA sample](samples/rca_pair_3mm.dxf) from the same 3 mm sheet with the production settings. Test both plugs in the shared opening. Check the narrow webs next to RGB on a panel 03 test cut (minimum 1.735 mm before cutting).
+   expansion. Subtract that measurement from the selected spacer length (5 mm) to get the free gap.
+4. Cut the [45 × 25 mm RCA sample](samples/rca_pair_3mm.dxf) from the same 3 mm sheet with the production settings. Test both plugs in the shared opening. Test the Composite plug and RGB screws on a panel 03 sample. The narrowest web (audio to Serial) measures 3.072 mm in the DXF. Without compensation, subtract one kerf width and measure the result after cutting.
 5. For the USB side, check socket and button positions. For OLED, measure the encoder bushing. For GTI, check LCD mounting points and cable clearance with the lid closed.
 6. Measure the sheet thickness with callipers and cut a trial finger joint.
 
