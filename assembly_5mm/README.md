@@ -4,9 +4,9 @@
 
 DXF · [Licencja PL](../LICENSE_PL.md) · [License EN](../LICENSE)  |  Instrukcja / Guide · [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
-**30 instrukcji montażu i 6 porównań.** Zestaw używa dystansów PCB M3 × 5 mm. Wybierz mocowanie, pokrywę, wiersz prawego boku i kolumnę frontu. Karty porównawcze pokazują wykluczone boki GTI. Nie zamawiaj ich do tej wersji.
+**42 instrukcje montażu i 6 porównań.** Zestaw używa dystansów PCB M3 × 5 mm. Wybierz mocowanie, pokrywę, wiersz prawego boku i kolumnę frontu. Karty porównawcze pokazują wykluczone boki GTI. Nie zamawiaj ich do tej wersji.
 
-**30 assembly guides and 6 comparisons.** This package uses M3 × 5 mm PCB spacers. Choose the fastening system, lid, right-side row and front column. Comparison cards show excluded GTI sides. Do not order them for GTI.
+**42 assembly guides and 6 comparisons.** This package uses M3 × 5 mm PCB spacers. Choose the fastening system, lid, right-side row and front column. Comparison cards show excluded GTI sides. Do not order them for GTI.
 
 ## GTI · Gotek wewnętrzny / Internal Gotek
 
@@ -38,42 +38,42 @@ FlashFloppy distinguishes SFR models by case, PCB and microcontroller. The DXF c
 
 ### finger_only · 02 · Wentylacja / Vented
 
-| 04 ↓ / 06 → | LED | OLED | GTI |
-|---|---|---|---|
-| DE-9 (mysz i joystick) | [Montaż / Build](finger_only/plain-de9-vent.md) | [Montaż / Build](finger_only/plain-de9-oled.md) | [Montaż / Build](finger_only/plain-de9-gti.md) |
-| DE-9 + Gotek USB | [Montaż / Build](finger_only/plain-usb-vent.md) | [Montaż / Build](finger_only/plain-usb-oled.md) | [Porównaj / Compare](finger_only/plain-usb-gti.md) |
+| 04 ↓ / 06 → | LED | OLED | GTI | Retro Joy |
+|---|---|---|---|---|
+| DE-9 (mysz i joystick) | [Montaż / Build](finger_only/plain-de9-vent.md) | [Montaż / Build](finger_only/plain-de9-oled.md) | [Montaż / Build](finger_only/plain-de9-gti.md) | [Montaż / Build](finger_only/plain-de9-retro-joy.md) |
+| DE-9 + Gotek USB | [Montaż / Build](finger_only/plain-usb-vent.md) | [Montaż / Build](finger_only/plain-usb-oled.md) | [Porównaj / Compare](finger_only/plain-usb-gti.md) | [Montaż / Build](finger_only/plain-usb-retro-joy.md) |
 
 ### finger_only · 02 · OLED + enkoder / OLED + encoder
 
-| 04 ↓ / 06 → | LED | OLED | GTI |
-|---|---|---|---|
-| DE-9 (mysz i joystick) | [Montaż / Build](finger_only/oled-de9-vent.md) | [Montaż / Build](finger_only/oled-de9-oled.md) | [Montaż / Build](finger_only/oled-de9-gti.md) |
-| DE-9 + Gotek USB | [Montaż / Build](finger_only/oled-usb-vent.md) | [Montaż / Build](finger_only/oled-usb-oled.md) | [Porównaj / Compare](finger_only/oled-usb-gti.md) |
+| 04 ↓ / 06 → | LED | OLED | GTI | Retro Joy |
+|---|---|---|---|---|
+| DE-9 (mysz i joystick) | [Montaż / Build](finger_only/oled-de9-vent.md) | [Montaż / Build](finger_only/oled-de9-oled.md) | [Montaż / Build](finger_only/oled-de9-gti.md) | [Montaż / Build](finger_only/oled-de9-retro-joy.md) |
+| DE-9 + Gotek USB | [Montaż / Build](finger_only/oled-usb-vent.md) | [Montaż / Build](finger_only/oled-usb-oled.md) | [Porównaj / Compare](finger_only/oled-usb-gti.md) | [Montaż / Build](finger_only/oled-usb-retro-joy.md) |
 
 ### finger_only · 02 · Dwie taśmy / Twin ribbons
 
-| 04 ↓ / 06 → | LED | OLED | GTI |
-|---|---|---|---|
-| DE-9 (mysz i joystick) | [Montaż / Build](finger_only/box-de9-vent.md) | [Montaż / Build](finger_only/box-de9-oled.md) | [Montaż / Build](finger_only/box-de9-gti.md) |
-| DE-9 + Gotek USB | [Montaż / Build](finger_only/box-usb-vent.md) | [Montaż / Build](finger_only/box-usb-oled.md) | [Porównaj / Compare](finger_only/box-usb-gti.md) |
+| 04 ↓ / 06 → | LED | OLED | GTI | Retro Joy |
+|---|---|---|---|---|
+| DE-9 (mysz i joystick) | [Montaż / Build](finger_only/box-de9-vent.md) | [Montaż / Build](finger_only/box-de9-oled.md) | [Montaż / Build](finger_only/box-de9-gti.md) | [Montaż / Build](finger_only/box-de9-retro-joy.md) |
+| DE-9 + Gotek USB | [Montaż / Build](finger_only/box-usb-vent.md) | [Montaż / Build](finger_only/box-usb-oled.md) | [Porównaj / Compare](finger_only/box-usb-gti.md) | [Montaż / Build](finger_only/box-usb-retro-joy.md) |
 
 ### m3 · 02 · Wentylacja / Vented
 
-| 04 ↓ / 06 → | LED | OLED | GTI |
-|---|---|---|---|
-| DE-9 (mysz i joystick) | [Montaż / Build](m3/plain-de9-vent.md) | [Montaż / Build](m3/plain-de9-oled.md) | [Montaż / Build](m3/plain-de9-gti.md) |
-| DE-9 + Gotek USB | [Montaż / Build](m3/plain-usb-vent.md) | [Montaż / Build](m3/plain-usb-oled.md) | [Porównaj / Compare](m3/plain-usb-gti.md) |
+| 04 ↓ / 06 → | LED | OLED | GTI | Retro Joy |
+|---|---|---|---|---|
+| DE-9 (mysz i joystick) | [Montaż / Build](m3/plain-de9-vent.md) | [Montaż / Build](m3/plain-de9-oled.md) | [Montaż / Build](m3/plain-de9-gti.md) | [Montaż / Build](m3/plain-de9-retro-joy.md) |
+| DE-9 + Gotek USB | [Montaż / Build](m3/plain-usb-vent.md) | [Montaż / Build](m3/plain-usb-oled.md) | [Porównaj / Compare](m3/plain-usb-gti.md) | [Montaż / Build](m3/plain-usb-retro-joy.md) |
 
 ### m3 · 02 · OLED + enkoder / OLED + encoder
 
-| 04 ↓ / 06 → | LED | OLED | GTI |
-|---|---|---|---|
-| DE-9 (mysz i joystick) | [Montaż / Build](m3/oled-de9-vent.md) | [Montaż / Build](m3/oled-de9-oled.md) | [Montaż / Build](m3/oled-de9-gti.md) |
-| DE-9 + Gotek USB | [Montaż / Build](m3/oled-usb-vent.md) | [Montaż / Build](m3/oled-usb-oled.md) | [Porównaj / Compare](m3/oled-usb-gti.md) |
+| 04 ↓ / 06 → | LED | OLED | GTI | Retro Joy |
+|---|---|---|---|---|
+| DE-9 (mysz i joystick) | [Montaż / Build](m3/oled-de9-vent.md) | [Montaż / Build](m3/oled-de9-oled.md) | [Montaż / Build](m3/oled-de9-gti.md) | [Montaż / Build](m3/oled-de9-retro-joy.md) |
+| DE-9 + Gotek USB | [Montaż / Build](m3/oled-usb-vent.md) | [Montaż / Build](m3/oled-usb-oled.md) | [Porównaj / Compare](m3/oled-usb-gti.md) | [Montaż / Build](m3/oled-usb-retro-joy.md) |
 
 ### m3 · 02 · Dwie taśmy / Twin ribbons
 
-| 04 ↓ / 06 → | LED | OLED | GTI |
-|---|---|---|---|
-| DE-9 (mysz i joystick) | [Montaż / Build](m3/box-de9-vent.md) | [Montaż / Build](m3/box-de9-oled.md) | [Montaż / Build](m3/box-de9-gti.md) |
-| DE-9 + Gotek USB | [Montaż / Build](m3/box-usb-vent.md) | [Montaż / Build](m3/box-usb-oled.md) | [Porównaj / Compare](m3/box-usb-gti.md) |
+| 04 ↓ / 06 → | LED | OLED | GTI | Retro Joy |
+|---|---|---|---|---|
+| DE-9 (mysz i joystick) | [Montaż / Build](m3/box-de9-vent.md) | [Montaż / Build](m3/box-de9-oled.md) | [Montaż / Build](m3/box-de9-gti.md) | [Montaż / Build](m3/box-de9-retro-joy.md) |
+| DE-9 + Gotek USB | [Montaż / Build](m3/box-usb-vent.md) | [Montaż / Build](m3/box-usb-oled.md) | [Porównaj / Compare](m3/box-usb-gti.md) | [Montaż / Build](m3/box-usb-retro-joy.md) |

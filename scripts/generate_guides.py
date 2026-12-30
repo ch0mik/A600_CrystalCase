@@ -169,12 +169,14 @@ def drawing(files, family, title):
 FAMILIES = ("finger_only", "m3")
 LIDS = {"plain": "02_top", "oled": "02_top_gotek_oled_rotary", "box": "02_top_gotek_external_box"}
 SIDES = {"de9": "04_right_io", "usb": "04_right_io_gotek_usb"}
-FRONTS = {"vent": "06_front", "oled": "06_front_gotek_oled_rotary", "gti": "06_front_gotek_gti"}
+FRONTS = {"vent": "06_front", "oled": "06_front_gotek_oled_rotary", "gti": "06_front_gotek_gti",
+          "retro-joy": "06_front_gotek_retro_joy"}
 NAMES = {
     "plain": ("Wentylacja", "Vented"), "oled": ("OLED + enkoder", "OLED + encoder"),
     "box": ("Dwie taśmy", "Twin ribbons"), "vent": ("Nawiew i LED", "Vents and LEDs"),
     "de9": ("DE-9 (mysz i joystick)", "DE-9 (mouse and joystick)"), "usb": ("DE-9 + Gotek USB", "DE-9 + Gotek USB"),
     "gti": ("GTI", "GTI"),
+    "retro-joy": ("Retro Joy", "Retro Joy"),
 }
 PARTS = [("Dno", "Base"), ("Pokrywa", "Lid"), ("Tył", "Rear"),
          ("Prawy bok", "Right"), ("Lewy bok", "Left"), ("Front", "Front"),
@@ -221,6 +223,9 @@ def instructions(family, lid, side, front, lang, standoff):
     if front == "gti":
         notes.append(t("GTI na froncie. Przymierz Guition JC3248W535C do szablonu 1:1. Rozstaw 85,6 × 52,5 mm, otwory Ø3,4 i przepust USB-C 7 × 13 mm są szacunkowe.",
                        "Front GTI. Check the Guition JC3248W535C on a 1:1 template. The 85.6 × 52.5 mm pattern, Ø3.4 holes and 7 × 13 mm USB-C opening are estimates."))
+    if front == "retro-joy":
+        notes.append(t("Front 06 dla GOTEK INTERNAL (Retro Joy). Wydrukuj [szablon A4 1:1](../../samples/gotek_retro_joy_a4.svg); sprawdź sześć otworów Ø3,4 mm i przepust przewodu przez panel oraz podstawkę. Płaski spód podstawki przylega od zewnątrz, przepustem na dole po prawej.",
+                       "Front 06 for GOTEK INTERNAL (Retro Joy). Print the [1:1 A4 template](../../samples/gotek_retro_joy_a4.svg); check the six Ø3.4 mm holes and cable path through the panel and tray. Fit the tray flat side against the outside, with its cable opening at bottom right."))
     if front != "gti" and side != "usb" and (lid != "plain" or front != "vent"):
         notes.append(t("Panel 04 nie ma wejścia USB Goteka ani otworów na jego przyciski. Przed cięciem ustal sposób podłączenia sterownika. Do obsługi nagiej płytki z boku wybierz wariant USB.",
                        "Panel 04 lacks Gotek USB and button access. Plan the controller connection before cutting. Choose the USB side for direct access to a bare Gotek board."))
@@ -294,6 +299,9 @@ def instructions(family, lid, side, front, lang, standoff):
     if front == "gti":
         steps.append(t("Przykręć ekran GTI od zewnątrz do 06, przeprowadź przewód przez przepust USB-C i poprowadź go wewnątrz do Goteka. Zostaw zapas na zgięcie wtyku.",
                        "Mount the GTI screen on the outside of 06. Feed the cable through the USB-C opening and route it internally to the Gotek. Leave room for the plug and cable bend."))
+    elif front == "retro-joy":
+        steps.append(t("Przyłóż podstawkę GOTEK INTERNAL (Retro Joy) płaskim spodem od zewnątrz frontu 06, przepustem na dole po prawej. Dopasuj sześć otworów i sprawdź przejście przewodu przez panel oraz podstawkę na szablonie 1:1.",
+                       "Fit the GOTEK INTERNAL (Retro Joy) tray outside front 06 with its flat side against the panel and cable opening at bottom right. Align all six holes and check the cable path through the panel and tray on the 1:1 template."))
     elif front == "oled":
         steps.append(t("Jeśli wybrano sterowanie na froncie, umieść OLED za oknem 06 i zamocuj enkoder nakrętką od zewnątrz. W przeciwnym razie osłoń otwory w 06.",
                        "For front controls, place the OLED behind the window in 06 and fasten the encoder with its external nut. Otherwise cover the openings in 06."))
@@ -447,9 +455,9 @@ def generate_catalog(out, standoff):
         f"# A600 · 3 mm · dystanse {standoff} mm / {standoff} mm spacers", "",
         "[Polski](../CZYTAJTO.md) · [English](../README.md)", "",
         license_links("../"), "",
-        f"**30 instrukcji montażu i 6 porównań.** Zestaw używa dystansów PCB M3 × {standoff} mm. Wybierz mocowanie, pokrywę, wiersz prawego boku i kolumnę frontu. "
+        f"**42 instrukcje montażu i 6 porównań.** Zestaw używa dystansów PCB M3 × {standoff} mm. Wybierz mocowanie, pokrywę, wiersz prawego boku i kolumnę frontu. "
         "Karty porównawcze pokazują wykluczone boki GTI. Nie zamawiaj ich do tej wersji.", "",
-        f"**30 assembly guides and 6 comparisons.** This package uses M3 × {standoff} mm PCB spacers. Choose the fastening system, lid, right-side row and front column. "
+        f"**42 assembly guides and 6 comparisons.** This package uses M3 × {standoff} mm PCB spacers. Choose the fastening system, lid, right-side row and front column. "
         "Comparison cards show excluded GTI sides. Do not order them for GTI.", "",
         "## GTI · Gotek wewnętrzny / Internal Gotek", "",
         "[Finger only · GTI](finger_only/plain-de9-gti.md) · [M3 · GTI](m3/plain-de9-gti.md)", "",
@@ -472,7 +480,7 @@ def generate_catalog(out, standoff):
         for lid in LIDS:
             index.extend([
                 f"### {family} · 02 · {' / '.join(NAMES[lid])}", "",
-                "| 04 ↓ / 06 → | LED | OLED | GTI |", "|---|---|---|---|",
+                "| 04 ↓ / 06 → | LED | OLED | GTI | Retro Joy |", "|---|---|---|---|---|",
             ])
             for side in SIDES:
                 row = [NAMES[side][0]]
