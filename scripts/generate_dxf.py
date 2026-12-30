@@ -444,6 +444,29 @@ def joined_front(gotek_controls=False):
     return [finger_panel_outline(W, H, True, True), *base[5:]]
 
 
+# GOTEK INTERNAL (Retro Joy), viewed into the tray.
+# Local coordinates from STL minimum (163.361, 45.7724), before rotation.
+RJ_ORIGIN = (198.0, 8.75)
+RJ_SIZE = (94.5, 54.5)
+RJ_HOLES = ((5.25, 36.25), (5.25, 49.25), (23.25, 5.25),
+            (23.25, 49.25), (89.25, 5.25), (89.25, 49.25))
+
+
+def rj_point(u, v):
+    # Rotate 180 degrees on the outside of panel 06, cable at the bottom.
+    return RJ_ORIGIN[0] + RJ_SIZE[0] - u, RJ_ORIGIN[1] + RJ_SIZE[1] - v
+
+
+def joined_front_rj():
+    return [
+        finger_panel_outline(W, H, True, True),
+        *front_vents(190),
+        *(circle(*rj_point(u, v), 3.4) for u, v in RJ_HOLES),
+        # Clear the 9.04 x 5.04 mm opening at the mating face.
+        rounded_rect(*rj_point(13.52, 50.51), 9.6, 5.6, 1.0),
+    ]
+
+
 def joined_front_gti():
     cx, cy = GTI_MOUNT_CENTER
     half_width, half_height = (pitch / 2 for pitch in GTI_MOUNT_PITCH)
@@ -524,6 +547,7 @@ def main():
         "common/04_right_io_gotek_usb_3mm.dxf": joined_side("right", True),
         "common/05_left_pcmcia_3mm.dxf": joined_side("left"),
         "common/06_front_3mm.dxf": joined_front(),
+        "common/06_front_gotek_retro_joy_3mm.dxf": joined_front_rj(),
         "common/06_front_gotek_oled_rotary_3mm.dxf": joined_front(gotek_controls=True),
         "common/06_front_gotek_gti_3mm.dxf": joined_front_gti(),
         "common/gotek_carrier_3mm.dxf": gotek_carrier(),

@@ -88,7 +88,7 @@ def guides():
 
 def main():
     paths = list(DXF.rglob("*.dxf"))
-    assert len(paths) == 16
+    assert len(paths) == 17
     parts = {p:profiles(p) for p in paths}
     for height in (5,):
         rear = parts[DXF/f"{height}mm/common/03_rear_io_3mm.dxf"]

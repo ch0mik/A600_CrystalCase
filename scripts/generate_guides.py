@@ -56,6 +56,32 @@ def io_template(standoff):
     write(ROOT / f"samples/io_{standoff}mm_a3.svg", lines + ['</g></svg>', ''])
 
 
+def rj_template():
+    front = profile(6, "common/06_front_gotek_retro_joy_3mm.dxf", template=True)
+    x, z = panels.RJ_ORIGIN
+    w, h = panels.RJ_SIZE
+    u, v = panels.rj_point(13.52, 50.51)
+    write(ROOT / "samples/gotek_retro_joy_a4.svg", [
+        '<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 210 297">',
+        '<rect width="210" height="297" fill="white"/>',
+        '<g font-family="Arial,sans-serif" fill="#142d42" font-size="4">',
+        '<text x="15" y="24" font-size="7" font-weight="bold">06   /   GOTEK INTERNAL   ·   Retro Joy</text>',
+        '<text x="15" y="35">Prawy koniec frontu od zewnątrz   /   Right end of front, outside view</text>',
+        '<clipPath id="crop"><rect x="15" y="49" width="181" height="76"/></clipPath>',
+        '<g clip-path="url(#crop)"><g transform="translate(-134 123) scale(1 -1)">',
+        front,
+        f'<rect x="{x}" y="{z}" width="{w}" height="{h}" fill="none" stroke="#b54a12" stroke-dasharray="2 1" stroke-width=".35"/>',
+        '</g></g>',
+        f'<path d="M{u-134} {123-v+4}V136H60" fill="none" stroke="#142d42" stroke-width=".3"/>',
+        '<text x="15" y="137">Przewód / Cable</text>',
+        '<text x="15" y="155" fill="#b54a12">Obrys podstawki / Tray outline   ·   94.5 × 54.5 mm</text>',
+        '<text x="15" y="166">6 × Ø3.4 mm   ·   Przepust / Cable opening   9.6 × 5.6 mm</text>',
+        '<text x="15" y="193">Przyłóż płaski spód do szablonu. Przepust na dole po prawej.</text>',
+        '<text x="15" y="201">Place the flat base on the template with the cable opening at bottom right.</text>',
+        '<path d="M55 246H155 M55 243v6 M155 243v6" stroke="#142d42" stroke-width=".25"/>',
+        '<text x="105" y="256" text-anchor="middle">100 mm   ·   A4   ·   1:1   ·   100%</text></g></svg>'])
+
+
 def gti_template():
     """A4 in physical millimetres. Crop the front, keep the carrier full size."""
     front = profile(6, f"common/{FRONTS['gti']}_3mm.dxf", template=True)
@@ -533,6 +559,7 @@ def low_profile_assets():
 
 def main():
     low_profile_assets()
+    rj_template()
     gti_template()
     for standoff in STANDOFFS:
         foremka_model(standoff)

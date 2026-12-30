@@ -26,10 +26,12 @@ modulatora RF.
 > używasz go wyłącznie na własne ryzyko. Przed włączeniem zasilania samodzielnie
 > sprawdź wszystkie wymiary, luzy, połączenia oraz polaryzację zasilania.
 
-> **Status: prototyp mechaniczny.** Geometria płyty i złączy pochodzi z KiCad,
-> ale uchwyt HDMI, Gotek Ami64 i konkretne chłodzenie CM4 nie mają publicznych
-> rysunków wykonawczych. Przed cięciem docelowej plexi wykonaj próbny panel I/O
-> z HDF lub kartonu 1 mm i sprawdź wymiary opisane niżej.
+> **Status: prototyp mechaniczny.** Wykonaną obudowę przymierzono z płytą
+> główną A600; spasowanie paneli, położenie złączy i zamknięcie pokrywy
+> potwierdzono. Geometria płyty i złączy pochodzi z KiCad, ale uchwyt HDMI,
+> Gotek Ami64 i konkretne chłodzenie CM4 nie mają publicznych rysunków
+> wykonawczych. Przed cięciem docelowej plexi wykonaj próbny panel I/O z HDF
+> lub kartonu 1 mm i sprawdź wymiary opisane niżej.
 
 ## Licencja
 
@@ -122,10 +124,12 @@ Wybierz dno i pokrywę z jednego katalogu montażowego. Ściany 03–05 są w ka
 |---|---|---:|
 | [`dxf/finger_only/`](dxf/finger_only/) | Dno i góra 329 × 206 mm na połączenia palcowe | 4 |
 | [`dxf/m3/`](dxf/m3/) | Dno i góra 345 × 222 mm ze szczelinami na wypusty i otworami na kolumny M3 | 4 |
-| [`dxf/common/`](dxf/common/) | Wspólne fronty i nośnik Goteka | 4 |
+| [`dxf/common/`](dxf/common/) | Wspólne fronty i nośnik Goteka | 5 |
 | [`dxf/5mm/common/`](dxf/5mm/common/) | Ściany 03–05 dla 5 mm | 4 |
 
 ![Widok rozstrzelony obudowy z prefiksami paneli 01 do 06](renders/panel-prefixes.svg)
+
+[Oba złożenia w ForemkaCAD](renders/panel-prefixes.foremka) · Uruchom skrypt w pustym projekcie. Obie wersje mają wentylowaną pokrywę, standardowy bok DE-9 i wentylowany front z otworami na diody. Aby odtworzyć SVG i skrypt CAD z plików DXF, uruchom `python -B scripts/generate_panel_prefixes.py`.
 
 **01** Dno | **02** Góra | **03** Tył | **04** Prawy bok | **05** Lewy bok | **06** Front
 
@@ -149,6 +153,7 @@ Dostępne elementy:
   środki leżą 43 mm nad dolną krawędzią. Pozycje wzdłuż boku zależą od modelu.
 - `05_left_pcmcia_3mm.dxf` — PCMCIA i USB Pistorm16 adapter (V7).
 - `06_front_3mm.dxf` — front z wentylacją i dwiema diodami 3 mm;
+- [06_front_gotek_retro_joy_3mm.dxf](dxf/common/06_front_gotek_retro_joy_3mm.dxf) — zamiennik frontu 06 dla obu wersji obudowy. Przyłóż płaski spód `GOTEK INTERNAL (Retro Joy)` od zewnątrz, przepustem na dole po prawej. Na [szablonie A4 1:1](samples/gotek_retro_joy_a4.svg) sprawdź sześć otworów Ø3,4 mm i przejście przewodu przez oba elementy. Przepust w panelu ma 9,6 × 5,6 mm, a w podstawce jest węższy.
 - `06_front_gotek_oled_rotary_3mm.dxf` — front z OLED-em 0,96 cala i
   enkoderem;
 - `06_front_gotek_gti_3mm.dxf` — prototyp frontu z ekranem dotykowym

@@ -26,11 +26,13 @@ bracket installed in place of the RF modulator.
 > use it entirely at your own risk. Verify every dimension, clearance, wiring
 > connection, and electrical polarity on your own hardware before power-up.
 
-> **Status: mechanical prototype.** The motherboard outline and connector
-> positions come from KiCad, but no manufacturing drawings are publicly
-> available for the HDMI bracket, Ami64 Gotek assembly or the exact CM4 cooler.
-> Before cutting the final acrylic, make a test I/O panel from 1 mm cardboard
-> or HDF and verify the dimensions listed below.
+> **Status: mechanical prototype.** The enclosure has been trial-fitted with an
+> A600 motherboard. Panel fit, connector alignment and lid closure were
+> confirmed. The motherboard outline and connector positions come from KiCad,
+> but no manufacturing drawings are publicly available for the HDMI bracket,
+> Ami64 Gotek assembly or the exact CM4 cooler. Before cutting the final acrylic,
+> make a test I/O panel from 1 mm cardboard or HDF and verify the dimensions
+> listed below.
 
 ## License
 
@@ -124,10 +126,12 @@ Choose the top and bottom from the same mounting directory. Fronts and carrier 0
 |---|---|---:|
 | [`dxf/finger_only/`](dxf/finger_only/) | 329 × 206 mm top and bottom plates with finger joints | 4 |
 | [`dxf/m3/`](dxf/m3/) | 345 × 222 mm top and bottom plates with tab slots and M3 standoff holes | 4 |
-| [`dxf/common/`](dxf/common/) | Shared fronts and Gotek carrier | 4 |
+| [`dxf/common/`](dxf/common/) | Shared fronts and Gotek carrier | 5 |
 | [`dxf/5mm/common/`](dxf/5mm/common/) | 5 mm walls 03–05 | 4 |
 
 ![Exploded view of the enclosure showing panel prefixes 01 to 06](renders/panel-prefixes.svg)
+
+[Open both assemblies in ForemkaCAD](renders/panel-prefixes.foremka) · Run the script in an empty project. Both variants use the vented lid, standard DE-9 side and vented LED front. To regenerate the SVG and CAD script from the DXFs, run `python -B scripts/generate_panel_prefixes.py`.
 
 **01** Bottom | **02** Top | **03** Rear | **04** Right side | **05** Left side | **06** Front
 
@@ -152,6 +156,7 @@ Available parts:
   their centres are 43 mm above the lower edge. Positions along the side depend on the drive.
 - `05_left_pcmcia_3mm.dxf` — PCMCIA and USB Pistorm16 adapter (V7).
 - `06_front_3mm.dxf` — ventilated front panel with two 3 mm LED openings;
+- [06_front_gotek_retro_joy_3mm.dxf](dxf/common/06_front_gotek_retro_joy_3mm.dxf) replaces panel 06 in either family. Place the flat bottom of `GOTEK INTERNAL (Retro Joy)` against the outside face with the cable opening at bottom right. Use the [1:1 A4 template](samples/gotek_retro_joy_a4.svg) to check the six Ø3.4 mm holes and the cable path through both parts. The panel opening measures 9.6 × 5.6 mm and the tray opening is narrower.
 - `06_front_gotek_oled_rotary_3mm.dxf` — front panel with the 0.96-inch OLED
   and rotary encoder;
 - `06_front_gotek_gti_3mm.dxf` — prototype front panel for the Guition
